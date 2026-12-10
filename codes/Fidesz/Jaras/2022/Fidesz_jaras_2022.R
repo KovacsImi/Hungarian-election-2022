@@ -6,8 +6,8 @@
 # Modernizáció (2022 -> jelenlegi verzió):
 #   - rgdal::readOGR()    -> sf::read_sf() + sf::st_drop_geometry()
 #   - spdep::lm.LMtests() -> spdep::lm.RStests()
-#   - UNI2                -> UNI_ARANY (hibásan képzett mutató cseréje)
-#   - Elérési út frissítve: shape_file_jaras/jaras.shp
+#   - UNI2                -> UNI_AR (egyetemi végzettségűek aránya, %)
+#   - Elérési út frissítve: shape_file_jaras/2022/jaras.shp
 #   - Minden konzol kimenet mentése .txt fájlokba, ábrák: outputs/Fidesz/Jaras/2022/
 # ==============================================================================
 
@@ -39,11 +39,11 @@ PROJECT_ROOT <- find_project_root()
 #' @param shp_rel Shapefile relatív útvonala a projekt gyökerétől.
 #' @param gal_rel GAL szomszédsági fájl relatív útvonala (validáláshoz).
 #' @param out_base Kimeneti alapmappa.
-#' @param convert_uni_to_pct Százalékos [0, 100] skálára alakítsa-e az UNI_ARANY-t.
+#' @param convert_uni_to_pct Százalékos [0, 100] skálára alakítsa-e az UNI_AR-t.
 #' @return Eredmény-lista (adatok, súlymátrix, modellek, tesztek, diagnosztika).
 run_fidesz_jaras_2022 <- function(
-    shp_rel = "shape_file_jaras/jaras.shp",
-    gal_rel = "shape_file_jaras/jaras.gal",
+    shp_rel = "shape_file_jaras/2022/jaras.shp",
+    gal_rel = "shape_file_jaras/2022/jaras.gal",
     out_base = file.path(PROJECT_ROOT, "outputs/Fidesz/Jaras/2022"),
     convert_uni_to_pct = TRUE
 ) {
@@ -77,13 +77,13 @@ run_fidesz_jaras_2022 <- function(
     expr      = {
       cat("Betöltött shapefile:", shp_path, "\n")
       cat("Járások száma (N):", nrow(jaras22), "| Változók száma:", ncol(jaras22), "\n")
-      cat("Használt egyetemi végzettség változó: UNI_ARANY (UNI2 lecserélve)\n")
-      if ("UNI_ARANY_RAW" %in% names(jaras22)) {
-        cat("Skála-egységesítés: UNI_ARANY [0, 1] -> [0, 100] százalékpontra szorozva.\n")
+      cat("Használt egyetemi végzettség változó: UNI_AR\n")
+      if ("UNI_AR_RAW" %in% names(jaras22)) {
+        cat("Skála-egységesítés: UNI_AR [0, 1] -> [0, 100] százalékpontra szorozva.\n")
       }
       cat("\n--- Queen szomszédsági struktúra (poly2nb, queen = TRUE) ---\n")
       print(summary(weights22$nb))
-      cat("\n--- GAL fájl (shape_file_jaras/jaras.gal) egyezés-ellenőrzés ---\n")
+      cat("\n--- GAL fájl (", gal_rel, ") egyezés-ellenőrzés ---\n", sep = "")
       cat("poly2nb és read.gal azonos szomszédsági hálót ad:", weights22$gal_identical, "\n")
     }
   )
@@ -94,12 +94,12 @@ run_fidesz_jaras_2022 <- function(
   # Függő változó: Fidesz–KDNP 2022-es listás eredménye (%)
   # Magyarázó változók:
   #   - N65_XAR21 : 65 év felettiek aránya (2021, %)
-  #   - UNI_ARANY : Egyetemet végzettek aránya a 30+ népességben (2016 mikrocenzus, %)
+  #   - UNI_AR    : Egyetemet végzettek aránya a 30+ népességben (2016 mikrocenzus, %)
   #   - POP21     : Állandó népesség száma (2021, fő)
   #   - SZJA_2020 : 1 főre jutó SZJA adóalap (2020, 1000 Ft)
   #   - GZDSZRV21 : Gazdasági szervezetek száma 1000 főre (2021, db)
   endogen_var22 <- "FIDESZ_LA"
-  exogen_vars22 <- c("N65_XAR21", "UNI_ARANY", "POP21", "SZJA_2020", "GZDSZRV21")
+  exogen_vars22 <- c("N65_XAR21", "UNI_AR", "POP21", "SZJA_2020", "GZDSZRV21")
 
   reg_prep22 <- prepare_regression_data(
     attr_dt     = jaras22,
@@ -215,7 +215,9 @@ run_fidesz_jaras_2022 <- function(
 
   # Standardizált OLS és SEM modellek az effektusméretek összevetéséhez
   OLS22_std <- stats::lm(reg_prep22_std$formula, data = reg_prep22_std$data)
+  OLS22_std$call$formula <- reg_prep22_std$formula
   SEM22_std <- spatialreg::errorsarlm(reg_prep22_std$formula, data = reg_prep22_std$data, listw = listw22)
+  SEM22_std$call$formula <- reg_prep22_std$formula
 
   # Együtthatók mentése CSV-be
   if (!is.null(suite22$models$SEM)) {

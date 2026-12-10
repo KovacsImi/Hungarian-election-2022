@@ -1,120 +1,21 @@
-<!DOCTYPE html>
-<html lang='hu'>
-<head>
-<meta charset='utf-8'>
-<title>Fidesz–KDNP járási eredmények (2022) – OLS és SEM regressziós modellek</title>
-<style>body{font-family: 'Segoe UI', Arial, sans-serif; margin: 24px; color: #222;} table{border-collapse: collapse; font-size: 13.5px;} caption{font-weight: bold; font-size: 15px; margin-bottom: 8px; text-align: left;} th, td{padding: 6px 12px; border-bottom: 1px solid #ddd;} th{background-color: #f4f6f8; border-top: 2px solid #333; border-bottom: 2px solid #333;}</style>
-</head>
-<body>
-<table class="table table-striped table-hover table-condensed" style="width: auto !important; border-bottom: 0;">
-<caption>Fidesz–KDNP járási eredmények (2022) – OLS és SEM regressziós modellek</caption>
- <thead>
-  <tr>
-   <th style="text-align:left;"> Változó / Mutató </th>
-   <th style="text-align:right;"> 2022 OLS </th>
-   <th style="text-align:right;"> 2022 OLS (Std) </th>
-   <th style="text-align:right;"> 2022 SEM </th>
-   <th style="text-align:right;"> 2022 SEM (Std) </th>
-  </tr>
- </thead>
-<tbody>
-  <tr>
-   <td style="text-align:left;"> Konstans (Intercept) </td>
-   <td style="text-align:right;"> 98.21*** </td>
-   <td style="text-align:right;"> -0.00000 </td>
-   <td style="text-align:right;"> 93.38*** </td>
-   <td style="text-align:right;"> -0.10 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> 65 év felettiek aránya (%) </td>
-   <td style="text-align:right;"> -0.89*** </td>
-   <td style="text-align:right;"> -0.28*** </td>
-   <td style="text-align:right;"> -0.93*** </td>
-   <td style="text-align:right;"> -0.29*** </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> Felsőfokú végzettségűek aránya (%) </td>
-   <td style="text-align:right;"> -0.26* </td>
-   <td style="text-align:right;"> -0.14* </td>
-   <td style="text-align:right;"> -0.28*** </td>
-   <td style="text-align:right;"> -0.15*** </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> Állandó lakónépesség (fő) </td>
-   <td style="text-align:right;"> -0.00004** </td>
-   <td style="text-align:right;"> -0.18** </td>
-   <td style="text-align:right;"> -0.00003*** </td>
-   <td style="text-align:right;"> -0.13*** </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> 1 főre jutó SZJA adóalap (ezer Ft) </td>
-   <td style="text-align:right;"> -0.01*** </td>
-   <td style="text-align:right;"> -0.49*** </td>
-   <td style="text-align:right;"> -0.01*** </td>
-   <td style="text-align:right;"> -0.52*** </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;border-bottom: 2px solid #444;"> Gazdasági szervezetek száma (db / 1000 fő) </td>
-   <td style="text-align:right;border-bottom: 2px solid #444;"> -0.01 </td>
-   <td style="text-align:right;border-bottom: 2px solid #444;"> -0.05 </td>
-   <td style="text-align:right;border-bottom: 2px solid #444;"> 0.02*** </td>
-   <td style="text-align:right;border-bottom: 2px solid #444;"> 0.16*** </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> Nagelkerke R² </td>
-   <td style="text-align:right;">  </td>
-   <td style="text-align:right;">  </td>
-   <td style="text-align:right;"> 0.82 </td>
-   <td style="text-align:right;"> 0.82 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> Lambda / Rho </td>
-   <td style="text-align:right;">  </td>
-   <td style="text-align:right;">  </td>
-   <td style="text-align:right;"> 0.80 </td>
-   <td style="text-align:right;"> 0.80 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> R² </td>
-   <td style="text-align:right;"> 0.67 </td>
-   <td style="text-align:right;"> 0.67 </td>
-   <td style="text-align:right;">  </td>
-   <td style="text-align:right;">  </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> Korrigált R² </td>
-   <td style="text-align:right;"> 0.67 </td>
-   <td style="text-align:right;"> 0.67 </td>
-   <td style="text-align:right;">  </td>
-   <td style="text-align:right;">  </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> AIC </td>
-   <td style="text-align:right;"> 1203.7 </td>
-   <td style="text-align:right;"> 351.0 </td>
-   <td style="text-align:right;"> 1089.5 </td>
-   <td style="text-align:right;"> 236.8 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> BIC </td>
-   <td style="text-align:right;"> 1226.6 </td>
-   <td style="text-align:right;"> 374.0 </td>
-   <td style="text-align:right;"> 1115.7 </td>
-   <td style="text-align:right;"> 263.1 </td>
-  </tr>
-  <tr>
-   <td style="text-align:left;"> Megfigyelések (N) </td>
-   <td style="text-align:right;"> 197 </td>
-   <td style="text-align:right;"> 197 </td>
-   <td style="text-align:right;"> 197 </td>
-   <td style="text-align:right;"> 197 </td>
-  </tr>
-</tbody>
-<tfoot>
-<tr><td style="padding: 0; " colspan="100%"><span style="font-style: italic;">Megjegyzés: </span></td></tr>
-<tr><td style="padding: 0; " colspan="100%">
-<sup></sup> Szignifikanciaszintek: * p &lt; 0.05; ** p &lt; 0.01; *** p &lt; 0.001</td></tr>
-</tfoot>
+
+<table style="text-align:center"><caption><strong>Regressziós modellek</strong></caption>
+<tr><td colspan="9" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left"></td><td colspan="8"><em>Dependent variable:</em></td></tr>
+<tr><td></td><td colspan="8" style="border-bottom: 1px solid black"></td></tr>
+<tr><td style="text-align:left"></td><td colspan="4">Fidesz-KDNP listás eredményei 2018</td><td colspan="4">Fidesz-KDNP listás eredményei 2022</td></tr>
+<tr><td style="text-align:left"></td><td colspan="2"><em>OLS</em></td><td colspan="2"><em>spatial</em></td><td colspan="2"><em>OLS</em></td><td colspan="2"><em>spatial</em></td></tr>
+<tr><td style="text-align:left"></td><td colspan="2"><em></em></td><td colspan="2"><em>error</em></td><td colspan="2"><em></em></td><td colspan="2"><em>error</em></td></tr>
+<tr><td style="text-align:left"></td><td>Nyers (b)</td><td>Standardizált (β)</td><td>Nyers (b)</td><td>Standardizált (β)</td><td>Nyers (b)</td><td>Standardizált (β)</td><td>Nyers (b)</td><td>Standardizált (β)</td></tr>
+<tr><td style="text-align:left"></td><td>(1)</td><td>(2)</td><td>(3)</td><td>(4)</td><td>(5)</td><td>(6)</td><td>(7)</td><td>(8)</td></tr>
+<tr><td colspan="9" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left">Constant</td><td>75.77<sup>***</sup></td><td>-0.00</td><td>75.09<sup>***</sup></td><td>-0.11</td><td>98.27<sup>***</sup></td><td>-0.00</td><td>93.41<sup>***</sup></td><td>-0.10</td></tr>
+<tr><td style="text-align:left">65 év felettiek aránya</td><td>-0.48<sup>*</sup></td><td>-0.15<sup>*</sup></td><td>-0.68<sup>***</sup></td><td>-0.22<sup>***</sup></td><td>-0.89<sup>***</sup></td><td>-0.28<sup>***</sup></td><td>-0.93<sup>***</sup></td><td>-0.29<sup>***</sup></td></tr>
+<tr><td style="text-align:left">Felsőfokú végzettségűek aránya</td><td>-0.18</td><td>-0.11</td><td>-0.21<sup>*</sup></td><td>-0.13<sup>*</sup></td><td>-0.28<sup>**</sup></td><td>-0.15<sup>**</sup></td><td>-0.30<sup>***</sup></td><td>-0.16<sup>***</sup></td></tr>
+<tr><td style="text-align:left">Lakónépesség száma</td><td>-0.00005<sup>***</sup></td><td>-0.26<sup>***</sup></td><td>-0.00003<sup>***</sup></td><td>-0.18<sup>***</sup></td><td>-0.00004<sup>**</sup></td><td>-0.17<sup>**</sup></td><td>-0.00003<sup>***</sup></td><td>-0.12<sup>***</sup></td></tr>
+<tr><td style="text-align:left">1 főre jutó SZJA adóalap 1000 forintban</td><td>-0.01<sup>***</sup></td><td>-0.34<sup>***</sup></td><td>-0.01<sup>***</sup></td><td>-0.36<sup>***</sup></td><td>-0.01<sup>***</sup></td><td>-0.49<sup>***</sup></td><td>-0.01<sup>***</sup></td><td>-0.51<sup>***</sup></td></tr>
+<tr><td style="text-align:left">Gazdasági szervezetek száma 1000 főre</td><td>-0.001</td><td>-0.01</td><td>0.02<sup>**</sup></td><td>0.19<sup>**</sup></td><td>-0.01</td><td>-0.05</td><td>0.02<sup>***</sup></td><td>0.17<sup>***</sup></td></tr>
+<tr><td colspan="9" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left">Nagelkerke R2</td><td></td><td></td><td>0.70</td><td>0.70</td><td></td><td></td><td>0.82</td><td>0.82</td></tr>
+<tr><td style="text-align:left">Lambda</td><td></td><td></td><td>0.80</td><td>0.80</td><td></td><td></td><td>0.81</td><td>0.81</td></tr>
+<tr><td style="text-align:left">R<sup>2</sup></td><td>0.41</td><td>0.41</td><td></td><td></td><td>0.68</td><td>0.68</td><td></td><td></td></tr>
+<tr><td style="text-align:left">Adjusted R<sup>2</sup></td><td>0.40</td><td>0.40</td><td></td><td></td><td>0.67</td><td>0.67</td><td></td><td></td></tr>
+<tr><td colspan="9" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left"><em>Note:</em></td><td colspan="8" style="text-align:right"><sup>*</sup>p<0.05; <sup>**</sup>p<0.01; <sup>***</sup>p<0.001</td></tr>
 </table>
-</body>
-</html>

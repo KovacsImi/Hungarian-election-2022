@@ -1,0 +1,106 @@
+==============================================================================
+Fidesz–KDNP 2018 (Járás) – SEM modell diagnosztika
+Generálva: 2026-12-10 16:57:51
+==============================================================================
+
+--- Végső kiválasztott SEM18 modell összefoglalója ---
+
+Call:spatialreg::errorsarlm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR +     POP18 + SZJA_2018 + GZDSZRV18, data = data, listw = listw)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-13.29708  -2.27793   0.14143   2.27370   8.34302 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                 Estimate    Std. Error z value    Pr(>|z|)
+(Intercept) 75.0946297407  3.8279455008 19.6175   < 2.2e-16
+N65_XAR18   -0.6841452210  0.1827363402 -3.7439   0.0001812
+UNI_AR      -0.2080419981  0.0873614756 -2.3814   0.0172473
+POP18       -0.0000329563  0.0000084607 -3.8952 0.000098111
+SZJA_2018   -0.0119721374  0.0025867389 -4.6283 0.000003687
+GZDSZRV18    0.0211815756  0.0068042140  3.1130   0.0018519
+
+Lambda: 0.80308, LR test value: 128.92, p-value: < 2.22e-16
+Asymptotic standard error: 0.047315
+    z-value: 16.973, p-value: < 2.22e-16
+Wald statistic: 288.09, p-value: < 2.22e-16
+
+Log likelihood: -559.3229 for error model
+ML residual variance (sigma squared): 14.377, (sigma: 3.7917)
+Nagelkerke pseudo-R-squared: 0.69547 
+Number of observations: 197 
+Number of parameters estimated: 8 
+AIC: 1134.6, (AIC for lm: 1261.6)
+
+
+--- Standardizált SEM18 modell (béta súlyok) ---
+
+Call:spatialreg::errorsarlm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR +     POP18 + SZJA_2018 + GZDSZRV18, data = reg_prep18_std$data,     listw = listw18)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-1.768698 -0.302996  0.018812  0.302434  1.109738 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+             Estimate Std. Error z value    Pr(>|z|)
+(Intercept) -0.114734   0.183414 -0.6255   0.5316108
+N65_XAR18   -0.218845   0.058454 -3.7439   0.0001812
+UNI_AR      -0.129622   0.054431 -2.3814   0.0172473
+POP18       -0.178776   0.045896 -3.8952 0.000098111
+SZJA_2018   -0.364005   0.078648 -4.6283 0.000003687
+GZDSZRV18    0.193780   0.062248  3.1130   0.0018519
+
+Lambda: 0.80308, LR test value: 128.92, p-value: < 2.22e-16
+Asymptotic standard error: 0.047315
+    z-value: 16.973, p-value: < 2.22e-16
+Wald statistic: 288.09, p-value: < 2.22e-16
+
+Log likelihood: -161.9147 for error model
+ML residual variance (sigma squared): 0.25436, (sigma: 0.50434)
+Nagelkerke pseudo-R-squared: 0.69547 
+Number of observations: 197 
+Number of parameters estimated: 8 
+AIC: 339.83, (AIC for lm: 466.75)
+
+
+--- Diagnosztikai próbák összesítő táblázata ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  7.31432956 0.1982930                 TRUE
+        Moran's I a reziduálisokon -0.03628800 0.7631109                 TRUE
+     Kolmogorov-Smirnov normalitás  0.04213804 0.8754158                 TRUE
+           Shapiro-Wilk normalitás  0.99180872 0.3333271                 TRUE
+
+--- Részletes teszt kimenetek ---
+
+	studentized Breusch-Pagan test
+
+data:  
+BP = 7.3143, df = 5, p-value = 0.1983
+
+
+	Moran I test under randomisation
+
+data:  res  
+weights: listw    
+
+Moran I statistic standard deviate = -0.71635, p-value = 0.7631
+alternative hypothesis: greater
+sample estimates:
+Moran I statistic       Expectation          Variance 
+     -0.036287999      -0.005102041       0.001895279 
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  res
+D = 0.042138, p-value = 0.8754
+alternative hypothesis: two-sided
+
+
+	Shapiro-Wilk normality test
+
+data:  res
+W = 0.99181, p-value = 0.3333
+

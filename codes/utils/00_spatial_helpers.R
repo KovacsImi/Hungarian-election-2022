@@ -10,7 +10,7 @@
 # Modernizációs cserék (2022 -> jelenlegi verzió):
 #   - rgdal::readOGR()    -> sf::read_sf() + sf::st_drop_geometry()
 #   - spdep::lm.LMtests() -> spdep::lm.RStests()
-#   - UNI2                -> UNI_ARANY (30+ népességre vetített diplomás arány)
+#   - UNI2                -> UNI_AR (30+ népességre vetített diplomás arány)
 #   - spplot/choroLayer   -> ggplot2 + sf (EOV / EPSG:23700 vetület)
 #   - pszeudo-R2/diagnosztikák és projektgyökér keresése bevált CRAN csomagokkal
 #     (rprojroot, psych::KMO, broom, ggplot2::stat_qq)
@@ -121,7 +121,7 @@ save_ggplot_png <- function(plot_obj, file_path, width = 10, height = 6.2, dpi =
 #' Járási shapefile és attribútumtábla beolvasása az új sf-logikával
 #'
 #' @param shp_path A .shp fájl elérési útja (pl. "shape_file_jaras/jaras.shp").
-#' @param convert_uni_to_pct Logikai; ha TRUE és az UNI_ARANY [0, 1] skálán van
+#' @param convert_uni_to_pct Logikai; ha TRUE és az UNI_AR (vagy UNI_ARANY) [0, 1] skálán van
 #'   (max <= 1), átszámítja százalékos [0, 100] skálára, hogy összhangban legyen
 #'   a többi arány- és százalékos változóval (pl. N65_XAR21, FIDESZ_LA).
 #' @return Lista: `geo` (sf objektum) és `data` (data.table, geometria nélkül).
@@ -133,21 +133,23 @@ load_jaras_data <- function(shp_path, convert_uni_to_pct = TRUE) {
   geo_sf <- sf::read_sf(shp_path)
   attr_dt <- data.table::as.data.table(sf::st_drop_geometry(geo_sf))
 
-  # A shapefile-ban az UNI_ARANY [0, 1] arányként szerepel (2 tizedesjegyre
-  # kerekítve a .dbf fájlban), míg a korcsoport-arányok (N65_XAR21) és a
-  # pártok listás eredményei (FIDESZ_LA) százalékos [0, 100] formában vannak.
-  # A 100-zal való szorzás egységesíti a béta együtthatók értelmezését
-  # (1 százalékpont változás hatása) anélkül, hogy az AIC/BIC/p-értékek változnának.
-  if (isTRUE(convert_uni_to_pct) && "UNI_ARANY" %in% names(attr_dt)) {
-    max_uni <- suppressWarnings(max(attr_dt$UNI_ARANY, na.rm = TRUE))
+  # A shapefile-ban az UNI_AR [0, 1] arányként szerepel, míg a korcsoport-arányok
+  # (N65_XAR18 / N65_XAR21) és a pártok listás eredményei (FIDESZ18_A / FIDESZ_LA)
+  # százalékos [0, 100] formában vannak. A 100-zal való szorzás egységesíti a béta
+  # együtthatók értelmezését (1 százalékpont változás hatása) az AIC/BIC/p-értékek
+  # változása nélkül.
+  uni_col <- intersect(c("UNI_AR", "UNI_ARANY"), names(attr_dt))[1]
+  if (isTRUE(convert_uni_to_pct) && !is.na(uni_col)) {
+    max_uni <- suppressWarnings(max(attr_dt[[uni_col]], na.rm = TRUE))
     if (is.finite(max_uni) && max_uni <= 1.0001) {
-      attr_dt[, UNI_ARANY_RAW := UNI_ARANY]
-      attr_dt[, UNI_ARANY := UNI_ARANY * 100]
-      geo_sf$UNI_ARANY_RAW <- geo_sf$UNI_ARANY
-      geo_sf$UNI_ARANY <- geo_sf$UNI_ARANY * 100
+      raw_col <- paste0(uni_col, "_RAW")
+      attr_dt[, (raw_col) := get(uni_col)]
+      attr_dt[, (uni_col) := get(uni_col) * 100]
+      geo_sf[[raw_col]] <- geo_sf[[uni_col]]
+      geo_sf[[uni_col]] <- geo_sf[[uni_col]] * 100
       message(
-        "Megjegyzés: Az UNI_ARANY változó [0, 1] skáláról [0, 100] százalékos ",
-        "skálára lett átszámítva (UNI_ARANY * 100)."
+        "Megjegyzés: A(z) ", uni_col, " változó [0, 1] skáláról [0, 100] százalékos ",
+        "skálára lett átszámítva (", uni_col, " * 100)."
       )
     }
   }
@@ -257,7 +259,7 @@ prepare_regression_data <- function(attr_dt,
   }
 
   exog_dt <- dt[, ..out_exogen]
-  reg_formula <- stats::as.formula(paste(endogen_var, "~ ."))
+  reg_formula <- stats::reformulate(out_exogen, response = endogen_var)
 
   list(
     data        = dt,
@@ -290,6 +292,7 @@ compute_kmo <- function(exog_df) {
 #' @return Lista az OLS modellel és a kollinearitási mutatókkal.
 run_ols_and_collinearity <- function(reg_formula, data, exogen_data) {
   ols_model <- stats::lm(reg_formula, data = data)
+  ols_model$call$formula <- reg_formula
   vif_vals  <- car::vif(ols_model)
   coll_diag <- olsrr::ols_coll_diag(ols_model)
   kmo_res   <- compute_kmo(exogen_data)
@@ -371,10 +374,17 @@ fit_spatial_model_suite <- function(reg_formula,
   if (is.null(ols_model)) {
     ols_model <- stats::lm(reg_formula, data = data)
   }
+  ols_model$call$formula <- reg_formula
 
   fit_safely <- function(expr) {
     tryCatch(
-      list(model = eval.parent(substitute(expr)), error = NULL),
+      {
+        mod <- eval.parent(substitute(expr))
+        if (!is.null(mod) && !is.null(mod$call)) {
+          mod$call$formula <- reg_formula
+        }
+        list(model = mod, error = NULL)
+      },
       error = function(e) list(model = NULL, error = conditionMessage(e))
     )
   }
@@ -593,13 +603,36 @@ run_model_diagnostics <- function(model,
     save_ggplot_png(p_hist, path_hist, width = 8, height = 5.5)
     plot_paths <- c(plot_paths, hist = path_hist)
 
-    # B) Standardizált reziduálisok Q-Q diagramja ggplot2 stat_qq/stat_qq_line segítségével
-    p_qq <- ggplot2::ggplot(diag_df, ggplot2::aes(sample = std_res)) +
-      ggplot2::stat_qq(color = "#1F3A5F", size = 1.8, alpha = 0.8) +
-      ggplot2::stat_qq_line(color = "#D62728", linewidth = 0.9) +
+    # B) Standardizált reziduálisok Q-Q diagramja 95%-os konfidencia-intervallummal
+    # (car::qqPlot normal-kvantilis pontonkénti sávformulája alapján)
+    qq_n     <- nrow(diag_df)
+    qq_p     <- stats::ppoints(qq_n)
+    qq_z     <- stats::qnorm(qq_p)
+    qq_ord   <- sort(diag_df$std_res)
+    q_x      <- stats::quantile(qq_ord, probs = c(0.25, 0.75), na.rm = TRUE)
+    q_z      <- stats::qnorm(c(0.25, 0.75))
+    qq_slope <- diff(q_x) / diff(q_z)
+    qq_int   <- q_x[1] - qq_slope * q_z[1]
+    qq_fit   <- qq_int + qq_slope * qq_z
+    qq_se    <- (qq_slope / stats::dnorm(qq_z)) * sqrt(qq_p * (1 - qq_p) / qq_n)
+    qq_crit  <- stats::qnorm(0.975)
+    qq_df <- data.frame(
+      theoretical = qq_z,
+      sample      = qq_ord,
+      fit         = qq_fit,
+      lower       = qq_fit - qq_crit * qq_se,
+      upper       = qq_fit + qq_crit * qq_se
+    )
+
+    p_qq <- ggplot2::ggplot(qq_df, ggplot2::aes(x = theoretical)) +
+      ggplot2::geom_ribbon(ggplot2::aes(ymin = lower, ymax = upper), fill = "#4C78A8", alpha = 0.16) +
+      ggplot2::geom_line(ggplot2::aes(y = lower), linetype = "dashed", color = "#2166AC", linewidth = 0.65) +
+      ggplot2::geom_line(ggplot2::aes(y = upper), linetype = "dashed", color = "#2166AC", linewidth = 0.65) +
+      ggplot2::geom_line(ggplot2::aes(y = fit), color = "#D62728", linewidth = 0.95) +
+      ggplot2::geom_point(ggplot2::aes(y = sample), color = "#1F3A5F", size = 1.9, alpha = 0.85) +
       ggplot2::labs(
         title    = paste0(model_label, " – Normalitás Q–Q diagram"),
-        subtitle = sprintf("Shapiro–Wilk W = %.4f (p = %.3f)", sw_res$statistic, sw_res$p.value),
+        subtitle = sprintf("Shapiro–Wilk W = %.4f (p = %.3f) | 95%%-os konfidencia-intervallum", sw_res$statistic, sw_res$p.value),
         x        = "Elméleti normális kvantilisek",
         y        = "Minta kvantilisek (standardizált reziduálisok)"
       ) +
@@ -635,34 +668,26 @@ run_model_diagnostics <- function(model,
       map_sf$fitted_val   <- fit
       map_sf$residual_val <- res
 
-      # Közös színskála a megfigyelt és illesztett térképhez
+      # Közös színskála a külön PNG-be mentett megfigyelt és illesztett térképhez
       val_range <- range(c(map_sf$observed_val, map_sf$fitted_val), na.rm = TRUE)
 
-      p_obs <- ggplot2::ggplot(map_sf) +
-        ggplot2::geom_sf(ggplot2::aes(fill = observed_val), color = "grey35", linewidth = 0.18) +
-        ggplot2::scale_fill_distiller(palette = "YlOrRd", direction = 1, limits = val_range, name = "%") +
-        ggplot2::labs(title = "Tényleges (megfigyelt) értékek") +
-        ggplot2::theme_void(base_size = 11) +
-        ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", hjust = 0.5))
-
-      p_fit <- ggplot2::ggplot(map_sf) +
-        ggplot2::geom_sf(ggplot2::aes(fill = fitted_val), color = "grey35", linewidth = 0.18) +
-        ggplot2::scale_fill_distiller(palette = "YlOrRd", direction = 1, limits = val_range, name = "%") +
-        ggplot2::labs(title = paste0("Becsült (illesztett) értékek – ", model_label)) +
-        ggplot2::theme_void(base_size = 11) +
-        ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", hjust = 0.5))
-
-      # Ha cowplot elérhető, egymás mellé rakjuk a két térképet
-      if (requireNamespace("cowplot", quietly = TRUE)) {
-        p_comp <- cowplot::plot_grid(p_obs, p_fit, ncol = 2)
-        path_comp <- file.path(plots_dir, paste0(file_prefix, "_megfigyelt_vs_illesztett_terkep.png"))
-        save_ggplot_png(p_comp, path_comp, width = 14, height = 5.5)
-        plot_paths <- c(plot_paths, observed_vs_fitted_map = path_comp)
-      } else {
-        path_fit <- file.path(plots_dir, paste0(file_prefix, "_illesztett_terkep.png"))
-        save_ggplot_png(p_fit, path_fit, width = 9.5, height = 6)
-        plot_paths <- c(plot_paths, fitted_map = path_fit)
+      build_value_map <- function(col_name, map_title) {
+        ggplot2::ggplot(map_sf) +
+          ggplot2::geom_sf(ggplot2::aes(fill = .data[[col_name]]), color = "grey35", linewidth = 0.18) +
+          ggplot2::scale_fill_distiller(palette = "YlOrRd", direction = 1, limits = val_range, name = "%") +
+          ggplot2::labs(title = map_title) +
+          ggplot2::theme_void(base_size = 12) +
+          ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", hjust = 0.5))
       }
+
+      p_obs <- build_value_map("observed_val", paste0(model_label, " – Tényleges (megfigyelt) értékek"))
+      p_fit <- build_value_map("fitted_val",   paste0(model_label, " – Becsült (illesztett) értékek"))
+
+      path_obs <- file.path(plots_dir, paste0(file_prefix, "_megfigyelt_terkep.png"))
+      path_fit <- file.path(plots_dir, paste0(file_prefix, "_illesztett_terkep.png"))
+      save_ggplot_png(p_obs, path_obs, width = 10, height = 6.2)
+      save_ggplot_png(p_fit, path_fit, width = 10, height = 6.2)
+      plot_paths <- c(plot_paths, observed_map = path_obs, fitted_map = path_fit)
 
       # Reziduális térkép szimmetrikus divergens színskálával
       max_abs_res <- max(abs(map_sf$residual_val), na.rm = TRUE)

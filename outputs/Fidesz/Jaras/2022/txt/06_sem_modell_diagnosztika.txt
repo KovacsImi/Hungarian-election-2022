@@ -1,83 +1,83 @@
 ==============================================================================
 Fidesz–KDNP 2022 (Járás) – SEM modell diagnosztika
-Generálva: 2026-12-07 17:48:44
+Generálva: 2026-12-10 16:57:45
 ==============================================================================
 
 --- Végső kiválasztott SEM22 modell összefoglalója ---
 
-Call:spatialreg::errorsarlm(formula = reg_formula, data = data, listw = listw)
+Call:spatialreg::errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR +     POP21 + SZJA_2020 + GZDSZRV21, data = data, listw = listw)
 
 Residuals:
       Min        1Q    Median        3Q       Max 
--11.02292  -1.86514   0.24256   2.38985   8.62052 
+-10.92472  -1.89070   0.13371   2.35789   8.56549 
 
 Type: error 
 Coefficients: (asymptotic standard errors) 
                  Estimate    Std. Error z value  Pr(>|z|)
-(Intercept) 93.3830443751  3.2339523791 28.8758 < 2.2e-16
-N65_XAR21   -0.9274191422  0.1417624635 -6.5421 6.068e-11
-UNI_ARANY   -0.2843889288  0.0771636842 -3.6855 0.0002282
-POP21       -0.0000276133  0.0000076589 -3.6054 0.0003117
-SZJA_2020   -0.0131959548  0.0016950163 -7.7851 6.883e-15
-GZDSZRV21    0.0200919275  0.0060226419  3.3361 0.0008497
+(Intercept) 93.4115739994  3.2278452904 28.9393 < 2.2e-16
+N65_XAR21   -0.9306747202  0.1413561566 -6.5839 4.583e-11
+UNI_AR      -0.3007012609  0.0779461913 -3.8578 0.0001144
+POP21       -0.0000263416  0.0000077163 -3.4138 0.0006407
+SZJA_2020   -0.0131207521  0.0016898929 -7.7643 8.216e-15
+GZDSZRV21    0.0202881895  0.0060051069  3.3785 0.0007289
 
-Lambda: 0.80487, LR test value: 116.2, p-value: < 2.22e-16
-Asymptotic standard error: 0.047038
-    z-value: 17.111, p-value: < 2.22e-16
-Wald statistic: 292.79, p-value: < 2.22e-16
+Lambda: 0.80683, LR test value: 116.77, p-value: < 2.22e-16
+Asymptotic standard error: 0.046733
+    z-value: 17.265, p-value: < 2.22e-16
+Wald statistic: 298.07, p-value: < 2.22e-16
 
-Log likelihood: -536.7342 for error model
-ML residual variance (sigma squared): 11.418, (sigma: 3.379)
-Nagelkerke pseudo-R-squared: 0.8195 
+Log likelihood: -536.1445 for error model
+ML residual variance (sigma squared): 11.335, (sigma: 3.3668)
+Nagelkerke pseudo-R-squared: 0.82058 
 Number of observations: 197 
 Number of parameters estimated: 8 
-AIC: 1089.5, (AIC for lm: 1203.7)
+AIC: 1088.3, (AIC for lm: 1203.1)
 
 
 --- Standardizált SEM22 modell (béta súlyok) ---
 
-Call:spatialreg::errorsarlm(formula = reg_prep22_std$formula, data = reg_prep22_std$data,     listw = listw22)
+Call:spatialreg::errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR +     POP21 + SZJA_2020 + GZDSZRV21, data = reg_prep22_std$data,     listw = listw22)
 
 Residuals:
       Min        1Q    Median        3Q       Max 
--1.265944 -0.214205  0.027857  0.274466  0.990037 
+-1.254666 -0.217140  0.015356  0.270796  0.983716 
 
 Type: error 
 Coefficients: (asymptotic standard errors) 
              Estimate Std. Error z value  Pr(>|z|)
-(Intercept) -0.102131   0.142421 -0.7171 0.4733072
-N65_XAR21   -0.286353   0.043771 -6.5421 6.068e-11
-UNI_ARANY   -0.153271   0.041587 -3.6855 0.0002282
-POP21       -0.128402   0.035614 -3.6054 0.0003117
-SZJA_2020   -0.515659   0.066236 -7.7851 6.883e-15
-GZDSZRV21    0.164535   0.049320  3.3361 0.0008497
+(Intercept) -0.103407   0.143354 -0.7213 0.4706986
+N65_XAR21   -0.287358   0.043646 -6.5839 4.583e-11
+UNI_AR      -0.161764   0.041932 -3.8578 0.0001144
+POP21       -0.122489   0.035881 -3.4138 0.0006407
+SZJA_2020   -0.512721   0.066036 -7.7643 8.216e-15
+GZDSZRV21    0.166142   0.049176  3.3785 0.0007289
 
-Lambda: 0.80487, LR test value: 116.2, p-value: < 2.22e-16
-Asymptotic standard error: 0.047038
-    z-value: 17.111, p-value: < 2.22e-16
-Wald statistic: 292.79, p-value: < 2.22e-16
+Lambda: 0.80683, LR test value: 116.77, p-value: < 2.22e-16
+Asymptotic standard error: 0.046733
+    z-value: 17.265, p-value: < 2.22e-16
+Wald statistic: 298.07, p-value: < 2.22e-16
 
-Log likelihood: -110.3949 for error model
-ML residual variance (sigma squared): 0.1506, (sigma: 0.38807)
-Nagelkerke pseudo-R-squared: 0.8195 
+Log likelihood: -109.8052 for error model
+ML residual variance (sigma squared): 0.14951, (sigma: 0.38667)
+Nagelkerke pseudo-R-squared: 0.82058 
 Number of observations: 197 
 Number of parameters estimated: 8 
-AIC: 236.79, (AIC for lm: 350.99)
+AIC: 235.61, (AIC for lm: 350.38)
 
 
 --- Diagnosztikai próbák összesítő táblázata ---
                              Teszt Statisztika    p_ertek Megfelelt_alpha_0_05
- Breusch-Pagan homoszkedaszticitás  3.85076742 0.57109578                 TRUE
-        Moran's I a reziduálisokon -0.02187143 0.65001625                 TRUE
-     Kolmogorov-Smirnov normalitás  0.05573310 0.57327097                 TRUE
-           Shapiro-Wilk normalitás  0.98368541 0.02196301                FALSE
+ Breusch-Pagan homoszkedaszticitás  3.58890251 0.60998030                 TRUE
+        Moran's I a reziduálisokon -0.02196797 0.65084180                 TRUE
+     Kolmogorov-Smirnov normalitás  0.05958596 0.48631945                 TRUE
+           Shapiro-Wilk normalitás  0.98363865 0.02162041                FALSE
 
 --- Részletes teszt kimenetek ---
 
 	studentized Breusch-Pagan test
 
 data:  
-BP = 3.8508, df = 5, p-value = 0.5711
+BP = 3.5889, df = 5, p-value = 0.61
 
 
 	Moran I test under randomisation
@@ -85,22 +85,22 @@ BP = 3.8508, df = 5, p-value = 0.5711
 data:  res  
 weights: listw    
 
-Moran I statistic standard deviate = -0.38536, p-value = 0.65
+Moran I statistic standard deviate = -0.38759, p-value = 0.6508
 alternative hypothesis: greater
 sample estimates:
 Moran I statistic       Expectation          Variance 
-     -0.021871428      -0.005102041       0.001893613 
+     -0.021967972      -0.005102041       0.001893504 
 
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  res
-D = 0.055733, p-value = 0.5733
+D = 0.059586, p-value = 0.4863
 alternative hypothesis: two-sided
 
 
 	Shapiro-Wilk normality test
 
 data:  res
-W = 0.98369, p-value = 0.02196
+W = 0.98364, p-value = 0.02162
 

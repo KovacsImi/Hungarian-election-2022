@@ -6,7 +6,8 @@
 # Modernizáció (2022 -> jelenlegi verzió):
 #   - rgdal::readOGR()    -> sf::read_sf() + sf::st_drop_geometry()
 #   - spdep::lm.LMtests() -> spdep::lm.RStests()
-#   - UNI2                -> UNI_ARANY (hibásan képzett mutató cseréje)
+#   - UNI2                -> UNI_AR (egyetemi végzettségűek aránya, %)
+#   - Elérési út frissítve: shape_file_jaras/2018/jaras.shp
 #   - Moduláris felépítés + minden konzol kimenet mentése .txt fájlokba
 #   - Ábrák és táblák exportálása: outputs/Fidesz/Jaras/2018/
 # ==============================================================================
@@ -39,18 +40,18 @@ PROJECT_ROOT <- find_project_root()
 #' @param shp_candidates Lehetséges 2018-as shapefile útvonalak (relatívan a
 #'   projekt gyökeréhez).
 #' @param ref_2022_shp A 2022-es shapefile útja; ha a 2018-as shapefile-ban
-#'   még csak UNI2 szerepel, az UNI_ARANY (2016-os mikrocenzus) átemelhető innen.
+#'   még hiányozna az UNI_AR (2016-os mikrocenzus), átemelhető innen.
 #' @param out_base Kimeneti alapmappa.
 #' @param convert_uni_to_pct Százalékos [0, 100] skálára alakítsa-e az UNI_ARANY-t.
 #' @return Eredmény-lista (modellek, tesztek, diagnosztika) vagy NULL, ha a
 #'   2018-as shapefile még nem érhető el a munkakönyvtárban.
 run_fidesz_jaras_2018 <- function(
     shp_candidates = c(
+      "shape_file_jaras/2018/jaras.shp",
       "shape_file_jaras/jaras_2018.shp",
-      "shape_file_jaras_2018/jaras.shp",
-      "Maps/2018/jarasterkep_BPker_2018/jaras.shp"
+      "shape_file_jaras_2018/jaras.shp"
     ),
-    ref_2022_shp = "shape_file_jaras/jaras.shp",
+    ref_2022_shp = "shape_file_jaras/2022/jaras.shp",
     out_base = file.path(PROJECT_ROOT, "outputs/Fidesz/Jaras/2018"),
     convert_uni_to_pct = TRUE
 ) {
@@ -69,13 +70,13 @@ run_fidesz_jaras_2018 <- function(
       "Keresett elérési utak:",
       paste0("  - ", shp_candidates),
       "",
-      "A jelenlegi 'shape_file_jaras/jaras.shp' adatbázis csak a 2022-es választási",
+      "A 2022-es 'shape_file_jaras/2022/jaras.shp' adatbázis csak a 2022-es választási",
       "és a 2019–2021-es exogén adatokat tartalmazza (hiányzik belőle pl. a",
-      "FIDESZ_AR2, K65XARA, SZJAMUNK2, GAZD_SZER2 változó).",
+      "FIDESZ18_A, N65_XAR18, POP18, SZJA_2018, GZDSZRV18 változó).",
       "",
       "Teendő a 2018-as elemzés futtatásához:",
-      "  Helyezze el a 2018-as járási shapefile-t (pl. 'shape_file_jaras_2018/jaras.shp'",
-      "  vagy 'shape_file_jaras/jaras_2018.shp'), majd futtassa újra ezt a scriptet."
+      "  Helyezze el a 2018-as járási shapefile-t (pl. 'shape_file_jaras/2018/jaras.shp'),",
+      "  majd futtassa újra ezt a scriptet."
     )
     capture_to_txt(
       file_path = file.path(out_dirs$txt, "00_hianyzo_2018_adatok.txt"),
@@ -92,20 +93,20 @@ run_fidesz_jaras_2018 <- function(
   jaras18_geo <- loaded18$geo
   jaras18     <- loaded18$data
 
-  # Ha a 2018-as shapefile-ban még UNI2 szerepel UNI_ARANY helyett, a 2016-os
-  # mikrocenzusból származó UNI_ARANY átemelhető a 2022-es shapefile-ból
+  # Ha a 2018-as shapefile-ban esetleg még hiányozna az UNI_AR, a 2016-os
+  # mikrocenzusból származó UNI_AR átemelhető a 2022-es shapefile-ból
   # (a dolgozat 4.4 pontja alapján mindkét évben ugyanaz a 2016-os végzettségi adat szerepel).
-  if (!"UNI_ARANY" %in% names(jaras18)) {
+  if (!"UNI_AR" %in% names(jaras18)) {
     ref_path <- file.path(PROJECT_ROOT, ref_2022_shp)
     if (file.exists(ref_path)) {
       ref_loaded <- load_jaras_data(ref_path, convert_uni_to_pct = convert_uni_to_pct)
       ref_dt <- ref_loaded$data
       join_key <- intersect(c("POLY_ID", "JARASNEV", "JARASKOD"), intersect(names(jaras18), names(ref_dt)))[1]
-      if (!is.na(join_key) && "UNI_ARANY" %in% names(ref_dt)) {
-        lookup <- ref_dt[, c(join_key, "UNI_ARANY"), with = FALSE]
-        jaras18_geo$UNI_ARANY <- lookup$UNI_ARANY[match(jaras18[[join_key]], lookup[[join_key]])]
-        jaras18[, UNI_ARANY := jaras18_geo$UNI_ARANY]
-        message("Megjegyzés: Az UNI_ARANY változó a 2016-os mikrocenzus alapján átemelve a 2022-es táblából (kulcs: ", join_key, ").")
+      if (!is.na(join_key) && "UNI_AR" %in% names(ref_dt)) {
+        lookup <- ref_dt[, c(join_key, "UNI_AR"), with = FALSE]
+        jaras18_geo$UNI_AR <- lookup$UNI_AR[match(jaras18[[join_key]], lookup[[join_key]])]
+        jaras18[, UNI_AR := jaras18_geo$UNI_AR]
+        message("Megjegyzés: Az UNI_AR változó a 2016-os mikrocenzus alapján átemelve a 2022-es táblából (kulcs: ", join_key, ").")
       }
     }
   }
@@ -128,7 +129,7 @@ run_fidesz_jaras_2018 <- function(
     expr      = {
       cat("Betöltött shapefile:", shp_2018_path, "\n")
       cat("Járások száma (N):", nrow(jaras18), "| Oszlopok száma:", ncol(jaras18), "\n")
-      cat("Használt exogén egyetemi arány változó: UNI_ARANY (UNI2 lecserélve)\n\n")
+      cat("Használt exogén egyetemi arány változó: UNI_AR\n\n")
       cat("--- Queen szomszédsági struktúra összegzése ---\n")
       print(summary(weights18$nb))
       if (!is.na(weights18$gal_identical)) {
@@ -140,8 +141,8 @@ run_fidesz_jaras_2018 <- function(
   # ----------------------------------------------------------------------------
   # 3. LÉPÉS: Alapmodell definiálása, OLS becslés és multikollinearitás
   # ----------------------------------------------------------------------------
-  endogen_var18 <- "FIDESZ_AR2"
-  exogen_vars18 <- c("K65XARA", "UNI_ARANY", "POPULATION", "SZJAMUNK2", "GAZD_SZER2")
+  endogen_var18 <- "FIDESZ18_A"
+  exogen_vars18 <- c("N65_XAR18", "UNI_AR", "POP18", "SZJA_2018", "GZDSZRV18")
 
   reg_prep18 <- prepare_regression_data(
     attr_dt     = jaras18,
@@ -251,7 +252,9 @@ run_fidesz_jaras_2018 <- function(
 
   # Standardizált OLS és SEM modellek (összehasonlítható béta együtthatókhoz)
   OLS18_std <- stats::lm(reg_prep18_std$formula, data = reg_prep18_std$data)
+  OLS18_std$call$formula <- reg_prep18_std$formula
   SEM18_std <- spatialreg::errorsarlm(reg_prep18_std$formula, data = reg_prep18_std$data, listw = listw18)
+  SEM18_std$call$formula <- reg_prep18_std$formula
 
   # ----------------------------------------------------------------------------
   # 7. LÉPÉS: Kiválasztott SEM modell diagnosztikája és ábrák mentése

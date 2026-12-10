@@ -1,78 +1,75 @@
 ==============================================================================
 Fidesz–KDNP 2022 (Járás) – OLS alapmodell és multikollinearitás
-Generálva: 2026-12-07 17:48:37
+Generálva: 2026-12-10 16:57:40
 ==============================================================================
 
-Modell egyenlet: FIDESZ_LA ~ . 
-Exogén változók: N65_XAR21, UNI_ARANY, POP21, SZJA_2020, GZDSZRV21 
+Modell egyenlet: FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + SZJA_2020 + GZDSZRV21 
+Exogén változók: N65_XAR21, UNI_AR, POP21, SZJA_2020, GZDSZRV21 
 
 --- Leíró statisztikák ---
-   FIDESZ_LA       N65_XAR21       UNI_ARANY         POP21          SZJA_2020      GZDSZRV21     
- Min.   :33.35   Min.   :12.87   Min.   : 4.00   Min.   :  8390   Min.   : 868   Min.   : 75.16  
- 1st Qu.:50.16   1st Qu.:18.03   1st Qu.: 8.00   1st Qu.: 23955   1st Qu.:1152   1st Qu.:156.86  
- Median :56.93   Median :20.13   Median :10.00   Median : 36684   Median :1345   Median :184.59  
- Mean   :56.27   Mean   :19.93   Mean   :11.43   Mean   : 49954   Mean   :1427   Mean   :196.33  
- 3rd Qu.:62.31   3rd Qu.:21.92   3rd Qu.:14.00   3rd Qu.: 59270   3rd Qu.:1690   3rd Qu.:213.78  
- Max.   :73.97   Max.   :26.77   Max.   :31.00   Max.   :236293   Max.   :2363   Max.   :714.87  
+   FIDESZ_LA       N65_XAR21         UNI_AR           POP21          SZJA_2020      GZDSZRV21     
+ Min.   :33.35   Min.   :12.87   Min.   : 4.321   Min.   :  8390   Min.   : 868   Min.   : 75.16  
+ 1st Qu.:50.16   1st Qu.:18.03   1st Qu.: 8.079   1st Qu.: 23955   1st Qu.:1152   1st Qu.:156.86  
+ Median :56.93   Median :20.13   Median :10.367   Median : 36684   Median :1345   Median :184.59  
+ Mean   :56.27   Mean   :19.93   Mean   :11.424   Mean   : 49954   Mean   :1427   Mean   :196.33  
+ 3rd Qu.:62.31   3rd Qu.:21.92   3rd Qu.:13.626   3rd Qu.: 59270   3rd Qu.:1690   3rd Qu.:213.78  
+ Max.   :73.97   Max.   :26.77   Max.   :31.249   Max.   :236293   Max.   :2363   Max.   :714.87  
 
 --- OLS becslés eredményei ---
 
 Call:
-stats::lm(formula = reg_formula, data = data)
+stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + 
+    SZJA_2020 + GZDSZRV21, data = data)
 
 Residuals:
      Min       1Q   Median       3Q      Max 
--14.8449  -3.2738   0.1188   3.1798  12.7890 
+-14.8622  -3.2466   0.2276   3.1495  12.7457 
 
 Coefficients:
                Estimate  Std. Error t value      Pr(>|t|)    
-(Intercept) 98.21079865  2.89137641  33.967       < 2e-16 ***
-N65_XAR21   -0.89469741  0.14425267  -6.202 0.00000000337 ***
-UNI_ARANY   -0.26478862  0.10567461  -2.506       0.01306 *  
-POP21       -0.00003876  0.00001186  -3.269       0.00128 ** 
-SZJA_2020   -0.01257048  0.00139268  -9.026       < 2e-16 ***
-GZDSZRV21   -0.00614107  0.00585660  -1.049       0.29570    
+(Intercept) 98.27105632  2.88737382  34.035       < 2e-16 ***
+N65_XAR21   -0.89332644  0.14399708  -6.204 0.00000000334 ***
+UNI_AR      -0.27958622  0.10651927  -2.625       0.00937 ** 
+POP21       -0.00003760  0.00001193  -3.152       0.00188 ** 
+SZJA_2020   -0.01252185  0.00139037  -9.006       < 2e-16 ***
+GZDSZRV21   -0.00638539  0.00585510  -1.091       0.27684    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 5.033 on 191 degrees of freedom
-Multiple R-squared:  0.6744,	Adjusted R-squared:  0.6659 
-F-statistic: 79.13 on 5 and 191 DF,  p-value: < 2.2e-16
+Residual standard error: 5.025 on 191 degrees of freedom
+Multiple R-squared:  0.6754,	Adjusted R-squared:  0.6669 
+F-statistic:  79.5 on 5 and 191 DF,  p-value: < 2.2e-16
 
 
 --- VIF (Variancia Inflációs Faktor) ---
-N65_XAR21 UNI_ARANY     POP21 SZJA_2020 GZDSZRV21 
- 1.163845  1.902961  1.783478  1.737563  1.349457 
+N65_XAR21    UNI_AR     POP21 SZJA_2020 GZDSZRV21 
+ 1.163314  1.932359  1.811027  1.737177  1.352942 
 
 --- Kollinearitási diagnosztika (Tolerance, VIF, Condition Index) ---
 Tolerance and Variance Inflation Factor
 ---------------------------------------
   Variables Tolerance      VIF
-1 N65_XAR21 0.8592213 1.163845
-2 UNI_ARANY 0.5254968 1.902961
-3     POP21 0.5607022 1.783478
-4 SZJA_2020 0.5755187 1.737563
-5 GZDSZRV21 0.7410388 1.349457
+1 N65_XAR21 0.8596128 1.163314
+2    UNI_AR 0.5175021 1.932359
+3     POP21 0.5521728 1.811027
+4 SZJA_2020 0.5756464 1.737177
+5 GZDSZRV21 0.7391299 1.352942
 
 
 Eigenvalue and Condition Index
 ------------------------------
-   Eigenvalue Condition Index    intercept    N65_XAR21   UNI_ARANY        POP21    SZJA_2020   GZDSZRV21
-1 5.496418839        1.000000 0.0004876765 0.0004852822 0.002337181 0.0055315684 0.0009947452 0.002600122
-2 0.329608872        4.083574 0.0032665973 0.0034569874 0.008401490 0.4809692094 0.0010025032 0.024170990
-3 0.085081854        8.037508 0.0082611594 0.0036845877 0.283729491 0.1950643649 0.0006412679 0.542788285
-4 0.054600777       10.033224 0.0533424635 0.0367062387 0.611402906 0.2735311198 0.0005202121 0.265667266
-5 0.025995740       14.540817 0.0144247431 0.0694608684 0.086822548 0.0442687080 0.9410383412 0.093468208
-6 0.008293917       25.743053 0.9202173601 0.8862060356 0.007306384 0.0006350296 0.0558029304 0.071305127
+  Eigenvalue Condition Index    intercept   N65_XAR21      UNI_AR        POP21    SZJA_2020   GZDSZRV21
+1 5.49665151        1.000000 0.0004874801 0.000485418 0.002297348 0.0054511258 0.0009948246 0.002592055
+2 0.33034614        4.079101 0.0032693605 0.003466391 0.008701681 0.4700667516 0.0010192469 0.024311930
+3 0.08538013        8.023626 0.0087615506 0.003929018 0.269729904 0.1926191906 0.0006452456 0.544039509
+4 0.05333676       10.151630 0.0537918558 0.037637162 0.623475478 0.2905422549 0.0003242696 0.260599932
+5 0.02598562       14.543956 0.0140619031 0.068359060 0.089301530 0.0406344286 0.9420684076 0.097155404
+6 0.00829984       25.734411 0.9196278499 0.886122952 0.006494058 0.0006862484 0.0549480058 0.071301171
 
 --- KMO (Kaiser–Meyer–Olkin) mintavételi megfelelőség ---
-$MSA
-[1] 0.6550252
-
-$MSAi
-N65_XAR21 UNI_ARANY     POP21 SZJA_2020 GZDSZRV21 
-0.6365720 0.6479298 0.6717359 0.7060787 0.5603220 
-
-$method
-[1] "base_R_fallback"
-
+Kaiser-Meyer-Olkin factor adequacy
+Call: psych::KMO(r = as.matrix(exog_df))
+Overall MSA =  0.65
+MSA for each item = 
+N65_XAR21    UNI_AR     POP21 SZJA_2020 GZDSZRV21 
+     0.63      0.64      0.67      0.71      0.55 

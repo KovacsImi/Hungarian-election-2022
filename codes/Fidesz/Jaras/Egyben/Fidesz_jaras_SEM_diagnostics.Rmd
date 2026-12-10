@@ -49,7 +49,7 @@ options(spatial_reg.library_only = prev_opt)
 
 ## 1. Módszertani összefoglaló
 
-Ez a riport a 2018-as és a 2022-es magyar Országgyűlési választás Fidesz–KDNP járási szintű listás eredményeinek térbeli ökonometriai diagnosztikáját mutatja be modernizált (`sf`, `spdep::lm.RStests`, `spatialreg`, `UNI_ARANY`) eszközökkel.
+Ez a riport a 2018-as és a 2022-es magyar Országgyűlési választás Fidesz–KDNP járási szintű listás eredményeinek térbeli ökonometriai diagnosztikáját mutatja be modernizált (`sf`, `spdep::lm.RStests`, `spatialreg`, `UNI_AR`) eszközökkel.
 
 ```{r run-models, include=FALSE}
 res18 <- run_fidesz_jaras_2018()
@@ -58,11 +58,11 @@ res22 <- run_fidesz_jaras_2022()
 
 ---
 
-## 2. A 2018-as választás modellje (`FIDESZ_AR2`)
+## 2. A 2018-as választás modellje (`FIDESZ18_A`)
 
 ```{r section-2018, results='asis'}
 if (is.null(res18)) {
-  cat("> **Megjegyzés:** A 2018-as járási shapefile még nem érhető el ebben a munkakönyvtárban (`shape_file_jaras` csak a 2022-es adatokat tartalmazza). Amint a 2018-as shapefile bekerül a `shape_file_jaras_2018/jaras.shp` vagy `shape_file_jaras/jaras_2018.shp` helyre, ez a fejezet automatikusan lefut.\n")
+  cat("> **Megjegyzés:** A 2018-as járási shapefile még nem érhető el ebben a munkakönyvtárban (`shape_file_jaras/2018/jaras.shp`). Amint elérhető, ez a fejezet automatikusan lefut.\n")
 } else {
   cat("### 2.1 Modellválasztási mutatók (AIC / BIC)\n\n")
   print(knitr::kable(res18$suite$ic_table, digits = 2))
@@ -78,6 +78,8 @@ if (is.null(res18)) {
 knitr::include_graphics(c(
   res18$diagnostics$plot_paths[["hist"]],
   res18$diagnostics$plot_paths[["qq"]],
+  res18$diagnostics$plot_paths[["observed_map"]],
+  res18$diagnostics$plot_paths[["fitted_map"]],
   res18$diagnostics$plot_paths[["residual_map"]]
 ))
 ```
@@ -126,7 +128,8 @@ knitr::include_graphics(c(
   res22$diagnostics$plot_paths[["hist"]],
   res22$diagnostics$plot_paths[["qq"]],
   res22$diagnostics$plot_paths[["rvf"]],
-  res22$diagnostics$plot_paths[["observed_vs_fitted_map"]],
+  res22$diagnostics$plot_paths[["observed_map"]],
+  res22$diagnostics$plot_paths[["fitted_map"]],
   res22$diagnostics$plot_paths[["residual_map"]]
 ))
 ```

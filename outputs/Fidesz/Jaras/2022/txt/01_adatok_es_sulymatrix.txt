@@ -1,12 +1,12 @@
 ==============================================================================
 Fidesz–KDNP 2022 (Járás) – Adatbetöltés és Queen súlymátrix
-Generálva: 2026-12-07 17:48:37
+Generálva: 2026-12-10 16:57:40
 ==============================================================================
 
-Betöltött shapefile: C:/Users/hp/Antigravity/Spatial Regression/shape_file_jaras/jaras.shp 
-Járások száma (N): 197 | Változók száma: 103 
-Használt egyetemi végzettség változó: UNI_ARANY (UNI2 lecserélve)
-Skála-egységesítés: UNI_ARANY [0, 1] -> [0, 100] százalékpontra szorozva.
+Betöltött shapefile: C:/Users/hp/Antigravity/Spatial Regression/shape_file_jaras/2022/jaras.shp 
+Járások száma (N): 197 | Változók száma: 75 
+Használt egyetemi végzettség változó: UNI_AR
+Skála-egységesítés: UNI_AR [0, 1] -> [0, 100] százalékpontra szorozva.
 
 --- Queen szomszédsági struktúra (poly2nb, queen = TRUE) ---
 Neighbour list object:
@@ -23,5 +23,5 @@ Link number distribution:
 1 most connected region:
 149 with 10 links
 
---- GAL fájl (shape_file_jaras/jaras.gal) egyezés-ellenőrzés ---
+--- GAL fájl (shape_file_jaras/2022/jaras.gal) egyezés-ellenőrzés ---
 poly2nb és read.gal azonos szomszédsági hálót ad: TRUE 

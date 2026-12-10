@@ -1,0 +1,16 @@
+==============================================================================
+Fidesz–KDNP 2018 (Járás) – Modell szelekció (AIC / BIC)
+Generálva: 2026-12-10 16:57:47
+==============================================================================
+
+ Model df    LogLik      AIC      BIC  Delta_AIC Delta_BIC        Best_AIC        Best_BIC
+   OLS  7 -623.7816 1261.563 1284.546 126.917249 123.63405                                
+   SLX 12 -614.7350 1253.470 1292.868 118.824049 131.95686                                
+   SAR  8 -571.7667 1159.533 1185.799  24.887508  24.88751                                
+   SEM  8 -559.3229 1134.646 1160.911   0.000000   0.00000 <<< LEGJOBB AIC <<< LEGJOBB BIC
+  SDEM 13 -555.4372 1136.874 1179.556   2.228541  18.64456                                
+   SDM 13 -555.7422 1137.484 1180.166   2.838572  19.25459                                
+
+Legjobb modell AIC alapján: SEM 
+Legjobb modell BIC alapján: SEM 
+Választott fő modell (parszimónia és BIC szerint): SEM

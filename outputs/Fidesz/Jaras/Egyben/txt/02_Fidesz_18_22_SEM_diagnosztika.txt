@@ -1,13 +1,18 @@
 ==============================================================================
 Fidesz–KDNP (Járás) – SEM diagnosztikák összehasonlítása
-Generálva: 2026-12-07 17:48:23
+Generálva: 2026-12-10 16:57:52
 ==============================================================================
 
-2018-as diagnosztika kihagyva (hiányzó 2018 shapefile).
+--- 2018 SEM diagnosztikák ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  7.31432956 0.1982930                 TRUE
+        Moran's I a reziduálisokon -0.03628800 0.7631109                 TRUE
+     Kolmogorov-Smirnov normalitás  0.04213804 0.8754158                 TRUE
+           Shapiro-Wilk normalitás  0.99180872 0.3333271                 TRUE
 
 --- 2022 SEM diagnosztikák ---
                              Teszt Statisztika    p_ertek Megfelelt_alpha_0_05
- Breusch-Pagan homoszkedaszticitás  3.85076742 0.57109578                 TRUE
-        Moran's I a reziduálisokon -0.02187143 0.65001625                 TRUE
-     Kolmogorov-Smirnov normalitás  0.05573310 0.57327097                 TRUE
-           Shapiro-Wilk normalitás  0.98368541 0.02196301                FALSE
+ Breusch-Pagan homoszkedaszticitás  3.58890251 0.60998030                 TRUE
+        Moran's I a reziduálisokon -0.02196797 0.65084180                 TRUE
+     Kolmogorov-Smirnov normalitás  0.05958596 0.48631945                 TRUE
+           Shapiro-Wilk normalitás  0.98363865 0.02162041                FALSE

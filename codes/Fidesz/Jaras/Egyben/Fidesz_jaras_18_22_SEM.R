@@ -5,7 +5,7 @@
 # ------------------------------------------------------------------------------
 # Modernizáció a régi FIDESZ_jaras_18_22_SEM_0816.R helyett:
 #   - rgdal::readOGR()    -> sf::read_sf() + sf::st_drop_geometry()
-#   - UNI2                -> UNI_ARANY
+#   - UNI2                -> UNI_AR
 #   - Javítja a régi kód `bptest.Sarlm(SEM)` / `listw1` hibás hivatkozásait
 #   - Egységesíti a 2018-as és 2022-es exogén változóneveket az összehasonlításhoz
 #   - Elegánsan kezeli, ha a 2018-as shapefile még nem áll rendelkezésre
@@ -36,11 +36,13 @@ if (!exists("find_project_root", mode = "function")) {
 PROJECT_ROOT <- find_project_root()
 
 # Csak függvénydefiníciók betöltése az éves scriptekből (automatikus futtatás nélkül)
-prev_opt <- getOption("spatial_reg.library_only", FALSE)
-options(spatial_reg.library_only = TRUE)
-source(file.path(PROJECT_ROOT, "codes/Fidesz/Jaras/2018/Fidesz_jaras_2018.R"), encoding = "UTF-8")
-source(file.path(PROJECT_ROOT, "codes/Fidesz/Jaras/2022/Fidesz_jaras_2022.R"), encoding = "UTF-8")
-options(spatial_reg.library_only = prev_opt)
+local({
+  prev_opt <- getOption("spatial_reg.library_only", FALSE)
+  on.exit(options(spatial_reg.library_only = prev_opt), add = TRUE)
+  options(spatial_reg.library_only = TRUE)
+  source(file.path(PROJECT_ROOT, "codes/Fidesz/Jaras/2018/Fidesz_jaras_2018.R"), encoding = "UTF-8")
+  source(file.path(PROJECT_ROOT, "codes/Fidesz/Jaras/2022/Fidesz_jaras_2022.R"), encoding = "UTF-8")
+})
 
 #' 2018-as és 2022-es Fidesz–KDNP járási OLS + SEM modellek együttes futtatása
 #'
@@ -66,22 +68,22 @@ run_fidesz_jaras_egyben <- function(
   aligned18 <- NULL
   if (!is.null(res18)) {
     rename_map_18 <- c(
-      "K65XARA"    = "N65_XAR21",
-      "UNI_ARANY"  = "UNI_ARANY",
-      "POPULATION" = "POP21",
-      "SZJAMUNK2"  = "SZJA_2020",
-      "GAZD_SZER2" = "GZDSZRV21"
+      "N65_XAR18" = "N65_XAR21",
+      "UNI_AR"    = "UNI_AR",
+      "POP18"     = "POP21",
+      "SZJA_2018" = "SZJA_2020",
+      "GZDSZRV18" = "GZDSZRV21"
     )
     prep18_raw <- prepare_regression_data(
       attr_dt       = res18$data,
-      endogen_var   = "FIDESZ_AR2",
+      endogen_var   = "FIDESZ18_A",
       exogen_vars   = names(rename_map_18),
       rename_exogen = rename_map_18,
       standardize   = FALSE
     )
     prep18_std <- prepare_regression_data(
       attr_dt       = res18$data,
-      endogen_var   = "FIDESZ_AR2",
+      endogen_var   = "FIDESZ18_A",
       exogen_vars   = names(rename_map_18),
       rename_exogen = rename_map_18,
       standardize   = TRUE
@@ -92,6 +94,10 @@ run_fidesz_jaras_egyben <- function(
       SEM     = spatialreg::errorsarlm(prep18_raw$formula, data = prep18_raw$data, listw = res18$weights$listw),
       SEM_std = spatialreg::errorsarlm(prep18_std$formula, data = prep18_std$data, listw = res18$weights$listw)
     )
+    aligned18$OLS$call$formula     <- prep18_raw$formula
+    aligned18$OLS_std$call$formula <- prep18_std$formula
+    aligned18$SEM$call$formula     <- prep18_raw$formula
+    aligned18$SEM_std$call$formula <- prep18_std$formula
   }
 
   aligned22 <- NULL
@@ -112,7 +118,7 @@ run_fidesz_jaras_egyben <- function(
       if (is.null(res18)) {
         cat("MEGJEGYZÉS: A 2018-as shapefile hiánya miatt ebben a futásban csak a 2022-es modellek szerepelnek.\n\n")
       } else {
-        cat("=== 2018-AS MODELLEK (FIDESZ_AR2) ===\n")
+        cat("=== 2018-AS MODELLEK (FIDESZ18_A) ===\n")
         cat("--- OLS18 (nem standardizált) ---\n"); print(summary(aligned18$OLS))
         cat("\n--- OLS18 (standardizált) ---\n");   print(summary(aligned18$OLS_std))
         cat("\n--- SEM18 (nem standardizált) ---\n"); print(summary(aligned18$SEM, Nagelkerke = TRUE))

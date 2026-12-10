@@ -1,6 +1,6 @@
 ==============================================================================
 Fidesz–KDNP 2022 (Járás) – Térbeli autokorreláció és RS/LM tesztek
-Generálva: 2026-12-07 17:48:38
+Generálva: 2026-12-10 16:57:40
 ==============================================================================
 
 --- Globális Moran's I teszt az OLS reziduálisokon ---
@@ -8,14 +8,15 @@ Generálva: 2026-12-07 17:48:38
 	Global Moran I for regression residuals
 
 data:  
-model: stats::lm(formula = reg_formula, data = data)
+model: stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21, data = data)
 weights: listw
 
 Moran I statistic standard deviate = 12.184, p-value < 2.2e-16
 alternative hypothesis: greater
 sample estimates:
 Observed Moran I      Expectation         Variance 
-      0.50528688      -0.01530313       0.00182557 
+     0.505251686     -0.015321270      0.001825454 
 
 
 --- Rao's Score (LM) tesztek (spdep::lm.RStests) ---
@@ -23,38 +24,42 @@ Observed Moran I      Expectation         Variance
 	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
 
 data:  
-model: stats::lm(formula = reg_formula, data = data)
+model: stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21, data = data)
 test weights: listw
 
-RSerr = 130.79, df = 1, p-value < 2.2e-16
+RSerr = 130.77, df = 1, p-value < 2.2e-16
 
 
 	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
 
 data:  
-model: stats::lm(formula = reg_formula, data = data)
+model: stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21, data = data)
 test weights: listw
 
-RSlag = 92.413, df = 1, p-value < 2.2e-16
+RSlag = 92.587, df = 1, p-value < 2.2e-16
 
 
 	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
 
 data:  
-model: stats::lm(formula = reg_formula, data = data)
+model: stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21, data = data)
 test weights: listw
 
-adjRSerr = 43.046, df = 1, p-value = 0.00000000005348
+adjRSerr = 42.966, df = 1, p-value = 0.0000000000557
 
 
 	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
 
 data:  
-model: stats::lm(formula = reg_formula, data = data)
+model: stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21, data = data)
 test weights: listw
 
-adjRSlag = 4.6716, df = 1, p-value = 0.03066
+adjRSlag = 4.7848, df = 1, p-value = 0.02871
 
 
 Döntési iránymutatás:
-   Mindkét alap teszt szignifikáns, de a robusztus adjRSerr erősebb (p = 0.0000000000535 vs. adjRSlag p = 0.0307) -> SEM irány az elsődleges. 
+   Mindkét alap teszt szignifikáns, de a robusztus adjRSerr erősebb (p = 0.0000000000557 vs. adjRSlag p = 0.0287) -> SEM irány az elsődleges. 

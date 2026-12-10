@@ -53,8 +53,8 @@ run_fidesz_jaras_lisa <- function(
   out_dirs <- init_output_dirs(out_base)
 
   # --- 1. 2022-es LISA elemzés (FIDESZ_LA) ------------------------------------
-  shp22_path <- file.path(PROJECT_ROOT, "shape_file_jaras/jaras.shp")
-  gal22_path <- file.path(PROJECT_ROOT, "shape_file_jaras/jaras.gal")
+  shp22_path <- file.path(PROJECT_ROOT, "shape_file_jaras/2022/jaras.shp")
+  gal22_path <- file.path(PROJECT_ROOT, "shape_file_jaras/2022/jaras.gal")
 
   loaded22 <- load_jaras_data(shp22_path, convert_uni_to_pct = TRUE)
   weights22 <- build_queen_weights(
@@ -101,16 +101,16 @@ run_fidesz_jaras_lisa <- function(
   # --- 2. 2018-as LISA elemzés (ha a 2018-as shapefile elérhető) ---------------
   lisa18 <- NULL
   shp18_candidates <- file.path(PROJECT_ROOT, c(
+    "shape_file_jaras/2018/jaras.shp",
     "shape_file_jaras/jaras_2018.shp",
-    "shape_file_jaras_2018/jaras.shp",
-    "Maps/2018/jarasterkep_BPker_2018/jaras.shp"
+    "shape_file_jaras_2018/jaras.shp"
   ))
   found18 <- shp18_candidates[file.exists(shp18_candidates)][1]
 
   if (!is.na(found18)) {
     loaded18 <- load_jaras_data(found18, convert_uni_to_pct = TRUE)
     gal18_path <- sub("\\.shp$", ".gal", found18, ignore.case = TRUE)
-    id_col18 <- intersect(c("POLY_ID", "FIRST_JARA", "JARASNEV"), names(loaded18$data))[1]
+    id_col18 <- intersect(c("POLY_ID", "JARASNEV", "FIRST_JARA"), names(loaded18$data))[1]
     weights18 <- build_queen_weights(
       geo_sf        = loaded18$geo,
       gal_path      = if (file.exists(gal18_path)) gal18_path else NULL,
@@ -119,7 +119,7 @@ run_fidesz_jaras_lisa <- function(
     )
     lisa18 <- run_lisa_export_suite(
       geo_sf   = loaded18$geo,
-      var_name = "FIDESZ_AR2",
+      var_name = "FIDESZ18_A",
       listw    = weights18$listw,
       out_dirs = out_dirs,
       prefix   = "Fidesz_2018",
