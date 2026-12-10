@@ -1,0 +1,60 @@
+==============================================================================
+Fidesz–KDNP 2022 (Járás) – Térbeli autokorreláció és RS/LM tesztek
+Generálva: 2026-12-07 17:48:38
+==============================================================================
+
+--- Globális Moran's I teszt az OLS reziduálisokon ---
+
+	Global Moran I for regression residuals
+
+data:  
+model: stats::lm(formula = reg_formula, data = data)
+weights: listw
+
+Moran I statistic standard deviate = 12.184, p-value < 2.2e-16
+alternative hypothesis: greater
+sample estimates:
+Observed Moran I      Expectation         Variance 
+      0.50528688      -0.01530313       0.00182557 
+
+
+--- Rao's Score (LM) tesztek (spdep::lm.RStests) ---
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = reg_formula, data = data)
+test weights: listw
+
+RSerr = 130.79, df = 1, p-value < 2.2e-16
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = reg_formula, data = data)
+test weights: listw
+
+RSlag = 92.413, df = 1, p-value < 2.2e-16
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = reg_formula, data = data)
+test weights: listw
+
+adjRSerr = 43.046, df = 1, p-value = 0.00000000005348
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = reg_formula, data = data)
+test weights: listw
+
+adjRSlag = 4.6716, df = 1, p-value = 0.03066
+
+
+Döntési iránymutatás:
+   Mindkét alap teszt szignifikáns, de a robusztus adjRSerr erősebb (p = 0.0000000000535 vs. adjRSlag p = 0.0307) -> SEM irány az elsődleges. 

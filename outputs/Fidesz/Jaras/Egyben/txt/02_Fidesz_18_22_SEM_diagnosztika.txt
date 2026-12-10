@@ -1,0 +1,13 @@
+==============================================================================
+Fidesz–KDNP (Járás) – SEM diagnosztikák összehasonlítása
+Generálva: 2026-12-07 17:48:23
+==============================================================================
+
+2018-as diagnosztika kihagyva (hiányzó 2018 shapefile).
+
+--- 2022 SEM diagnosztikák ---
+                             Teszt Statisztika    p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  3.85076742 0.57109578                 TRUE
+        Moran's I a reziduálisokon -0.02187143 0.65001625                 TRUE
+     Kolmogorov-Smirnov normalitás  0.05573310 0.57327097                 TRUE
+           Shapiro-Wilk normalitás  0.98368541 0.02196301                FALSE

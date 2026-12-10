@@ -1,0 +1,132 @@
+---
+title: "Fidesz–KDNP listás eredményei a 2018-as és 2022-es választáson (Járási szintű SEM diagnosztika)"
+author: "Kovács Imre"
+date: "`r format(Sys.Date(), '%Y-%m-%d')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 8.5,
+  fig.height = 5.5
+)
+
+suppressPackageStartupMessages({
+  library(sf)
+  library(spdep)
+  library(spatialreg)
+  library(car)
+  library(data.table)
+  library(olsrr)
+  library(ggplot2)
+  library(knitr)
+})
+
+# Projekt gyökérkönyvtárának felderítése (akár az Egyben almappából knit-elve is)
+curr <- normalizePath(getwd(), winslash = "/", mustWork = FALSE)
+for (i in 0:6) {
+  if (file.exists(file.path(curr, "codes/utils/00_spatial_helpers.R"))) {
+    source(file.path(curr, "codes/utils/00_spatial_helpers.R"), encoding = "UTF-8")
+    break
+  }
+  curr <- dirname(curr)
+}
+PROJECT_ROOT <- find_project_root()
+
+prev_opt <- getOption("spatial_reg.library_only", FALSE)
+options(spatial_reg.library_only = TRUE)
+source(file.path(PROJECT_ROOT, "codes/Fidesz/Jaras/2018/Fidesz_jaras_2018.R"), encoding = "UTF-8")
+source(file.path(PROJECT_ROOT, "codes/Fidesz/Jaras/2022/Fidesz_jaras_2022.R"), encoding = "UTF-8")
+options(spatial_reg.library_only = prev_opt)
+```
+
+## 1. Módszertani összefoglaló
+
+Ez a riport a 2018-as és a 2022-es magyar Országgyűlési választás Fidesz–KDNP járási szintű listás eredményeinek térbeli ökonometriai diagnosztikáját mutatja be modernizált (`sf`, `spdep::lm.RStests`, `spatialreg`, `UNI_ARANY`) eszközökkel.
+
+```{r run-models, include=FALSE}
+res18 <- run_fidesz_jaras_2018()
+res22 <- run_fidesz_jaras_2022()
+```
+
+---
+
+## 2. A 2018-as választás modellje (`FIDESZ_AR2`)
+
+```{r section-2018, results='asis'}
+if (is.null(res18)) {
+  cat("> **Megjegyzés:** A 2018-as járási shapefile még nem érhető el ebben a munkakönyvtárban (`shape_file_jaras` csak a 2022-es adatokat tartalmazza). Amint a 2018-as shapefile bekerül a `shape_file_jaras_2018/jaras.shp` vagy `shape_file_jaras/jaras_2018.shp` helyre, ez a fejezet automatikusan lefut.\n")
+} else {
+  cat("### 2.1 Modellválasztási mutatók (AIC / BIC)\n\n")
+  print(knitr::kable(res18$suite$ic_table, digits = 2))
+  cat("\n### 2.2 Multikollinearitás (VIF és KMO)\n\n")
+  print(knitr::kable(data.frame(Valtozo = names(res18$ols$vif), VIF = round(res18$ols$vif, 3))))
+  cat(sprintf("\n- **Összesített KMO:** %.3f\n", res18$ols$kmo$MSA))
+  cat("\n### 2.3 SEM modell diagnosztikai próbák\n\n")
+  print(knitr::kable(res18$diagnostics$summary_df, digits = 4))
+}
+```
+
+```{r plots-2018, eval=!is.null(res18), out.width='85%'}
+knitr::include_graphics(c(
+  res18$diagnostics$plot_paths[["hist"]],
+  res18$diagnostics$plot_paths[["qq"]],
+  res18$diagnostics$plot_paths[["residual_map"]]
+))
+```
+
+---
+
+## 3. A 2022-es választás modellje (`FIDESZ_LA`)
+
+### 3.1 Modellválasztási mutatók (AIC / BIC) és kollinearitás
+
+```{r spec-2022}
+knitr::kable(res22$suite$ic_table, digits = 2, caption = "2022-es modellek globális illeszkedése")
+```
+
+```{r vif-2022}
+vif_df22 <- data.frame(
+  Valtozo = names(res22$ols$vif),
+  VIF = round(as.numeric(res22$ols$vif), 3),
+  Tolerance = round(1 / as.numeric(res22$ols$vif), 3)
+)
+knitr::kable(vif_df22, caption = sprintf("Multikollinearitás (Összesített KMO = %.3f)", res22$ols$kmo$MSA))
+```
+
+### 3.2 Térbeli dependencia tesztek (`spdep::lm.RStests`)
+
+```{r rs-2022}
+rs22_df <- do.call(rbind, lapply(names(res22$spatial_tests$rs_tests), function(nm) {
+  obj <- res22$spatial_tests$rs_tests[[nm]]
+  data.frame(
+    Teszt = nm,
+    Statisztika = round(as.numeric(obj$statistic), 3),
+    p_ertek = format.pval(obj$p.value, digits = 4)
+  )
+}))
+knitr::kable(rs22_df, caption = "Rao's Score (LM) tesztek az OLS reziduálisokon")
+```
+
+### 3.3 A kiválasztott SEM modell diagnosztikái (2022)
+
+```{r diag-2022}
+knitr::kable(res22$diagnostics$summary_df, digits = 4, caption = "SEM22 reziduális diagnosztikák")
+```
+
+```{r plots-2022, out.width='85%'}
+knitr::include_graphics(c(
+  res22$diagnostics$plot_paths[["hist"]],
+  res22$diagnostics$plot_paths[["qq"]],
+  res22$diagnostics$plot_paths[["rvf"]],
+  res22$diagnostics$plot_paths[["observed_vs_fitted_map"]],
+  res22$diagnostics$plot_paths[["residual_map"]]
+))
+```

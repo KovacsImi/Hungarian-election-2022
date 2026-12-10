@@ -1,0 +1,21 @@
+==============================================================================
+Fidesz–KDNP járási eredmények (2022) – OLS és SEM regressziós modellek
+Generálva: 2026-12-07 17:48:23
+==============================================================================
+
+ Változó / Mutató                           2022 OLS   2022 OLS (Std) 2022 SEM    2022 SEM (Std)
+ Konstans (Intercept)                       98.21***   -0.00000       93.38***    -0.10         
+ 65 év felettiek aránya (%)                 -0.89***   -0.28***       -0.93***    -0.29***      
+ Felsőfokú végzettségűek aránya (%)         -0.26*     -0.14*         -0.28***    -0.15***      
+ Állandó lakónépesség (fő)                  -0.00004** -0.18**        -0.00003*** -0.13***      
+ 1 főre jutó SZJA adóalap (ezer Ft)         -0.01***   -0.49***       -0.01***    -0.52***      
+ Gazdasági szervezetek száma (db / 1000 fő) -0.01      -0.05          0.02***     0.16***       
+ Nagelkerke R²                                                        0.82        0.82          
+ Lambda / Rho                                                         0.80        0.80          
+ R²                                         0.67       0.67                                     
+ Korrigált R²                               0.67       0.67                                     
+ AIC                                        1203.7     351.0          1089.5      236.8         
+ BIC                                        1226.6     374.0          1115.7      263.1         
+ Megfigyelések (N)                          197        197            197         197           
+
+Szignifikanciaszintek: * p < 0.05; ** p < 0.01; *** p < 0.001

@@ -1,0 +1,18 @@
+==============================================================================
+Fidesz–KDNP 2018 (Járás) – Hiányzó bemeneti adatjelzés
+Generálva: 2026-12-07 17:48:37
+==============================================================================
+
+FIGYELEM: A 2018-as járási shapefile még nem található ebben a munkaterületben.
+Keresett elérési utak:
+  - shape_file_jaras/jaras_2018.shp
+  - shape_file_jaras_2018/jaras.shp
+  - Maps/2018/jarasterkep_BPker_2018/jaras.shp
+
+A jelenlegi 'shape_file_jaras/jaras.shp' adatbázis csak a 2022-es választási
+és a 2019–2021-es exogén adatokat tartalmazza (hiányzik belőle pl. a
+FIDESZ_AR2, K65XARA, SZJAMUNK2, GAZD_SZER2 változó).
+
+Teendő a 2018-as elemzés futtatásához:
+  Helyezze el a 2018-as járási shapefile-t (pl. 'shape_file_jaras_2018/jaras.shp'
+  vagy 'shape_file_jaras/jaras_2018.shp'), majd futtassa újra ezt a scriptet. 
