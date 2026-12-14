@@ -1,0 +1,75 @@
+==============================================================================
+Választási részvétel 2022 (Járás) – OLS alapmodell és multikollinearitás
+Generálva: 2026-12-14 20:39:21
+==============================================================================
+
+Modell egyenlet: MGJL_LA ~ N65_XAR21 + UNI_AR + POP21 + SZJA_2020 + GZDSZRV21 
+Exogén változók: N65_XAR21, UNI_AR, POP21, SZJA_2020, GZDSZRV21 
+
+--- Leíró statisztikák ---
+    MGJL_LA        N65_XAR21         UNI_AR           POP21          SZJA_2020      GZDSZRV21     
+ Min.   :51.35   Min.   :12.87   Min.   : 4.321   Min.   :  8390   Min.   : 868   Min.   : 75.16  
+ 1st Qu.:64.40   1st Qu.:18.03   1st Qu.: 8.079   1st Qu.: 23955   1st Qu.:1152   1st Qu.:156.86  
+ Median :68.60   Median :20.13   Median :10.367   Median : 36684   Median :1345   Median :184.59  
+ Mean   :68.50   Mean   :19.93   Mean   :11.424   Mean   : 49954   Mean   :1427   Mean   :196.33  
+ 3rd Qu.:71.88   3rd Qu.:21.92   3rd Qu.:13.626   3rd Qu.: 59270   3rd Qu.:1690   3rd Qu.:213.78  
+ Max.   :83.11   Max.   :26.77   Max.   :31.249   Max.   :236293   Max.   :2363   Max.   :714.87  
+
+--- OLS becslés eredményei ---
+
+Call:
+stats::lm(formula = MGJL_LA ~ N65_XAR21 + UNI_AR + POP21 + SZJA_2020 + 
+    GZDSZRV21, data = data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-6.8801 -1.8404 -0.0216  1.7101  9.0541 
+
+Coefficients:
+                Estimate   Std. Error t value      Pr(>|t|)    
+(Intercept) 41.056734959  1.660976615  24.718       < 2e-16 ***
+N65_XAR21    0.478158896  0.082835058   5.772 0.00000003115 ***
+UNI_AR       0.367624582  0.061275757   6.000 0.00000000975 ***
+POP21       -0.000016047  0.000006863  -2.338        0.0204 *  
+SZJA_2020    0.009229306  0.000799819  11.539       < 2e-16 ***
+GZDSZRV21    0.006832861  0.003368175   2.029        0.0439 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 2.891 on 191 degrees of freedom
+Multiple R-squared:  0.7244,	Adjusted R-squared:  0.7172 
+F-statistic: 100.4 on 5 and 191 DF,  p-value: < 2.2e-16
+
+
+--- VIF (Variancia Inflációs Faktor) ---
+N65_XAR21    UNI_AR     POP21 SZJA_2020 GZDSZRV21 
+ 1.163314  1.932359  1.811027  1.737177  1.352942 
+
+--- Kollinearitási diagnosztika (Tolerance, VIF, Condition Index) ---
+Tolerance and Variance Inflation Factor
+---------------------------------------
+  Variables Tolerance      VIF
+1 N65_XAR21 0.8596128 1.163314
+2    UNI_AR 0.5175021 1.932359
+3     POP21 0.5521728 1.811027
+4 SZJA_2020 0.5756464 1.737177
+5 GZDSZRV21 0.7391299 1.352942
+
+
+Eigenvalue and Condition Index
+------------------------------
+  Eigenvalue Condition Index    intercept   N65_XAR21      UNI_AR        POP21    SZJA_2020   GZDSZRV21
+1 5.49665151        1.000000 0.0004874801 0.000485418 0.002297348 0.0054511258 0.0009948246 0.002592055
+2 0.33034614        4.079101 0.0032693605 0.003466391 0.008701681 0.4700667516 0.0010192469 0.024311930
+3 0.08538013        8.023626 0.0087615506 0.003929018 0.269729904 0.1926191906 0.0006452456 0.544039509
+4 0.05333676       10.151630 0.0537918558 0.037637162 0.623475478 0.2905422549 0.0003242696 0.260599932
+5 0.02598562       14.543956 0.0140619031 0.068359060 0.089301530 0.0406344286 0.9420684076 0.097155404
+6 0.00829984       25.734411 0.9196278499 0.886122952 0.006494058 0.0006862484 0.0549480058 0.071301171
+
+--- KMO (Kaiser–Meyer–Olkin) mintavételi megfelelőség ---
+Kaiser-Meyer-Olkin factor adequacy
+Call: psych::KMO(r = as.matrix(exog_df))
+Overall MSA =  0.65
+MSA for each item = 
+N65_XAR21    UNI_AR     POP21 SZJA_2020 GZDSZRV21 
+     0.63      0.64      0.67      0.71      0.55 

@@ -1,0 +1,18 @@
+==============================================================================
+Ellenzéki összefogás (2018 Jobbik nélkül) (Járás) – SEM diagnosztikák összehasonlítása
+Generálva: 2026-12-14 20:40:59
+==============================================================================
+
+--- 2018 SEM diagnosztikák ---
+                             Teszt Statisztika    p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  4.62719584 0.46304749                 TRUE
+        Moran's I a reziduálisokon -0.03283209 0.73820676                 TRUE
+     Kolmogorov-Smirnov normalitás  0.06808329 0.32067926                 TRUE
+           Shapiro-Wilk normalitás  0.98532130 0.03820821                FALSE
+
+--- 2022 SEM diagnosztikák ---
+                             Teszt Statisztika    p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  3.25027380 0.66146291                 TRUE
+        Moran's I a reziduálisokon -0.03361935 0.74384665                 TRUE
+     Kolmogorov-Smirnov normalitás  0.06216822 0.43169324                 TRUE
+           Shapiro-Wilk normalitás  0.98774643 0.08743869                 TRUE

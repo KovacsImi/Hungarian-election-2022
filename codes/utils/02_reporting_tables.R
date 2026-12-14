@@ -50,13 +50,21 @@ export_regression_comparison_table <- function(models_named,
   dir.create(dirname(out_html), recursive = TRUE, showWarnings = FALSE)
   dir.create(dirname(out_txt), recursive = TRUE, showWarnings = FALSE)
 
-  # Programatikus modell-illeszkedési mutatók (Nagelkerke R2 és Lambda – outReg_ver2 elrendezés)
+  # Programatikus modell-illeszkedési mutatók (Nagelkerke R2 és dinamikus Lambda/Rho – outReg_ver2 elrendezés)
   stats_list <- lapply(models_named, extract_model_fit_stats)
   fmt_num <- function(x, d = digits) ifelse(is.na(x), "", formatC(x, format = "f", digits = d))
+  sp_names <- unique(stats::na.omit(vapply(stats_list, function(s) s$spatial_param_name, character(1))))
+  sp_label <- if (length(sp_names) == 1L) {
+    sp_names
+  } else if (length(sp_names) > 1L) {
+    paste(sp_names, collapse = " / ")
+  } else {
+    "Lambda"
+  }
 
   add_lines <- list(
     c("Nagelkerke R2", vapply(stats_list, function(s) fmt_num(s$nagelkerke_r2), character(1))),
-    c("Lambda",        vapply(stats_list, function(s) fmt_num(s$spatial_param_value), character(1)))
+    c(sp_label,        vapply(stats_list, function(s) fmt_num(s$spatial_param_value), character(1)))
   )
 
   ordered_rhs <- setdiff(names(covariate_labels), "(Intercept)")
@@ -145,6 +153,39 @@ export_regression_comparison_table <- function(models_named,
   invisible(as.data.frame(tidy_all))
 }
 
+#' Önálló UTF-8 HTML fájl írása kableExtra objektumból (beágyazott lightable.css)
+#'
+#' @param kb `knitr_kable` / `kableExtra` objektum.
+#' @param out_html Kimeneti HTML fájl útvonala.
+#' @param title HTML `<title>` értéke.
+write_kable_standalone_html <- function(kb, out_html, title = "Táblázat") {
+  css_path <- system.file("lightable-0.0.1/lightable.css", package = "kableExtra")
+  css_txt <- if (nzchar(css_path) && file.exists(css_path)) {
+    paste(readLines(css_path, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  } else {
+    ""
+  }
+  html_doc <- c(
+    "<!DOCTYPE html>",
+    "<html lang=\"hu\">",
+    "<head>",
+    "<meta charset=\"utf-8\">",
+    paste0("<title>", title, "</title>"),
+    paste0("<style>\n", css_txt, "\nbody { margin: 24px; }\n</style>"),
+    "</head>",
+    "<body>",
+    as.character(kb),
+    "</body>",
+    "</html>"
+  )
+  con_html <- file(out_html, open = "wt", encoding = "UTF-8")
+  tryCatch(
+    writeLines(html_doc, con = con_html, useBytes = FALSE),
+    finally = close(con_html)
+  )
+  invisible(out_html)
+}
+
 #' AIC/BIC modellválasztási tábla exportálása kableExtra (HTML) és stargazer (TXT) + CSV segítségével
 #'
 #' @param ic_df AIC/BIC összehasonlító data.frame.
@@ -153,9 +194,10 @@ export_regression_comparison_table <- function(models_named,
 #' @param out_csv CSV fájl útja.
 #' @param title Táblázat címe.
 #' @param digits Kerekítési tizedesjegyek száma (alapértelmezetten `0`, egész szám).
-#' @param highlight_model Opcionálisan kiemelendő modell neve (pl. `"SEM"`).
+#' @param highlight_model Opcionálisan kiemelendő modell neve (pl. `"SEM"` vagy `"SAR"`).
 #' @param highlight_bg A kiemelt sor háttérszíne HTML-ben.
 #' @param highlight_color A kiemelt sor betűszíne HTML-ben.
+#' @param note_text Opcionális lábjegyzet szöveg HTML-ben.
 export_ic_comparison_table <- function(ic_df,
                                        out_html,
                                        out_txt,
@@ -164,7 +206,8 @@ export_ic_comparison_table <- function(ic_df,
                                        digits = 0,
                                        highlight_model = NULL,
                                        highlight_bg = "#E8F1FA",
-                                       highlight_color = "#0B3C5D") {
+                                       highlight_color = "#0B3C5D",
+                                       note_text = NULL) {
   if (!requireNamespace("stargazer", quietly = TRUE)) {
     stop(
       "Az AIC/BIC tábla exportálásához a 'stargazer' csomag szükséges. ",
@@ -203,40 +246,22 @@ export_ic_comparison_table <- function(ic_df,
       if (!is.na(model_col)) {
         hl_rows <- which(as.character(df_clean[[model_col]]) == highlight_model)
         if (length(hl_rows) > 0) {
+          fn_txt <- if (!is.null(note_text)) {
+            note_text
+          } else {
+            paste0("A kiválasztott térbeli modell (BIC alapján): ", highlight_model, ".")
+          }
           kb <- kb |>
             kableExtra::row_spec(hl_rows, bold = TRUE, background = highlight_bg, color = highlight_color) |>
             kableExtra::footnote(
-              general       = paste0("A kiválasztott térbeli modell (BIC alapján): ", highlight_model, "."),
+              general       = fn_txt,
               general_title = "Megjegyzés: "
             )
         }
       }
     }
 
-    css_path <- system.file("lightable-0.0.1/lightable.css", package = "kableExtra")
-    css_txt <- if (nzchar(css_path) && file.exists(css_path)) {
-      paste(readLines(css_path, encoding = "UTF-8", warn = FALSE), collapse = "\n")
-    } else {
-      ""
-    }
-    html_doc <- c(
-      "<!DOCTYPE html>",
-      "<html lang=\"hu\">",
-      "<head>",
-      "<meta charset=\"utf-8\">",
-      paste0("<title>", title, "</title>"),
-      paste0("<style>\n", css_txt, "\nbody { margin: 24px; }\n</style>"),
-      "</head>",
-      "<body>",
-      as.character(kb),
-      "</body>",
-      "</html>"
-    )
-    con_html <- file(out_html, open = "wt", encoding = "UTF-8")
-    tryCatch(
-      writeLines(html_doc, con = con_html, useBytes = FALSE),
-      finally = close(con_html)
-    )
+    write_kable_standalone_html(kb, out_html, title = title)
   } else {
     utils::capture.output(
       stargazer::stargazer(
@@ -271,4 +296,160 @@ export_ic_comparison_table <- function(ic_df,
   }
 
   invisible(df_clean)
+}
+
+#' Numerikus effektus-érték formázása szignifikancia-csillagokkal
+#'
+#' Kisméretű (pl. 1 főnyi népességhez tartozó) együtthatókat több tizedesjeggyel
+#' jelenít meg, hogy ne váljanak félrevezetően `0.00`-vá.
+format_impact_val <- function(est, pval = NULL, digits = 2) {
+  fmt_one <- function(x) {
+    if (is.na(x)) return("")
+    ax <- abs(x)
+    if (ax == 0 || ax >= 0.01) {
+      formatC(x, format = "f", digits = digits)
+    } else if (ax >= 0.0001) {
+      formatC(x, format = "f", digits = 4)
+    } else {
+      formatC(x, format = "f", digits = 6)
+    }
+  }
+  stars_one <- function(p) {
+    if (is.null(p) || is.na(p)) return("")
+    if (p < 0.001) return("***")
+    if (p < 0.01)  return("**")
+    if (p < 0.05)  return("*")
+    ""
+  }
+  vapply(seq_along(est), function(i) {
+    p <- if (!is.null(pval)) pval[i] else NA_real_
+    paste0(fmt_one(est[i]), stars_one(p))
+  }, character(1))
+}
+
+#' `spatialreg::impacts()` objektum rendezett táblázattá alakítása
+#'
+#' @param imp_obj `impacts()` kimenet (`LagImpact`).
+#' @param var_labels Nevezett karaktervektor (`változónév = "Magyar címke"`).
+#' @return `data.frame` direkt, indirekt, totál értékekkel, SE-, z- és p-értékekkel.
+extract_impacts_df <- function(imp_obj, var_labels = NULL) {
+  sm <- summary(imp_obj, zstats = TRUE, short = TRUE)
+  raw_names <- sub("\\s+dy/dx$", "", attr(sm, "bnames"))
+  labels <- if (!is.null(var_labels)) {
+    ifelse(raw_names %in% names(var_labels), unname(var_labels[raw_names]), raw_names)
+  } else {
+    raw_names
+  }
+
+  data.frame(
+    Variable    = raw_names,
+    Valtozo     = labels,
+    Direct      = as.numeric(sm$res$direct[, 1]),
+    Indirect    = as.numeric(sm$res$indirect[, 1]),
+    Total       = as.numeric(sm$res$total[, 1]),
+    Direct_SE   = as.numeric(sm$semat[, "Direct"]),
+    Indirect_SE = as.numeric(sm$semat[, "Indirect"]),
+    Total_SE    = as.numeric(sm$semat[, "Total"]),
+    Direct_z    = as.numeric(sm$zmat[, "Direct"]),
+    Indirect_z  = as.numeric(sm$zmat[, "Indirect"]),
+    Total_z     = as.numeric(sm$zmat[, "Total"]),
+    Direct_p    = as.numeric(sm$pzmat[, "Direct"]),
+    Indirect_p  = as.numeric(sm$pzmat[, "Indirect"]),
+    Total_p     = as.numeric(sm$pzmat[, "Total"]),
+    stringsAsFactors = FALSE
+  )
+}
+
+#' Két év (pl. 2018 és 2022) SAR `impacts()` összehasonlító tábla exportálása
+#'
+#' @param imp18 2018-as `impacts()` objektum.
+#' @param imp22 2022-es `impacts()` objektum.
+#' @param var_labels Nevezett karaktervektor (`változónév = "Magyar címke"`).
+#' @param out_html HTML kimeneti fájl útja.
+#' @param out_txt TXT kimeneti fájl útja.
+#' @param out_csv CSV kimeneti fájl útja (hosszú formátum, SE/z/p adatokkal).
+#' @param title Táblázat címe.
+#' @param group_labels 2 elemű fejlécvektor (pl. `c("Jobbik 2018", "Mi Hazánk 2022")`).
+#' @param digits Alapértelmezett tizedesjegyek száma.
+export_sar_impacts_comparison_table <- function(imp18,
+                                                imp22,
+                                                var_labels,
+                                                out_html,
+                                                out_txt,
+                                                out_csv = NULL,
+                                                title = "SAR modell effektek (direkt, indirekt, totál)",
+                                                group_labels = c("2018", "2022"),
+                                                digits = 2) {
+  dir.create(dirname(out_html), recursive = TRUE, showWarnings = FALSE)
+  dir.create(dirname(out_txt), recursive = TRUE, showWarnings = FALSE)
+
+  df18 <- extract_impacts_df(imp18, var_labels = var_labels)
+  df22 <- extract_impacts_df(imp22, var_labels = var_labels)
+
+  # Összevont megjelenítő tábla (2018 direkt/indirekt/totál | 2022 direkt/indirekt/totál)
+  display_df <- data.frame(
+    `Változó`    = df18$Valtozo,
+    `direkt`     = format_impact_val(df18$Direct,   df18$Direct_p,   digits = digits),
+    `indirekt`   = format_impact_val(df18$Indirect, df18$Indirect_p, digits = digits),
+    `totál`      = format_impact_val(df18$Total,    df18$Total_p,    digits = digits),
+    `direkt `    = format_impact_val(df22$Direct,   df22$Direct_p,   digits = digits),
+    `indirekt `  = format_impact_val(df22$Indirect, df22$Indirect_p, digits = digits),
+    `totál `     = format_impact_val(df22$Total,    df22$Total_p,    digits = digits),
+    check.names  = FALSE,
+    stringsAsFactors = FALSE
+  )
+
+  # 1. HTML (kableExtra csoportosított fejléc – a dolgozat 14. és 15. táblázatának mintájára)
+  if (requireNamespace("knitr", quietly = TRUE) && requireNamespace("kableExtra", quietly = TRUE)) {
+    header_spec <- c(" " = 1)
+    header_spec[group_labels[1]] <- 3
+    header_spec[group_labels[2]] <- 3
+
+    kb <- knitr::kable(
+      display_df,
+      format    = "html",
+      caption   = title,
+      row.names = FALSE,
+      col.names = c("Változó", "direkt", "indirekt", "totál", "direkt", "indirekt", "totál"),
+      align     = c("l", rep("r", 6))
+    ) |>
+      kableExtra::kable_classic(full_width = FALSE, html_font = "Cambria") |>
+      kableExtra::add_header_above(header_spec) |>
+      kableExtra::footnote(
+        general       = "Szimulációs p-értékek (R = 500): *p<0.05; **p<0.01; ***p<0.001. A nagyon kis abszolút értékű nyers együtthatók (pl. lakónépesség) több tizedesjeggyel szerepelnek.",
+        general_title = "Megjegyzés: "
+      )
+
+    write_kable_standalone_html(kb, out_html, title = title)
+  } else {
+    utils::capture.output(
+      stargazer::stargazer(display_df, summary = FALSE, rownames = FALSE, title = title, type = "html", out = out_html)
+    )
+  }
+
+  # 2. TXT (áttekinthető összefoglaló + szimulációs z/p statisztikák)
+  capture_to_txt(
+    file_path = out_txt,
+    title     = title,
+    expr      = {
+      cat(sprintf("Csoportok: %s | %s\n", group_labels[1], group_labels[2]))
+      cat("Megjegyzés: *p<0.05; **p<0.01; ***p<0.001 (szimulált p-értékek alapján).\n\n")
+      print(display_df, row.names = FALSE)
+      cat("\n--- Részletes szimulációs kimenet (", group_labels[1], ") ---\n", sep = "")
+      print(summary(imp18, zstats = TRUE, short = TRUE))
+      cat("\n--- Részletes szimulációs kimenet (", group_labels[2], ") ---\n", sep = "")
+      print(summary(imp22, zstats = TRUE, short = TRUE))
+    }
+  )
+
+  # 3. CSV (teljes pontosságú hosszú tábla mindkét évre)
+  df18_out <- cbind(Group = group_labels[1], df18)
+  df22_out <- cbind(Group = group_labels[2], df22)
+  csv_df <- rbind(df18_out, df22_out)
+  if (!is.null(out_csv)) {
+    dir.create(dirname(out_csv), recursive = TRUE, showWarnings = FALSE)
+    data.table::fwrite(csv_df, out_csv)
+  }
+
+  invisible(list(display = display_df, data = csv_df))
 }

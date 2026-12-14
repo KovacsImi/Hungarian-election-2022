@@ -1,0 +1,16 @@
+==============================================================================
+Pszeudo Összefogás Jobbik nélkül (2018) LISA – R vs. eredeti GeoDa (OSSZJOBBCL) összevetés
+Generálva: 2026-12-14 20:41:30
+==============================================================================
+
+                 GeoDa_orig
+R_szamitas        Not Significant High-High Low-Low Low-High High-Low
+  Not Significant             141         3       0        0        2
+  High-High                     0        30       0        0        0
+  Low-Low                       0         0      16        0        0
+  Low-High                      0         0       0        0        0
+  High-Low                      0         0       0        0        5
+
+Teljes egyezés: 192 / 197 járás (97.46%)
+Megjegyzés: Az esetleges határeseti eltérések a Monte Carlo permutáció
+ véletlen szórásából fakadnak a p ≈ 0.05 határérték közelében.

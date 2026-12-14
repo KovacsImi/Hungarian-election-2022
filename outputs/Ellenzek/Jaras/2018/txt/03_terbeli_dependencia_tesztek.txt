@@ -1,0 +1,65 @@
+==============================================================================
+Pszeudo Összefogás 2018 (Járás) – Térbeli autokorreláció és RS/LM tesztek
+Generálva: 2026-12-14 20:40:45
+==============================================================================
+
+--- Globális Moran's I teszt az OLS reziduálisokon ---
+
+	Global Moran I for regression residuals
+
+data:  
+model: stats::lm(formula = ELLEN18_LA ~ N65_XAR18 + UNI_AR + POP18 +
+SZJA_2018 + GZDSZRV18, data = data)
+weights: listw
+
+Moran I statistic standard deviate = 12.636, p-value < 2.2e-16
+alternative hypothesis: greater
+sample estimates:
+Observed Moran I      Expectation         Variance 
+     0.524605223     -0.015281103      0.001825492 
+
+
+--- Rao's Score (LM) tesztek (spdep::lm.RStests) ---
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = ELLEN18_LA ~ N65_XAR18 + UNI_AR + POP18 +
+SZJA_2018 + GZDSZRV18, data = data)
+test weights: listw
+
+RSerr = 140.98, df = 1, p-value < 2.2e-16
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = ELLEN18_LA ~ N65_XAR18 + UNI_AR + POP18 +
+SZJA_2018 + GZDSZRV18, data = data)
+test weights: listw
+
+RSlag = 118.69, df = 1, p-value < 2.2e-16
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = ELLEN18_LA ~ N65_XAR18 + UNI_AR + POP18 +
+SZJA_2018 + GZDSZRV18, data = data)
+test weights: listw
+
+adjRSerr = 24.302, df = 1, p-value = 0.0000008234
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = ELLEN18_LA ~ N65_XAR18 + UNI_AR + POP18 +
+SZJA_2018 + GZDSZRV18, data = data)
+test weights: listw
+
+adjRSlag = 2.0106, df = 1, p-value = 0.1562
+
+
+Döntési iránymutatás:
+   Mindkét alap teszt szignifikáns, de a robusztus adjRSerr erősebb (p = 0.000000823 vs. adjRSlag p = 0.156) -> SEM irány az elsődleges. 

@@ -1,0 +1,129 @@
+---
+title: "reszvetel_telepules_SAR"
+author: "Kovács Imre"
+date: '2022 02 25 '
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+#knitr::opts_knit$set(root.dir = 'Maps/telepules_thin_01_region_telepules_BP_kerulet_3part')
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars, include=FALSE, cache=TRUE}
+#Spatial regression
+library(spdep)
+library(rgdal)
+library(spatialreg)
+library(car)
+library(data.table)
+library(olsrr)
+library(psych)
+library(stargazer)
+
+#Jaras terkem es regresszio
+telepules <- readOGR(dsn = ".", layer = "telepules_thin_01_region")
+
+#sulymatrix
+queen.nb=read.gal("telepules_thin_01_region.gal", region.id=telepules$POLY_ID)
+queen.listw=nb2listw(queen.nb)
+listw1= queen.listw
+
+# tizedes jegyek
+options(scipen=7)
+
+# Exogen variables
+exogen_vars <- data.table(data.frame(telepules[,c("K5064AR","K65XARA",
+                                                  "KOZEP2","UNI2", 
+                                                  "KOZFOGARA" ,  "MUNKAARAN", "POPULATION","VAROS4", "ISKYN", "GASYN")]))
+
+#summary(exogen_vars)
+vars_reg <- cbind(data.table(data.frame(telepules[,"RESZVETELA"]), exogen_vars))
+reg.eq1 <- vars_reg$RESZVETEL_~.
+
+#OLS modell
+OLS=lm(reg.eq1,data=vars_reg)
+
+#Spatially Lagged X
+SLX=lmSLX(reg.eq1, data = vars_reg, listw1)
+
+#SAR
+SAR=lagsarlm(reg.eq1,data=
+               vars_reg, listw1)
+
+#SEM
+SEM=errorsarlm(reg.eq1,data=vars_reg, listw1)
+
+#Spatial Durbin Error Model
+SDEM=errorsarlm(reg.eq1, data=
+                  vars_reg, listw1, etype="emixed")
+
+
+#Spatial Durbin Model
+SDM=lagsarlm(reg.eq1,
+             data=vars_reg,listw1, type="mixed")
+
+
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r diagnosztikak, echo = FALSE}
+KMO(exogen_vars)
+
+vif(OLS)
+ols_coll_diag(OLS)
+
+#Modell választás
+stargazer(AIC(OLS, SLX, SAR, SEM, SDEM, SDM), BIC(OLS, SLX, SAR, SEM, SDEM, SDM), summary = FALSE)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+```{r centraltak, echo = FALSE}
+vars_regExoCent <- cbind(data.table(data.frame(telepules[,"RESZVETELA"]), scale(exogen_vars)))
+vars_regAllCent <- cbind(data.table(scale(data.frame(telepules[,"RESZVETELA"])), scale(exogen_vars)))
+
+reg.eq_regExoCent <- RESZVETELA~.
+reg.eq_regAllCent <- RESZVETELA~.
+
+#regressziós modellek
+SAR_ExoCent=lagsarlm(reg.eq1,data=
+                       vars_regExoCent, listw1)
+
+SAR_AllCent=lagsarlm(reg.eq1,data=
+                       vars_regAllCent, listw1)
+
+impacts(SAR,listw=listw1)
+
+impacts(SAR_ExoCent,listw=listw1)
+
+impacts(SAR_AllCent,listw=listw1)
+
+```
+
+
+```{r modell diagnosztikak, echo = FALSE}
+qqPlot(scale(SEM$residuals))
+bptest.Sarlm(SEM)
+shapiro.test(SEM$residuals)
+moran.test(SEM$residuals,listw1)
+```
+
+```{r stargazer, echo=FALSE}
+stargazer(OLS, SAR, SARExoCent, SARAllCent, title="Regressziós modellek",
+          covariate.labels = c("50 és 64 év közöttiek aránya", "65 év felettiek aránya", 
+                               "Középfokú végzettségűek aránya", "Felsőfokú végzettségűek aránya",
+                               "Közfoglalkoztatottak aránya", "1 főre jutó SZJA adóalap", "Lakónépesség száma", "Város", "Van e iskola", "Van e gáz"),
+          add.lines = list(c("Nagelkerke R2","", "0.50", "0.50", "0.50")), column.labels=c("", "", "Exogének centrálva", "Minden centrálva"),  no.space = TRUE,  se = NULL, report = "vc*",out="reszvet_SAR_0225.html")
+```
+
+getwd()

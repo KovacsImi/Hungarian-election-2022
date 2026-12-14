@@ -1,0 +1,109 @@
+==============================================================================
+Local Moran's I (LISA) elemzés – Választási részvétel (2022)
+Generálva: 2026-12-14 20:40:14
+==============================================================================
+
+Változó: MGJL_LA 
+Permutációk száma: 9999 | Szignifikanciaszint alpha = 0.05 | Seed: 2022 
+
+--- Globális Moran's I teszt ---
+
+	Moran I test under randomisation
+
+data:  x  
+weights: listw    
+
+Moran I statistic standard deviate = 13.247, p-value < 2.2e-16
+alternative hypothesis: greater
+sample estimates:
+Moran I statistic       Expectation          Variance 
+      0.572115941      -0.005102041       0.001898563 
+
+
+--- LISA klaszterek megoszlása ---
+
+Not Significant       High-High         Low-Low        Low-High        High-Low 
+            122              40              29               1               5 
+
+--- Szignifikanciaszintek megoszlása ---
+
+Not Significant       p <= 0.05       p <= 0.01      p <= 0.001     p <= 0.0001 
+            122              42              21               6               6 
+
+--- Szignifikáns járások listája (p <= 0.05 ) ---
+ POLY_ID                    Jaras                  Megye Ertek Z_score Spatial_Lag_Z Local_Morans_I p_folded_sim p_z_sim p_analytical p_used LISA_Cluster Szignifikancia
+      18          Budakeszi járás                   Pest 80.13  2.1402        1.4932         3.2119       0.0001  0.0000      0.00000 0.0001    High-High    p <= 0.0001
+     175     Budapest 01. kerület               Budapest 78.35  1.8127        2.2248         4.0534       0.0001  0.0000      0.00001 0.0001    High-High    p <= 0.0001
+     176     Budapest 02. kerület               Budapest 81.66  2.4216        1.8416         4.4824       0.0001  0.0000      0.00000 0.0001    High-High    p <= 0.0001
+     177     Budapest 03. kerület               Budapest 78.34  1.8108        1.6239         2.9557       0.0001  0.0000      0.00020 0.0001    High-High    p <= 0.0001
+     185     Budapest 11. kerület               Budapest 79.92  2.1015        1.5998         3.3792       0.0001  0.0000      0.00001 0.0001    High-High    p <= 0.0001
+     186     Budapest 12. kerület               Budapest 83.11  2.6884        2.1190         5.7258       0.0001  0.0000      0.00001 0.0001    High-High    p <= 0.0001
+     118     Pilisvörösvári járás                   Pest 77.64  1.6821        1.6294         2.7548       0.0003  0.0004      0.00019 0.0003    High-High     p <= 0.001
+     187     Budapest 13. kerület               Budapest 74.31  1.0694        1.4224         1.5289       0.0004  0.0006      0.00038 0.0004    High-High     p <= 0.001
+     140        Szentendrei járás                   Pest 78.02  1.7520        1.2376         2.1794       0.0005  0.0008      0.00073 0.0005    High-High     p <= 0.001
+     178     Budapest 04. kerület               Budapest 74.99  1.1945        1.4239         1.7096       0.0006  0.0010      0.00037 0.0006    High-High     p <= 0.001
+     189     Budapest 15. kerület               Budapest 72.92  0.8137        1.5680         1.2824       0.0006  0.0010      0.00037 0.0006    High-High     p <= 0.001
+      39         Esztergomi járás      Komárom-Esztergom 68.62  0.0226        1.2743         0.0290       0.0012  0.0022      0.00156 0.0012    High-High      p <= 0.01
+     196     Budapest 22. kerület               Budapest 79.06  1.9433        1.3491         2.6350       0.0014  0.0026      0.00193 0.0014    High-High      p <= 0.01
+      32          Dunakeszi járás                   Pest 77.66  1.6857        1.2402         2.1013       0.0031  0.0060      0.00448 0.0031    High-High      p <= 0.01
+     184     Budapest 10. kerület               Budapest 70.18  0.3096        0.9958         0.3099       0.0033  0.0064      0.00734 0.0033    High-High      p <= 0.01
+      44           Gödöllői járás                   Pest 75.27  1.2460        0.9210         1.1535       0.0038  0.0074      0.00434 0.0038    High-High      p <= 0.01
+     191     Budapest 17. kerület               Budapest 76.96  1.5570        1.1794         1.8457       0.0041  0.0080      0.00694 0.0041    High-High      p <= 0.01
+     179     Budapest 05. kerület               Budapest 77.67  1.6876        0.8898         1.5093       0.0060  0.0118      0.00913 0.0060    High-High      p <= 0.01
+      16            Bicskei járás                  Fejér 75.01  1.1982        0.8634         1.0398       0.0066  0.0130      0.01194 0.0066    High-High      p <= 0.01
+      38               Érdi járás                   Pest 75.44  1.2773        0.9965         1.2793       0.0077  0.0152      0.01244 0.0077    High-High      p <= 0.01
+     190     Budapest 16. kerület               Budapest 81.01  2.3020        1.0676         2.4702       0.0085  0.0168      0.01342 0.0085    High-High      p <= 0.01
+     195     Budapest 21. kerület               Budapest 72.05  0.6537        0.9664         0.6349       0.0095  0.0188      0.01599 0.0095    High-High      p <= 0.01
+     164               Váci járás                   Pest 74.99  1.1945        0.8280         0.9941       0.0110  0.0218      0.01589 0.0110    High-High      p <= 0.05
+     167            Vasvári járás                    Vas 71.46  0.5451        0.9546         0.5230       0.0154  0.0306      0.03040 0.0154    High-High      p <= 0.05
+      65           Kapuvári járás      Győr-Moson-Sopron 76.12  1.4024        0.9694         1.3664       0.0157  0.0312      0.02659 0.0157    High-High      p <= 0.05
+      80           Körmendi járás                    Vas 77.51  1.6581        0.9395         1.5659       0.0160  0.0318      0.03099 0.0160    High-High      p <= 0.05
+      98   Mosonmagyaróvári járás      Győr-Moson-Sopron 71.18  0.4936        1.2418         0.6161       0.0171  0.0340      0.03019 0.0171    High-High      p <= 0.05
+      81            Kőszegi járás                    Vas 73.34  0.8910        1.2338         1.1049       0.0186  0.0370      0.03075 0.0186    High-High      p <= 0.05
+     180     Budapest 06. kerület               Budapest 68.54  0.0079        1.0589         0.0084       0.0190  0.0378      0.03282 0.0190    High-High      p <= 0.05
+     127            Sárvári járás                    Vas 73.75  0.9664        0.7174         0.6968       0.0212  0.0422      0.03701 0.0212    High-High      p <= 0.05
+     150       Szombathelyi járás                    Vas 76.06  1.3914        1.0152         1.4197       0.0226  0.0450      0.03838 0.0226    High-High      p <= 0.05
+     183     Budapest 09. kerület               Budapest 69.98  0.2728        0.7464         0.2047       0.0272  0.0542      0.04442 0.0272    High-High      p <= 0.05
+     132            Soproni járás      Győr-Moson-Sopron 75.80  1.3436        1.0866         1.4674       0.0316  0.0630      0.05580 0.0316    High-High      p <= 0.05
+     188     Budapest 14. kerület               Budapest 76.17  1.4116        0.6412         0.9098       0.0325  0.0648      0.06045 0.0325    High-High      p <= 0.05
+      25            Csornai járás      Győr-Moson-Sopron 76.22  1.4208        0.7257         1.0364       0.0366  0.0730      0.06750 0.0366    High-High      p <= 0.05
+       8      Balatonfüredi járás               Veszprém 77.05  1.5735        0.7880         1.2462       0.0374  0.0746      0.07031 0.0374    High-High      p <= 0.05
+     192     Budapest 18. kerület               Budapest 75.25  1.2424        0.6395         0.7985       0.0426  0.0850      0.08143 0.0426    High-High      p <= 0.05
+     154         Tatabányai járás      Komárom-Esztergom 69.06  0.1036        0.7758         0.0808       0.0427  0.0852      0.07942 0.0427    High-High      p <= 0.05
+     145 Szigetszentmiklósi járás                   Pest 71.61  0.5727        0.6476         0.3728       0.0454  0.0906      0.08017 0.0454    High-High      p <= 0.05
+     156               Téti járás      Győr-Moson-Sopron 70.39  0.3483        0.9695         0.3394       0.0469  0.0936      0.09075 0.0469    High-High      p <= 0.05
+     108        Nyíregyházi járás Szabolcs-Szatmár-Bereg 68.76  0.0484       -0.9608        -0.0467       0.0015  0.0028      0.00325 0.0015     High-Low      p <= 0.01
+     128   Sátoraljaújhelyi járás   Borsod-Abaúj-Zemplén 68.60  0.0189       -1.6834        -0.0321       0.0015  0.0028      0.00338 0.0015     High-Low      p <= 0.01
+     149           Szolnoki járás   Jász-Nagykun-Szolnok 69.42  0.1698       -0.8538        -0.1457       0.0021  0.0040      0.00575 0.0021     High-Low      p <= 0.01
+      28          Debreceni járás            Hajdú-Bihar 70.31  0.3335       -1.0215        -0.3425       0.0037  0.0072      0.00612 0.0037     High-Low      p <= 0.01
+     159      Tiszaújvárosi járás   Borsod-Abaúj-Zemplén 70.17  0.3078       -0.9337        -0.2888       0.0170  0.0338      0.03517 0.0170     High-Low      p <= 0.05
+     165         Várpalotai járás               Veszprém 66.66 -0.3380        0.9554        -0.3245       0.0203  0.0404      0.03114 0.0203     Low-High      p <= 0.05
+      77          Kisvárdai járás Szabolcs-Szatmár-Bereg 65.50 -0.5514       -1.3725         0.7606       0.0004  0.0006      0.00064 0.0004      Low-Low     p <= 0.001
+      66            Karcagi járás   Jász-Nagykun-Szolnok 65.61 -0.5311       -0.9777         0.5219       0.0016  0.0030      0.00471 0.0016      Low-Low      p <= 0.01
+     120            Putnoki járás   Borsod-Abaúj-Zemplén 63.24 -0.9671       -1.6374         1.5917       0.0016  0.0030      0.00415 0.0016      Low-Low      p <= 0.01
+      59            Ibrányi járás Szabolcs-Szatmár-Bereg 61.14 -1.3535       -1.1699         1.5915       0.0027  0.0052      0.00755 0.0027      Low-Low      p <= 0.01
+     170            Záhonyi járás Szabolcs-Szatmár-Bereg 61.34 -1.3167       -1.4921         1.9746       0.0051  0.0100      0.00876 0.0051      Low-Low      p <= 0.01
+      15    Berettyóújfalui járás            Hajdú-Bihar 62.73 -1.0610       -1.1502         1.2266       0.0086  0.0170      0.01949 0.0086      Low-Low      p <= 0.01
+      67     Kazincbarcikai járás   Borsod-Abaúj-Zemplén 60.21 -1.5246       -1.0363         1.5880       0.0091  0.0180      0.01764 0.0091      Low-Low      p <= 0.01
+     137          Szeghalmi járás                  Békés 63.12 -0.9892       -0.8972         0.8921       0.0123  0.0244      0.02479 0.0123      Low-Low      p <= 0.05
+     126        Sárospataki járás   Borsod-Abaúj-Zemplén 63.46 -0.9267       -0.9070         0.8448       0.0128  0.0254      0.02335 0.0128      Low-Low      p <= 0.05
+     119      Püspökladányi járás            Hajdú-Bihar 63.09 -0.9947       -0.8707         0.8706       0.0175  0.0348      0.04727 0.0175      Low-Low      p <= 0.05
+      34           Edelényi járás   Borsod-Abaúj-Zemplén 63.45 -0.9285       -0.9208         0.8593       0.0178  0.0354      0.03611 0.0178      Low-Low      p <= 0.05
+     157        Tiszafüredi járás   Jász-Nagykun-Szolnok 64.07 -0.8144       -0.7595         0.6217       0.0195  0.0388      0.03980 0.0195      Low-Low      p <= 0.05
+      22            Cigándi járás   Borsod-Abaúj-Zemplén 51.35 -3.1546       -0.8259         2.6185       0.0227  0.0452      0.05085 0.0227      Low-Low      p <= 0.05
+      51   Hajdúböszörményi járás            Hajdú-Bihar 66.38 -0.3895       -0.7789         0.3049       0.0228  0.0454      0.05256 0.0228      Low-Low      p <= 0.05
+      82         Kunhegyesi járás   Jász-Nagykun-Szolnok 60.56 -1.4602       -0.8056         1.1823       0.0229  0.0456      0.04250 0.0229      Low-Low      p <= 0.05
+     123       Salgótarjáni járás                 Nógrád 64.60 -0.7169       -0.8450         0.6089       0.0276  0.0550      0.05487 0.0276      Low-Low      p <= 0.05
+      94           Mezőtúri járás   Jász-Nagykun-Szolnok 64.11 -0.8071       -0.7574         0.6144       0.0285  0.0568      0.05837 0.0285      Low-Low      p <= 0.05
+      54    Hajdúszoboszlói járás            Hajdú-Bihar 67.08 -0.2607       -0.7448         0.1952       0.0312  0.0622      0.06403 0.0312      Low-Low      p <= 0.05
+       5   Baktalórántházai járás Szabolcs-Szatmár-Bereg 66.46 -0.3748       -0.6909         0.2602       0.0322  0.0642      0.06252 0.0322      Low-Low      p <= 0.05
+      74       Kiskunhalasi járás            Bács-Kiskun 64.85 -0.6709       -0.8071         0.5443       0.0333  0.0664      0.06675 0.0333      Low-Low      p <= 0.05
+      95           Miskolci járás   Borsod-Abaúj-Zemplén 67.18 -0.2423       -0.6362         0.1549       0.0344  0.0686      0.06628 0.0344      Low-Low      p <= 0.05
+     107         Nyírbátori járás Szabolcs-Szatmár-Bereg 67.81 -0.1264       -0.8894         0.1130       0.0347  0.0692      0.07281 0.0347      Low-Low      p <= 0.05
+     161             Tokaji járás   Borsod-Abaúj-Zemplén 68.32 -0.0326       -0.7622         0.0249       0.0382  0.0762      0.08499 0.0382      Low-Low      p <= 0.05
+     146         Szigetvári járás                Baranya 65.37 -0.5753       -0.7718         0.4462       0.0383  0.0764      0.07981 0.0383      Low-Low      p <= 0.05
+     147           Szikszói járás   Borsod-Abaúj-Zemplén 64.02 -0.8236       -0.7743         0.6410       0.0387  0.0772      0.07806 0.0387      Low-Low      p <= 0.05
+      40      Fehérgyarmati járás Szabolcs-Szatmár-Bereg 64.67 -0.7041       -0.9923         0.7022       0.0396  0.0790      0.08256 0.0396      Low-Low      p <= 0.05
+     174               Ózdi járás   Borsod-Abaúj-Zemplén 55.13 -2.4592       -0.7427         1.8357       0.0411  0.0820      0.08301 0.0411      Low-Low      p <= 0.05
+     166     Vásárosnaményi járás Szabolcs-Szatmár-Bereg 64.31 -0.7703       -0.7523         0.5824       0.0457  0.0912      0.08706 0.0457      Low-Low      p <= 0.05
+      53        Hajdúnánási járás            Hajdú-Bihar 62.21 -1.1566       -0.7232         0.8407       0.0477  0.0952      0.09834 0.0477      Low-Low      p <= 0.05

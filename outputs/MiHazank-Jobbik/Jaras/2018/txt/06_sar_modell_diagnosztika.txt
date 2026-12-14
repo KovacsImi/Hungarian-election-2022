@@ -1,0 +1,180 @@
+==============================================================================
+Jobbik 2018 (Járás) – SAR modell diagnosztika
+Generálva: 2026-12-14 20:41:47
+==============================================================================
+
+--- Végső kiválasztott SAR modell összefoglalója ---
+
+Call:spatialreg::lagsarlm(formula = JOBBIK18_A ~ N65_XAR18 + UNI_AR +     POP18 + SZJA_2018 + GZDSZRV18, data = data, listw = listw)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-8.52194 -1.68454 -0.31409  1.52131 10.74777 
+
+Type: lag 
+Coefficients: (asymptotic standard errors) 
+                 Estimate    Std. Error z value   Pr(>|z|)
+(Intercept) 11.7695042551  2.4602532415  4.7839 0.00000172
+N65_XAR18    0.0596124909  0.0934888376  0.6376    0.52371
+UNI_AR      -0.1014113864  0.0596838800 -1.6991    0.08929
+POP18        0.0000035076  0.0000066178  0.5300    0.59609
+SZJA_2018   -0.0023398984  0.0012231835 -1.9130    0.05575
+GZDSZRV18   -0.0148336070  0.0034912612 -4.2488 0.00002149
+
+Rho: 0.67806, LR test value: 82.81, p-value: < 2.22e-16
+Asymptotic standard error: 0.058304
+    z-value: 11.63, p-value: < 2.22e-16
+Wald statistic: 135.25, p-value: < 2.22e-16
+
+Log likelihood: -497.2786 for lag model
+ML residual variance (sigma squared): 8.1598, (sigma: 2.8565)
+Nagelkerke pseudo-R-squared: 0.62294 
+Number of observations: 197 
+Number of parameters estimated: 8 
+AIC: 1010.6, (AIC for lm: 1091.4)
+LM test for residual autocorrelation
+test value: 1.5354, p-value: 0.21531
+
+
+--- Standardizált SAR modell (béta súlyok) ---
+
+Call:spatialreg::lagsarlm(formula = JOBBIK18_A ~ N65_XAR18 + UNI_AR +     POP18 + SZJA_2018 + GZDSZRV18, data = data, listw = listw)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-1.728240 -0.341623 -0.063697  0.308520  2.179636 
+
+Type: lag 
+Coefficients: (asymptotic standard errors) 
+              Estimate Std. Error z value   Pr(>|z|)
+(Intercept)  0.0055874  0.0412921  0.1353    0.89236
+N65_XAR18    0.0290733  0.0455950  0.6376    0.52371
+UNI_AR      -0.0963344  0.0566959 -1.6991    0.08929
+POP18        0.0290104  0.0547335  0.5300    0.59609
+SZJA_2018   -0.1084677  0.0567015 -1.9130    0.05575
+GZDSZRV18   -0.2069019  0.0486968 -4.2488 0.00002149
+
+Rho: 0.67806, LR test value: 82.81, p-value: < 2.22e-16
+Asymptotic standard error: 0.058304
+    z-value: 11.63, p-value: < 2.22e-16
+Wald statistic: 135.25, p-value: < 2.22e-16
+
+Log likelihood: -182.9571 for lag model
+ML residual variance (sigma squared): 0.33559, (sigma: 0.5793)
+Nagelkerke pseudo-R-squared: 0.62294 
+Number of observations: 197 
+Number of parameters estimated: 8 
+AIC: 381.91, (AIC for lm: 462.72)
+LM test for residual autocorrelation
+test value: 1.5354, p-value: 0.21531
+
+
+--- SAR hatások (direkt / indirekt / totál, R = 500) – Nyers ---
+Impact measures (lag, exact):
+                         Direct        Indirect          Total
+N65_XAR18 dy/dx  0.067955468079  0.117212563647  0.18516803173
+UNI_AR dy/dx    -0.115604265724 -0.199399293935 -0.31500355966
+POP18 dy/dx      0.000003998543  0.000006896862  0.00001089541
+SZJA_2018 dy/dx -0.002667375407 -0.004600805770 -0.00726818118
+GZDSZRV18 dy/dx -0.016909622320 -0.029166456188 -0.04607607851
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                        Direct      Indirect         Total
+N65_XAR18 dy/dx 0.108442770583 0.20490442572 0.31004398853
+UNI_AR dy/dx    0.070649030352 0.14323618225 0.20943856891
+POP18 dy/dx     0.000007838889 0.00001434394 0.00002203163
+SZJA_2018 dy/dx 0.001415559025 0.00265491040 0.00396059447
+GZDSZRV18 dy/dx 0.003605326023 0.00996160844 0.01237259344
+
+Simulated z-values:
+                    Direct   Indirect      Total
+N65_XAR18 dy/dx  0.5921125  0.5594723  0.5768493
+UNI_AR dy/dx    -1.6777179 -1.4916239 -1.5860673
+POP18 dy/dx      0.4888353  0.4737567  0.4823730
+SZJA_2018 dy/dx -1.8341841 -1.6680138 -1.7736789
+GZDSZRV18 dy/dx -4.7714430 -3.0620786 -3.8557669
+
+Simulated p-values:
+                Direct       Indirect  Total     
+N65_XAR18 dy/dx 0.553775     0.5758395 0.56404125
+UNI_AR dy/dx    0.093402     0.1357978 0.11272405
+POP18 dy/dx     0.624958     0.6356734 0.62954102
+SZJA_2018 dy/dx 0.066627     0.0953130 0.07611627
+GZDSZRV18 dy/dx 0.0000018291 0.0021981 0.00011537
+
+--- SAR hatások (direkt / indirekt / totál, R = 500) – Standardizált ---
+Impact measures (lag, exact):
+                     Direct    Indirect       Total
+N65_XAR18 dy/dx  0.03314222  0.05716515  0.09030738
+UNI_AR dy/dx    -0.10981676 -0.18941674 -0.29923351
+POP18 dy/dx      0.03307048  0.05704140  0.09011188
+SZJA_2018 dy/dx -0.12364810 -0.21327364 -0.33692174
+GZDSZRV18 dy/dx -0.23585855 -0.40681911 -0.64267766
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                    Direct  Indirect     Total
+N65_XAR18 dy/dx 0.05144135 0.1004936 0.1497336
+UNI_AR dy/dx    0.06768582 0.1394346 0.2017578
+POP18 dy/dx     0.06416329 0.1229922 0.1853038
+SZJA_2018 dy/dx 0.06499222 0.1189062 0.1774133
+GZDSZRV18 dy/dx 0.05085171 0.1351932 0.1686107
+
+Simulated z-values:
+                    Direct   Indirect      Total
+N65_XAR18 dy/dx  0.6343800  0.5962508  0.6181163
+UNI_AR dy/dx    -1.6682816 -1.4758352 -1.5796239
+POP18 dy/dx      0.5019571  0.4496663  0.4722657
+SZJA_2018 dy/dx -1.8319853 -1.7256583 -1.8276883
+GZDSZRV18 dy/dx -4.7205685 -3.1702151 -3.9655886
+
+Simulated p-values:
+                Direct       Indirect  Total      
+N65_XAR18 dy/dx 0.525833     0.5510077 0.536499   
+UNI_AR dy/dx    0.095260     0.1399881 0.114193   
+POP18 dy/dx     0.615698     0.6529511 0.636737   
+SZJA_2018 dy/dx 0.066954     0.0844089 0.067596   
+GZDSZRV18 dy/dx 0.0000023519 0.0015233 0.000073215
+
+--- Diagnosztikai próbák összesítő táblázata ---
+                             Teszt Statisztika       p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  7.03001331 0.21841773370                 TRUE
+        Moran's I a reziduálisokon -0.02935597 0.71196674483                 TRUE
+     Kolmogorov-Smirnov normalitás  0.09721159 0.04830578434                FALSE
+           Shapiro-Wilk normalitás  0.96329911 0.00005249417                FALSE
+
+--- Részletes teszt kimenetek ---
+
+	studentized Breusch-Pagan test
+
+data:  
+BP = 7.03, df = 5, p-value = 0.2184
+
+
+	Moran I test under randomisation
+
+data:  res  
+weights: listw    
+
+Moran I statistic standard deviate = -0.55914, p-value = 0.712
+alternative hypothesis: greater
+sample estimates:
+Moran I statistic       Expectation          Variance 
+     -0.029355974      -0.005102041       0.001881586 
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  res
+D = 0.097212, p-value = 0.04831
+alternative hypothesis: two-sided
+
+
+	Shapiro-Wilk normality test
+
+data:  res
+W = 0.9633, p-value = 0.00005249
+

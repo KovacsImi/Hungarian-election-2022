@@ -1,0 +1,65 @@
+==============================================================================
+Összefogás 2022 (Járás) – Térbeli autokorreláció és RS/LM tesztek
+Generálva: 2026-12-14 20:40:37
+==============================================================================
+
+--- Globális Moran's I teszt az OLS reziduálisokon ---
+
+	Global Moran I for regression residuals
+
+data:  
+model: stats::lm(formula = ELLEN_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21, data = data)
+weights: listw
+
+Moran I statistic standard deviate = 12.404, p-value < 2.2e-16
+alternative hypothesis: greater
+sample estimates:
+Observed Moran I      Expectation         Variance 
+     0.514645519     -0.015321270      0.001825454 
+
+
+--- Rao's Score (LM) tesztek (spdep::lm.RStests) ---
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = ELLEN_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21, data = data)
+test weights: listw
+
+RSerr = 135.68, df = 1, p-value < 2.2e-16
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = ELLEN_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21, data = data)
+test weights: listw
+
+RSlag = 103.47, df = 1, p-value < 2.2e-16
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = ELLEN_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21, data = data)
+test weights: listw
+
+adjRSerr = 37.818, df = 1, p-value = 0.0000000007765
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = ELLEN_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21, data = data)
+test weights: listw
+
+adjRSlag = 5.6143, df = 1, p-value = 0.01781
+
+
+Döntési iránymutatás:
+   Mindkét alap teszt szignifikáns, de a robusztus adjRSerr erősebb (p = 0.000000000776 vs. adjRSlag p = 0.0178) -> SEM irány az elsődleges. 

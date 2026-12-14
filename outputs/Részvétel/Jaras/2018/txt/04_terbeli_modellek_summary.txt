@@ -1,0 +1,174 @@
+==============================================================================
+Választási részvétel 2018 (Járás) – SLX, SAR, SEM, SDEM, SDM összegzések
+Generálva: 2026-12-14 20:39:38
+==============================================================================
+
+
+============================================================
+MODELL: SLX 
+============================================================ 
+
+Call:
+lm(formula = MGJL18_LA ~ N65_XAR18 + UNI_AR + POP18 + SZJA_2018 + 
+    GZDSZRV18, data = as.data.frame(x), weights = weights)
+
+Coefficients:
+               Estimate    Std. Error  t value     Pr(>|t|)  
+(Intercept)     4.408e+01   2.214e+00   1.991e+01   5.636e-48
+N65_XAR18       6.175e-01   1.395e-01   4.426e+00   1.633e-05
+UNI_AR          3.061e-01   6.459e-02   4.738e+00   4.266e-06
+POP18          -6.222e-06   6.832e-06  -9.107e-01   3.636e-01
+SZJA_2018       1.139e-02   1.995e-03   5.711e+00   4.386e-08
+GZDSZRV18       1.469e-02   5.250e-03   2.798e+00   5.691e-03
+lag.N65_XAR18  -3.641e-01   1.979e-01  -1.840e+00   6.738e-02
+lag.UNI_AR      1.427e-01   1.336e-01   1.068e+00   2.870e-01
+lag.POP18      -2.313e-06   1.477e-05  -1.566e-01   8.758e-01
+lag.SZJA_2018   1.214e-03   2.515e-03   4.828e-01   6.298e-01
+lag.GZDSZRV18  -4.838e-03   7.193e-03  -6.726e-01   5.020e-01
+
+
+============================================================
+MODELL: SAR 
+============================================================ 
+
+Call:spatialreg::lagsarlm(formula = MGJL18_LA ~ N65_XAR18 + UNI_AR +     POP18 + SZJA_2018 + GZDSZRV18, data = data, listw = listw)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-9.756654 -1.558729 -0.039077  1.556472  7.452371 
+
+Type: lag 
+Coefficients: (asymptotic standard errors) 
+                 Estimate    Std. Error z value  Pr(>|z|)
+(Intercept) 28.8502039809  3.6987077788  7.8001 6.217e-15
+N65_XAR18    0.3933771099  0.0876389163  4.4886 7.169e-06
+UNI_AR       0.3240495153  0.0546660877  5.9278 3.070e-09
+POP18       -0.0000039637  0.0000061797 -0.6414   0.52125
+SZJA_2018    0.0094363994  0.0013582274  6.9476 3.716e-12
+GZDSZRV18    0.0093573257  0.0030351849  3.0830   0.00205
+
+Rho: 0.25194, LR test value: 13.751, p-value: 0.00020866
+Asymptotic standard error: 0.06808
+    z-value: 3.7006, p-value: 0.00021508
+Wald statistic: 13.695, p-value: 0.00021508
+
+Log likelihood: -470.3474 for lag model
+ML residual variance (sigma squared): 6.8538, (sigma: 2.618)
+Nagelkerke pseudo-R-squared: 0.73838 
+Number of observations: 197 
+Number of parameters estimated: 8 
+AIC: 956.69, (AIC for lm: 968.45)
+LM test for residual autocorrelation
+test value: 11.941, p-value: 0.00054925
+
+
+============================================================
+MODELL: SEM 
+============================================================ 
+
+Call:spatialreg::errorsarlm(formula = MGJL18_LA ~ N65_XAR18 + UNI_AR +     POP18 + SZJA_2018 + GZDSZRV18, data = data, listw = listw)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-9.00752 -1.38843 -0.03768  1.35645  6.35402 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                 Estimate    Std. Error z value      Pr(>|z|)
+(Intercept) 40.4792791412  2.0250783503 19.9890     < 2.2e-16
+N65_XAR18    0.5406625726  0.1056567785  5.1172 0.00000031017
+UNI_AR       0.2966798790  0.0551393487  5.3805 0.00000007426
+POP18       -0.0000079168  0.0000056002 -1.4137      0.157462
+SZJA_2018    0.0122343454  0.0013960392  8.7636     < 2.2e-16
+GZDSZRV18    0.0121549071  0.0038309068  3.1729      0.001509
+
+Lambda: 0.52224, LR test value: 28.749, p-value: 0.000000082404
+Asymptotic standard error: 0.081269
+    z-value: 6.426, p-value: 0.00000000013099
+Wald statistic: 41.294, p-value: 0.00000000013099
+
+Log likelihood: -462.8488 for error model
+ML residual variance (sigma squared): 6.0572, (sigma: 2.4611)
+Nagelkerke pseudo-R-squared: 0.75756 
+Number of observations: 197 
+Number of parameters estimated: 8 
+AIC: 941.7, (AIC for lm: 968.45)
+
+
+============================================================
+MODELL: SDEM 
+============================================================ 
+
+Call:spatialreg::errorsarlm(formula = MGJL18_LA ~ N65_XAR18 + UNI_AR +     POP18 + SZJA_2018 + GZDSZRV18, data = data, listw = listw,     etype = "emixed")
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-8.771655 -1.663219 -0.070146  1.476251  6.115054 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                   Estimate    Std. Error z value  Pr(>|z|)
+(Intercept)   44.0926368274  3.2808669780 13.4393 < 2.2e-16
+N65_XAR18      0.6110500311  0.1162578324  5.2560 1.472e-07
+UNI_AR         0.2976263707  0.0567012218  5.2490 1.529e-07
+POP18         -0.0000056749  0.0000065056 -0.8723 0.3830378
+SZJA_2018      0.0121042581  0.0016322175  7.4158 1.208e-13
+GZDSZRV18      0.0145002818  0.0043129148  3.3621 0.0007736
+lag.N65_XAR18 -0.3343360449  0.2116470483 -1.5797 0.1141786
+lag.UNI_AR     0.1188629277  0.1349367851  0.8809 0.3783835
+lag.POP18      0.0000065839  0.0000157215  0.4188 0.6753727
+lag.SZJA_2018 -0.0000367602  0.0024604027 -0.0149 0.9880795
+lag.GZDSZRV18 -0.0049799278  0.0072230495 -0.6894 0.4905404
+
+Lambda: 0.50132, LR test value: 27.836, p-value: 0.00000013207
+Asymptotic standard error: 0.083241
+    z-value: 6.0225, p-value: 0.0000000017171
+Wald statistic: 36.271, p-value: 0.0000000017171
+
+Log likelihood: -459.3474 for error model
+ML residual variance (sigma squared): 5.8768, (sigma: 2.4242)
+Nagelkerke pseudo-R-squared: 0.76602 
+Number of observations: 197 
+Number of parameters estimated: 13 
+AIC: 944.69, (AIC for lm: 970.53)
+
+
+============================================================
+MODELL: SDM 
+============================================================ 
+
+Call:spatialreg::lagsarlm(formula = MGJL18_LA ~ N65_XAR18 + UNI_AR +     POP18 + SZJA_2018 + GZDSZRV18, data = data, listw = listw,     type = "mixed")
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-8.944016 -1.668324 -0.056006  1.435585  6.017926 
+
+Type: mixed 
+Coefficients: (asymptotic standard errors) 
+                   Estimate    Std. Error z value         Pr(>|z|)
+(Intercept)   22.4152771750  4.0976330134  5.4703 0.00000004492773
+N65_XAR18      0.6316192184  0.1228868028  5.1398 0.00000027496401
+UNI_AR         0.2874325764  0.0569200289  5.0498 0.00000044236177
+POP18         -0.0000059739  0.0000060167 -0.9929        0.3207607
+SZJA_2018      0.0118699390  0.0017572009  6.7550 0.00000000001428
+GZDSZRV18      0.0153067383  0.0046241269  3.3102        0.0009323
+lag.N65_XAR18 -0.5359666022  0.1764193283 -3.0380        0.0023813
+lag.UNI_AR    -0.0290995478  0.1209432624 -0.2406        0.8098613
+lag.POP18      0.0000065687  0.0000130203  0.5045        0.6139118
+lag.SZJA_2018 -0.0059329547  0.0024509386 -2.4207        0.0154912
+lag.GZDSZRV18 -0.0113463688  0.0064144825 -1.7689        0.0769160
+
+Rho: 0.50096, LR test value: 28.027, p-value: 0.00000011964
+Asymptotic standard error: 0.082763
+    z-value: 6.0529, p-value: 0.0000000014224
+Wald statistic: 36.638, p-value: 0.0000000014224
+
+Log likelihood: -459.2518 for mixed model
+ML residual variance (sigma squared): 5.8716, (sigma: 2.4231)
+Nagelkerke pseudo-R-squared: 0.76625 
+Number of observations: 197 
+Number of parameters estimated: 13 
+AIC: 944.5, (AIC for lm: 970.53)
+LM test for residual autocorrelation
+test value: 0.11237, p-value: 0.73747
+

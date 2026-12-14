@@ -1,0 +1,16 @@
+==============================================================================
+Pszeudo Összefogás (2018) LISA – R vs. eredeti GeoDa (ELLEN_CL) összevetés
+Generálva: 2026-12-14 20:41:23
+==============================================================================
+
+                 GeoDa_orig
+R_szamitas        Not Significant High-High Low-Low Low-High High-Low
+  Not Significant             135         0       0        0        0
+  High-High                     0        31       0        0        0
+  Low-Low                       2         0      24        0        0
+  Low-High                      0         0       0        1        0
+  High-Low                      1         0       1        0        2
+
+Teljes egyezés: 193 / 197 járás (97.97%)
+Megjegyzés: Az esetleges határeseti eltérések a Monte Carlo permutáció
+ véletlen szórásából fakadnak a p ≈ 0.05 határérték közelében.

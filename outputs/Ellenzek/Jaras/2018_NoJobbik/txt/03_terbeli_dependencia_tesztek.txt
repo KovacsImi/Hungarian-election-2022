@@ -1,0 +1,65 @@
+==============================================================================
+Pszeudo Összefogás (Jobbik nélkül) 2018 (Járás) – Térbeli autokorreláció és RS/LM tesztek
+Generálva: 2026-12-14 20:40:51
+==============================================================================
+
+--- Globális Moran's I teszt az OLS reziduálisokon ---
+
+	Global Moran I for regression residuals
+
+data:  
+model: stats::lm(formula = OSSZF_JOBB ~ N65_XAR18 + UNI_AR + POP18 +
+SZJA_2018 + GZDSZRV18, data = data)
+weights: listw
+
+Moran I statistic standard deviate = 13.044, p-value < 2.2e-16
+alternative hypothesis: greater
+sample estimates:
+Observed Moran I      Expectation         Variance 
+     0.542029051     -0.015281103      0.001825492 
+
+
+--- Rao's Score (LM) tesztek (spdep::lm.RStests) ---
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = OSSZF_JOBB ~ N65_XAR18 + UNI_AR + POP18 +
+SZJA_2018 + GZDSZRV18, data = data)
+test weights: listw
+
+RSerr = 150.5, df = 1, p-value < 2.2e-16
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = OSSZF_JOBB ~ N65_XAR18 + UNI_AR + POP18 +
+SZJA_2018 + GZDSZRV18, data = data)
+test weights: listw
+
+RSlag = 156.67, df = 1, p-value < 2.2e-16
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = OSSZF_JOBB ~ N65_XAR18 + UNI_AR + POP18 +
+SZJA_2018 + GZDSZRV18, data = data)
+test weights: listw
+
+adjRSerr = 23.808, df = 1, p-value = 0.000001065
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = OSSZF_JOBB ~ N65_XAR18 + UNI_AR + POP18 +
+SZJA_2018 + GZDSZRV18, data = data)
+test weights: listw
+
+adjRSlag = 29.982, df = 1, p-value = 0.00000004361
+
+
+Döntési iránymutatás:
+   Mindkét alap teszt szignifikáns, de a robusztus adjRSlag erősebb (p = 0.0000000436 vs. adjRSerr p = 0.00000106) -> SAR irány az elsődleges. 

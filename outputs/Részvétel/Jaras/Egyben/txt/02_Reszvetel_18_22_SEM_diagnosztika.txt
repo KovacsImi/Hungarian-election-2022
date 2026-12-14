@@ -1,0 +1,18 @@
+==============================================================================
+Választási részvétel (Járás) – SEM diagnosztikák összehasonlítása
+Generálva: 2026-12-14 20:39:52
+==============================================================================
+
+--- 2018 SEM diagnosztikák ---
+                             Teszt  Statisztika    p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 14.640214500 0.01201552                FALSE
+        Moran's I a reziduálisokon  0.001825575 0.43673053                 TRUE
+     Kolmogorov-Smirnov normalitás  0.049650745 0.71642037                 TRUE
+           Shapiro-Wilk normalitás  0.991063955 0.26407957                 TRUE
+
+--- 2022 SEM diagnosztikák ---
+                             Teszt  Statisztika    p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 10.523706125 0.06168546                 TRUE
+        Moran's I a reziduálisokon  0.006467009 0.39525296                 TRUE
+     Kolmogorov-Smirnov normalitás  0.048298885 0.74762850                 TRUE
+           Shapiro-Wilk normalitás  0.990733683 0.23753344                 TRUE

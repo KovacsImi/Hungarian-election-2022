@@ -1,0 +1,75 @@
+==============================================================================
+Választási részvétel 2018 (Járás) – OLS alapmodell és multikollinearitás
+Generálva: 2026-12-14 20:39:35
+==============================================================================
+
+Modell egyenlet: MGJL18_LA ~ N65_XAR18 + UNI_AR + POP18 + SZJA_2018 + GZDSZRV18 
+Exogén változók: N65_XAR18, UNI_AR, POP18, SZJA_2018, GZDSZRV18 
+
+--- Leíró statisztikák ---
+   MGJL18_LA       N65_XAR18         UNI_AR           POP18          SZJA_2018        GZDSZRV18     
+ Min.   :50.14   Min.   :11.92   Min.   : 4.321   Min.   :  8540   Min.   : 681.9   Min.   : 69.15  
+ 1st Qu.:64.64   1st Qu.:16.72   1st Qu.: 8.079   1st Qu.: 24092   1st Qu.: 877.6   1st Qu.:144.82  
+ Median :68.41   Median :18.27   Median :10.367   Median : 37122   Median :1014.9   Median :171.04  
+ Mean   :68.55   Mean   :18.25   Mean   :11.424   Mean   : 50611   Mean   :1057.5   Mean   :181.38  
+ 3rd Qu.:72.06   3rd Qu.:19.73   3rd Qu.:13.626   3rd Qu.: 62617   3rd Qu.:1224.3   3rd Qu.:197.07  
+ Max.   :82.54   Max.   :26.23   Max.   :31.249   Max.   :244020   Max.   :1725.2   Max.   :699.08  
+
+--- OLS becslés eredményei ---
+
+Call:
+stats::lm(formula = MGJL18_LA ~ N65_XAR18 + UNI_AR + POP18 + 
+    SZJA_2018 + GZDSZRV18, data = data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-9.3721 -1.5212 -0.0726  1.6264  7.8980 
+
+Coefficients:
+                Estimate   Std. Error t value    Pr(>|t|)    
+(Intercept) 41.942791502  1.616489123  25.947     < 2e-16 ***
+N65_XAR18    0.440243511  0.090536079   4.863 0.000002413 ***
+UNI_AR       0.326939292  0.057844014   5.652 0.000000057 ***
+POP18       -0.000008219  0.000006412  -1.282    0.201478    
+SZJA_2018    0.012580486  0.001086514  11.579     < 2e-16 ***
+GZDSZRV18    0.010758482  0.003179600   3.384    0.000868 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 2.77 on 191 degrees of freedom
+Multiple R-squared:  0.7195,	Adjusted R-squared:  0.7121 
+F-statistic: 97.97 on 5 and 191 DF,  p-value: < 2.2e-16
+
+
+--- VIF (Variancia Inflációs Faktor) ---
+N65_XAR18    UNI_AR     POP18 SZJA_2018 GZDSZRV18 
+ 1.210623  1.874811  1.746491  1.575173  1.221326 
+
+--- Kollinearitási diagnosztika (Tolerance, VIF, Condition Index) ---
+Tolerance and Variance Inflation Factor
+---------------------------------------
+  Variables Tolerance      VIF
+1 N65_XAR18 0.8260210 1.210623
+2    UNI_AR 0.5333871 1.874811
+3     POP18 0.5725767 1.746491
+4 SZJA_2018 0.6348508 1.575173
+5 GZDSZRV18 0.8187822 1.221326
+
+
+Eigenvalue and Condition Index
+------------------------------
+   Eigenvalue Condition Index    intercept    N65_XAR18       UNI_AR        POP18    SZJA_2018   GZDSZRV18
+1 5.486025152        1.000000 0.0004758459 0.0004485086 0.0023684287 0.0056225353 0.0009139037 0.003073247
+2 0.333198756        4.057675 0.0028816987 0.0030377364 0.0098457663 0.4756517554 0.0011073617 0.031432737
+3 0.095786922        7.567907 0.0069423233 0.0020859049 0.2087478507 0.1984723262 0.0070159297 0.611015812
+4 0.054848853       10.001039 0.0385511266 0.0281142674 0.7012327460 0.2840886338 0.0100209211 0.291977909
+5 0.022070613       15.766006 0.0631262546 0.0729088045 0.0769969599 0.0358828967 0.9769825375 0.006820434
+6 0.008069704       26.073546 0.8880227509 0.8934047781 0.0008082484 0.0002818525 0.0039593464 0.055679862
+
+--- KMO (Kaiser–Meyer–Olkin) mintavételi megfelelőség ---
+Kaiser-Meyer-Olkin factor adequacy
+Call: psych::KMO(r = as.matrix(exog_df))
+Overall MSA =  0.66
+MSA for each item = 
+N65_XAR18    UNI_AR     POP18 SZJA_2018 GZDSZRV18 
+     0.62      0.63      0.66      0.74      0.60 

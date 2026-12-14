@@ -1,0 +1,28 @@
+==============================================================================
+Választási részvétel 2022 (Járás) – Adatbetöltés és Queen súlymátrix
+Generálva: 2026-12-14 20:39:21
+==============================================================================
+
+Betöltött shapefile: C:/Users/hp/Antigravity/Spatial Regression/shape_file_jaras/2022/jaras.shp 
+Járások száma (N): 197 | Változók száma: 75 
+Endogén változó: MGJL_LA 
+Exogén változók: N65_XAR21, UNI_AR, POP21, SZJA_2020, GZDSZRV21 
+Skála-egységesítés: UNI_AR [0, 1] -> [0, 100] százalékpontra szorozva.
+
+--- Queen szomszédsági struktúra (poly2nb, queen = TRUE) ---
+Neighbour list object:
+Number of regions: 197 
+Number of nonzero links: 1080 
+Percentage nonzero weights: 2.78286 
+Average number of links: 5.482234 
+Link number distribution:
+
+ 1  2  3  4  5  6  7  8  9 10 
+ 1  1 19 30 52 45 29 14  5  1 
+1 least connected region:
+142 with 1 link
+1 most connected region:
+149 with 10 links
+
+--- GAL fájl (shape_file_jaras/2022/jaras.gal) egyezés-ellenőrzés ---
+poly2nb és read.gal azonos szomszédsági hálót ad: TRUE 

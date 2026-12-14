@@ -1,0 +1,18 @@
+==============================================================================
+Ellenzéki összefogás (Járás) – SEM diagnosztikák összehasonlítása
+Generálva: 2026-12-14 20:40:59
+==============================================================================
+
+--- 2018 SEM diagnosztikák ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  5.52054343 0.3556985                 TRUE
+        Moran's I a reziduálisokon -0.02714562 0.6936927                 TRUE
+     Kolmogorov-Smirnov normalitás  0.05120231 0.6799916                 TRUE
+           Shapiro-Wilk normalitás  0.99098681 0.2576585                 TRUE
+
+--- 2022 SEM diagnosztikák ---
+                             Teszt Statisztika    p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  3.25027380 0.66146291                 TRUE
+        Moran's I a reziduálisokon -0.03361935 0.74384665                 TRUE
+     Kolmogorov-Smirnov normalitás  0.06216822 0.43169324                 TRUE
+           Shapiro-Wilk normalitás  0.98774643 0.08743869                 TRUE

@@ -1,0 +1,16 @@
+==============================================================================
+Választási részvétel (2018) LISA – R vs. eredeti GeoDa (MGJL_CL) összevetés
+Generálva: 2026-12-14 20:40:31
+==============================================================================
+
+                 GeoDa_orig
+R_szamitas        Not Significant High-High Low-Low Low-High High-Low
+  Not Significant             128         0       3        0        1
+  High-High                     0        38       0        0        0
+  Low-Low                       0         0      19        0        0
+  Low-High                      0         0       0        2        0
+  High-Low                      0         0       0        0        6
+
+Teljes egyezés: 193 / 197 járás (97.97%)
+Megjegyzés: Az esetleges határeseti eltérések a Monte Carlo permutáció
+ véletlen szórásából fakadnak a p ≈ 0.05 határérték közelében.

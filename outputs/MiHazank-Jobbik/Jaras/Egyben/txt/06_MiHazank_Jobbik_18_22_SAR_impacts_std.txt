@@ -1,0 +1,84 @@
+==============================================================================
+SAR modell standardizált effektek (direkt, indirekt, totál)
+Generálva: 2026-12-14 20:41:54
+==============================================================================
+
+Csoportok: Jobbik 2018 (Std) | Mi Hazánk 2022 (Std)
+Megjegyzés: *p<0.05; **p<0.01; ***p<0.001 (szimulált p-értékek alapján).
+
+                                 Változó   direkt indirekt    totál direkt  indirekt   totál 
+                  65 év felettiek aránya     0.03     0.06     0.09    0.10      0.20    0.30
+          Felsőfokú végzettségűek aránya    -0.11    -0.19    -0.30    0.03      0.05    0.08
+                      Lakónépesség száma     0.03     0.06     0.09   -0.10     -0.21   -0.31
+ 1 főre jutó SZJA adóalap 1000 forintban    -0.12    -0.21    -0.34 -0.0011   -0.0023 -0.0034
+   Gazdasági szervezetek száma 1000 főre -0.24***  -0.41** -0.64*** -0.19**    -0.39* -0.58**
+
+--- Részletes szimulációs kimenet (Jobbik 2018 (Std)) ---
+Impact measures (lag, exact):
+                     Direct    Indirect       Total
+N65_XAR21 dy/dx  0.03314222  0.05716515  0.09030738
+UNI_AR dy/dx    -0.10981676 -0.18941674 -0.29923351
+POP21 dy/dx      0.03307048  0.05704140  0.09011188
+SZJA_2020 dy/dx -0.12364810 -0.21327364 -0.33692174
+GZDSZRV21 dy/dx -0.23585855 -0.40681911 -0.64267766
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                    Direct  Indirect     Total
+N65_XAR21 dy/dx 0.05144135 0.1004936 0.1497336
+UNI_AR dy/dx    0.06768582 0.1394346 0.2017578
+POP21 dy/dx     0.06416329 0.1229922 0.1853038
+SZJA_2020 dy/dx 0.06499222 0.1189062 0.1774133
+GZDSZRV21 dy/dx 0.05085171 0.1351932 0.1686107
+
+Simulated z-values:
+                    Direct   Indirect      Total
+N65_XAR21 dy/dx  0.6343800  0.5962508  0.6181163
+UNI_AR dy/dx    -1.6682816 -1.4758352 -1.5796239
+POP21 dy/dx      0.5019571  0.4496663  0.4722657
+SZJA_2020 dy/dx -1.8319853 -1.7256583 -1.8276883
+GZDSZRV21 dy/dx -4.7205685 -3.1702151 -3.9655886
+
+Simulated p-values:
+                Direct       Indirect  Total      
+N65_XAR21 dy/dx 0.525833     0.5510077 0.536499   
+UNI_AR dy/dx    0.095260     0.1399881 0.114193   
+POP21 dy/dx     0.615698     0.6529511 0.636737   
+SZJA_2020 dy/dx 0.066954     0.0844089 0.067596   
+GZDSZRV21 dy/dx 0.0000023519 0.0015233 0.000073215
+
+--- Részletes szimulációs kimenet (Mi Hazánk 2022 (Std)) ---
+Impact measures (lag, exact):
+                      Direct     Indirect        Total
+N65_XAR21 dy/dx  0.099184318  0.201373791  0.300558110
+UNI_AR dy/dx     0.026525525  0.053854738  0.080380263
+POP21 dy/dx     -0.101537630 -0.206151717 -0.307689347
+SZJA_2020 dy/dx -0.001134824 -0.002304031 -0.003438855
+GZDSZRV21 dy/dx -0.192563347 -0.390961111 -0.583524458
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                    Direct  Indirect     Total
+N65_XAR21 dy/dx 0.05831967 0.1518458 0.2024567
+UNI_AR dy/dx    0.07874131 0.1722486 0.2487087
+POP21 dy/dx     0.07549666 0.1924759 0.2621397
+SZJA_2020 dy/dx 0.07447743 0.1717863 0.2435366
+GZDSZRV21 dy/dx 0.06160453 0.1740246 0.2220311
+
+Simulated z-values:
+                    Direct    Indirect       Total
+N65_XAR21 dy/dx  1.6986287  1.39151779  1.53296783
+UNI_AR dy/dx     0.3005852  0.28788554  0.29454684
+POP21 dy/dx     -1.3687587 -1.17052928 -1.25366493
+SZJA_2020 dy/dx  0.0613617  0.08449726  0.07836824
+GZDSZRV21 dy/dx -3.2121382 -2.40453701 -2.77587526
+
+Simulated p-values:
+                Direct    Indirect Total    
+N65_XAR21 dy/dx 0.0893892 0.164068 0.1252838
+UNI_AR dy/dx    0.7637309 0.773434 0.7683401
+POP21 dy/dx     0.1710747 0.241788 0.2099638
+SZJA_2020 dy/dx 0.9510712 0.932661 0.9375351
+GZDSZRV21 dy/dx 0.0013175 0.016193 0.0055053

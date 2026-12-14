@@ -1,0 +1,18 @@
+==============================================================================
+Jobbik (2018) – Mi Hazánk (2022) (Járás) – SAR diagnosztikák összehasonlítása
+Generálva: 2026-12-14 20:41:48
+==============================================================================
+
+--- 2018 SAR diagnosztikák ---
+                             Teszt Statisztika       p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  7.03001331 0.21841773370                 TRUE
+        Moran's I a reziduálisokon -0.02935597 0.71196674483                 TRUE
+     Kolmogorov-Smirnov normalitás  0.09721159 0.04830578434                FALSE
+           Shapiro-Wilk normalitás  0.96329911 0.00005249417                FALSE
+
+--- 2022 SAR diagnosztikák ---
+                             Teszt Statisztika           p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  4.90665759 0.427377817341501                 TRUE
+        Moran's I a reziduálisokon -0.05451075 0.874579297482101                 TRUE
+     Kolmogorov-Smirnov normalitás  0.08348665 0.128310138768636                 TRUE
+           Shapiro-Wilk normalitás  0.90932000 0.000000001273782                FALSE
