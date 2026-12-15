@@ -1,0 +1,16 @@
+==============================================================================
+Fidesz–KDNP listás támogatottság (2022) LISA – R vs. eredeti GeoDa (FIDESZ_CL) összevetés
+Generálva: 2026-12-15 11:55:21
+==============================================================================
+
+                 GeoDa_orig
+R_szamitas        Not Significant High-High Low-Low Low-High High-Low
+  Not Significant             136         1       1        0        0
+  High-High                     0        19       0        0        0
+  Low-Low                       0         0      32        0        0
+  Low-High                      0         0       0        7        0
+  High-Low                      0         0       0        0        1
+
+Teljes egyezés: 195 / 197 járás (98.98%)
+Megjegyzés: Az esetleges határeseti eltérések a Monte Carlo permutáció
+ véletlen szórásából fakadnak a p ≈ 0.05 határérték közelében.

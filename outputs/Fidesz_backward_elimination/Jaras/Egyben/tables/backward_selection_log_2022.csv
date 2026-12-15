@@ -1,0 +1,43 @@
+Stage,Action,Variable,Metric,Reason
+2_alias,dropped,POPULATION,,Tökéletes lineáris függőség (stats::alias)
+2_alias,dropped,ALT8_AR,,Tökéletes lineáris függőség (stats::alias)
+3_korrelacio,dropped,ALLNEP19,0.9993,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9993 >= 0.98)
+3_korrelacio,dropped,GZDSZRV100,0.9978,Extrém páronkénti korreláció GZDSZRV21 változóval (|r| = 0.9978 >= 0.98)
+3_korrelacio,dropped,KOZMUNKA,0.9969,Extrém páronkénti korreláció KOZFOG21 változóval (|r| = 0.9969 >= 0.98)
+3_korrelacio,dropped,N40_49,0.9962,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9962 >= 0.98)
+3_korrelacio,dropped,N50_64,0.9948,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9948 >= 0.98)
+3_korrelacio,dropped,NONPROFIT,0.9947,Extrém páronkénti korreláció CIVIL változóval (|r| = 0.9947 >= 0.98)
+3_korrelacio,dropped,N30_39,0.9925,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9925 >= 0.98)
+3_korrelacio,dropped,KOZEP,0.99,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9900 >= 0.98)
+3_korrelacio,dropped,SZJA1000,0.9897,Extrém páronkénti korreláció SZJA_2020 változóval (|r| = 0.9897 >= 0.98)
+3_korrelacio,dropped,N18_29,0.9885,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9885 >= 0.98)
+3_korrelacio,dropped,N0_17,0.9876,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9876 >= 0.98)
+3_korrelacio,dropped,MUNKA365,0.9872,Extrém páronkénti korreláció MUNKA180 változóval (|r| = 0.9872 >= 0.98)
+3_korrelacio,dropped,N65_X,0.983,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9830 >= 0.98)
+4_kvazi_alias,dropped,N0_17AR21,117069.5742,Numerikus kvázi-alias a teljes modellben (VIF = 117069.6 > 10000)
+5_backward_bic,dropped,MUNKNEL21,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,KOZFOG21,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,DOCTOR1000,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,N18_29AR21,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,N50_64AR21,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,KOZEP_AR,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,KORMABYN,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,DOCTOR,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,UNI,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,ALT8,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,GAZFUTES,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,GAZFOGY,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,USZODAYN,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,SZJA,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,KULTREND10,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,ISMRESZ100,,"Backward elimination (BIC, k = 5.28) kiejtette"
+8_vegleges,selected,N65_XAR21,0,"Bent maradt (VIF = 2.02, OLS p = 0.0000)"
+8_vegleges,selected,UNI_AR,0,"Bent maradt (VIF = 3.57, OLS p = 0.0000)"
+8_vegleges,selected,POP21,0.0168,"Bent maradt (VIF = 2.47, OLS p = 0.0168)"
+8_vegleges,selected,SZJA_2020,0.0016,"Bent maradt (VIF = 3.67, OLS p = 0.0016)"
+8_vegleges,selected,GZDSZRV21,0.0031,"Bent maradt (VIF = 1.85, OLS p = 0.0031)"
+8_vegleges,selected,MUNKA180,0.0001,"Bent maradt (VIF = 2.73, OLS p = 0.0001)"
+8_vegleges,selected,N30_39AR21,0,"Bent maradt (VIF = 2.28, OLS p = 0.0000)"
+8_vegleges,selected,N40_49AR21,0.0014,"Bent maradt (VIF = 4.68, OLS p = 0.0014)"
+8_vegleges,selected,STADIONYN,0.0034,"Bent maradt (VIF = 1.66, OLS p = 0.0034)"
+8_vegleges,selected,CIVIL,0,"Bent maradt (VIF = 2.40, OLS p = 0.0000)"

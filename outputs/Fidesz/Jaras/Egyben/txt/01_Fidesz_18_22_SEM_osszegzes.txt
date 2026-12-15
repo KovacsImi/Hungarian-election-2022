@@ -1,6 +1,6 @@
 ==============================================================================
 Fidesz–KDNP (Járás) – 2018 vs. 2022 OLS és SEM modellek összehasonlítása
-Generálva: 2026-12-14 20:42:38
+Generálva: 2026-12-15 11:56:07
 ==============================================================================
 
 === 2018-AS MODELLEK (FIDESZ18_A) ===
@@ -173,7 +173,7 @@ F-statistic:  79.5 on 5 and 191 DF,  p-value: < 2.2e-16
 
 --- SEM22 (nem standardizált) ---
 
-Call:spatialreg::errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR +     POP21 + SZJA_2020 + GZDSZRV21, data = data, listw = listw)
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +     SZJA_2020 + GZDSZRV21, data = data, listw = listw)
 
 Residuals:
       Min        1Q    Median        3Q       Max 

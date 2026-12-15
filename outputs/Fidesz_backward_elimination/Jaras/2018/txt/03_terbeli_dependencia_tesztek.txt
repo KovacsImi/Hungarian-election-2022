@@ -1,0 +1,65 @@
+==============================================================================
+Fidesz–KDNP (Backward Elimination) 2018 (Járás) – Térbeli autokorreláció és RS/LM tesztek
+Generálva: 2026-12-15 11:54:51
+==============================================================================
+
+--- Globális Moran's I teszt az OLS reziduálisokon ---
+
+	Global Moran I for regression residuals
+
+data:  
+model: stats::lm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18
++ TERULET_KM + RESZVENYTA + PHARMACY, data = data)
+weights: listw
+
+Moran I statistic standard deviate = 7.8118, p-value = 2.818e-15
+alternative hypothesis: greater
+sample estimates:
+Observed Moran I      Expectation         Variance 
+     0.317358717     -0.015757981      0.001818392 
+
+
+--- Rao's Score (LM) tesztek (spdep::lm.RStests) ---
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18
++ TERULET_KM + RESZVENYTA + PHARMACY, data = data)
+test weights: listw
+
+RSerr = 51.593, df = 1, p-value = 6.83e-13
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18
++ TERULET_KM + RESZVENYTA + PHARMACY, data = data)
+test weights: listw
+
+RSlag = 75.796, df = 1, p-value < 2.2e-16
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18
++ TERULET_KM + RESZVENYTA + PHARMACY, data = data)
+test weights: listw
+
+adjRSerr = 0.60361, df = 1, p-value = 0.4372
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18
++ TERULET_KM + RESZVENYTA + PHARMACY, data = data)
+test weights: listw
+
+adjRSlag = 24.807, df = 1, p-value = 0.0000006335
+
+
+Döntési iránymutatás:
+   Mindkét alap teszt szignifikáns, de a robusztus adjRSlag erősebb (p = 0.000000634 vs. adjRSerr p = 0.437) -> SAR irány az elsődleges. 

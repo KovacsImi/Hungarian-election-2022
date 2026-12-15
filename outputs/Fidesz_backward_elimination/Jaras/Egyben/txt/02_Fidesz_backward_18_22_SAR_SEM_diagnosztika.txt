@@ -1,0 +1,18 @@
+==============================================================================
+Fidesz–KDNP (Backward Elimination) (Járás) – SAR (2018) és SEM (2022) diagnosztikák összehasonlítása
+Generálva: 2026-12-15 11:54:58
+==============================================================================
+
+--- 2018 SAR diagnosztikák ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  6.70533188 0.3489595                 TRUE
+        Moran's I a reziduálisokon -0.01767818 0.6136703                 TRUE
+     Kolmogorov-Smirnov normalitás  0.05698373 0.5444602                 TRUE
+           Shapiro-Wilk normalitás  0.98988282 0.1797728                 TRUE
+
+--- 2022 SEM diagnosztikák ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  9.29908053 0.5039745                 TRUE
+        Moran's I a reziduálisokon -0.01162256 0.5594677                 TRUE
+     Kolmogorov-Smirnov normalitás  0.02604713 0.9993280                 TRUE
+           Shapiro-Wilk normalitás  0.99558251 0.8386544                 TRUE

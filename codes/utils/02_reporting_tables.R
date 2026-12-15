@@ -54,27 +54,29 @@ export_regression_comparison_table <- function(models_named,
   stats_list <- lapply(models_named, extract_model_fit_stats)
   fmt_num <- function(x, d = digits) ifelse(is.na(x), "", formatC(x, format = "f", digits = d))
   sp_names <- unique(stats::na.omit(vapply(stats_list, function(s) s$spatial_param_name, character(1))))
-  sp_label <- if (length(sp_names) == 1L) {
-    sp_names
-  } else if (length(sp_names) > 1L) {
-    paste(sp_names, collapse = " / ")
-  } else {
-    "Lambda"
-  }
 
   add_lines <- list(
-    c("Nagelkerke R2", vapply(stats_list, function(s) fmt_num(s$nagelkerke_r2), character(1))),
-    c(sp_label,        vapply(stats_list, function(s) fmt_num(s$spatial_param_value), character(1)))
+    c("Nagelkerke R2", vapply(stats_list, function(s) fmt_num(s$nagelkerke_r2), character(1)))
   )
-
-  ordered_rhs <- setdiff(names(covariate_labels), "(Intercept)")
-  # A `order` paraméterben szerepeltetjük a `^Constant$` mintát is, különben a stargazer
-  # a listán kívül eső Konstans sort a táblázat legaljára sorolja (felülírva az intercept.top-ot).
-  row_order <- c("^Constant$", paste0("^", ordered_rhs, "$"))
-  cov_labels_ordered <- if ("(Intercept)" %in% names(covariate_labels)) {
-    unname(c(covariate_labels["(Intercept)"], covariate_labels[ordered_rhs]))
+  if (length(sp_names) == 0L) {
+    add_lines[[length(add_lines) + 1L]] <- c("Lambda", rep("", length(stats_list)))
+  } else if (length(sp_names) == 1L) {
+    add_lines[[length(add_lines) + 1L]] <- c(
+      sp_names,
+      vapply(stats_list, function(s) fmt_num(s$spatial_param_value), character(1))
+    )
   } else {
-    c("Konstans (Intercept)", unname(covariate_labels[ordered_rhs]))
+    # Vegyes térbeli modelleknél (pl. 2018 SAR + 2022 SEM) külön sor készül Rho és Lambda számára
+    for (sp_nm in sp_names) {
+      row_vals <- vapply(stats_list, function(s) {
+        if (!is.na(s$spatial_param_name) && identical(s$spatial_param_name, sp_nm)) {
+          fmt_num(s$spatial_param_value)
+        } else {
+          ""
+        }
+      }, character(1))
+      add_lines[[length(add_lines) + 1L]] <- c(sp_nm, row_vals)
+    }
   }
 
   # A stargazer:::.model.identify() a model$call[[1]] nevét szó szerint ellenőrzi
@@ -104,6 +106,30 @@ export_regression_comparison_table <- function(models_named,
     }
     m
   })
+
+  # Csak a modellekben ténylegesen szereplő magyarázó változókat soroljuk fel, így az
+  # eltérő változószetteknél (pl. backward elimination) sem csúsznak el a stargazer sorcímkék.
+  present_rhs <- setdiff(
+    unique(unlist(lapply(sg_mods, function(m) names(stats::coef(m))))),
+    c("(Intercept)", "rho", "lambda")
+  )
+  ordered_rhs <- intersect(setdiff(names(covariate_labels), "(Intercept)"), present_rhs)
+  extra_rhs   <- setdiff(present_rhs, ordered_rhs)
+  all_rhs     <- c(ordered_rhs, extra_rhs)
+
+  escape_rx <- function(x) gsub("([.|()\\^{}+$*?\\[\\]])", "\\\\\\1", x)
+  # A `order` paraméterben szerepeltetjük a `^Constant$` mintát is, különben a stargazer
+  # a listán kívül eső Konstans sort a táblázat legaljára sorolja (felülírva az intercept.top-ot).
+  row_order <- c("^Constant$", paste0("^", escape_rx(all_rhs), "$"))
+  rhs_labels <- vapply(all_rhs, function(nm) {
+    if (nm %in% names(covariate_labels)) unname(covariate_labels[[nm]]) else nm
+  }, character(1))
+  intercept_label <- if ("(Intercept)" %in% names(covariate_labels)) {
+    unname(covariate_labels[["(Intercept)"]])
+  } else {
+    "Konstans (Intercept)"
+  }
+  cov_labels_ordered <- unname(c(intercept_label, rhs_labels))
   dep_labels_arg <- if (is.null(dep_var_labels)) NA else dep_var_labels
 
   export_sg <- function(out_type, out_path) {
@@ -241,15 +267,15 @@ export_ic_comparison_table <- function(ic_df,
     ) |>
       kableExtra::kable_classic(full_width = FALSE, html_font = "Cambria")
 
-    if (!is.null(highlight_model) && nzchar(highlight_model)) {
+    if (!is.null(highlight_model) && length(highlight_model) > 0 && any(nzchar(highlight_model))) {
       model_col <- intersect(c("Models", "Model"), names(df_clean))[1]
       if (!is.na(model_col)) {
-        hl_rows <- which(as.character(df_clean[[model_col]]) == highlight_model)
+        hl_rows <- which(as.character(df_clean[[model_col]]) %in% highlight_model)
         if (length(hl_rows) > 0) {
           fn_txt <- if (!is.null(note_text)) {
             note_text
           } else {
-            paste0("A kiválasztott térbeli modell (BIC alapján): ", highlight_model, ".")
+            paste0("A kiválasztott térbeli modell (BIC alapján): ", paste(highlight_model, collapse = " / "), ".")
           }
           kb <- kb |>
             kableExtra::row_spec(hl_rows, bold = TRUE, background = highlight_bg, color = highlight_color) |>

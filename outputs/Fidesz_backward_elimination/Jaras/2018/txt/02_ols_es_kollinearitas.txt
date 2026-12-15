@@ -1,0 +1,78 @@
+==============================================================================
+Fidesz–KDNP (Backward Elimination) 2018 (Járás) – OLS alapmodell és multikollinearitás
+Generálva: 2026-12-15 11:54:51
+==============================================================================
+
+Modell egyenlet: FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 + TERULET_KM + RESZVENYTA +      PHARMACY 
+Exogén változók: N65_XAR18, UNI_AR, GZDSZRV18, TERULET_KM, RESZVENYTA, PHARMACY 
+
+--- Leíró statisztikák ---
+   FIDESZ18_A      N65_XAR18         UNI_AR         GZDSZRV18        TERULET_KM        RESZVENYTA        PHARMACY    
+ Min.   :31.08   Min.   :11.92   Min.   : 4.321   Min.   : 69.15   Min.   :   2.09   Min.   :  0.00   Min.   : 1.00  
+ 1st Qu.:45.43   1st Qu.:16.72   1st Qu.: 8.079   1st Qu.:144.82   1st Qu.: 286.45   1st Qu.:  4.00   1st Qu.: 5.00  
+ Median :51.32   Median :18.27   Median :10.367   Median :171.04   Median : 464.58   Median :  9.00   Median : 8.00  
+ Mean   :50.61   Mean   :18.25   Mean   :11.424   Mean   :181.38   Mean   : 472.20   Mean   : 34.43   Mean   :12.03  
+ 3rd Qu.:55.63   3rd Qu.:19.73   3rd Qu.:13.626   3rd Qu.:197.07   3rd Qu.: 650.32   3rd Qu.: 25.00   3rd Qu.:15.00  
+ Max.   :67.34   Max.   :26.23   Max.   :31.249   Max.   :699.08   Max.   :1591.36   Max.   :479.00   Max.   :62.00  
+
+--- OLS becslés eredményei ---
+
+Call:
+stats::lm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 + 
+    TERULET_KM + RESZVENYTA + PHARMACY, data = data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-11.6574  -3.3686   0.0221   3.1336  15.0112 
+
+Coefficients:
+             Estimate Std. Error t value     Pr(>|t|)    
+(Intercept) 60.835138   3.133162  19.417      < 2e-16 ***
+N65_XAR18   -0.593662   0.170736  -3.477     0.000628 ***
+UNI_AR      -0.356264   0.109252  -3.261     0.001316 ** 
+GZDSZRV18    0.021136   0.007669   2.756     0.006419 ** 
+TERULET_KM   0.009641   0.001699   5.673 0.0000000516 ***
+RESZVENYTA  -0.024920   0.009561  -2.606     0.009875 ** 
+PHARMACY    -0.237062   0.063844  -3.713     0.000269 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 5.18 on 190 degrees of freedom
+Multiple R-squared:  0.5398,	Adjusted R-squared:  0.5253 
+F-statistic: 37.14 on 6 and 190 DF,  p-value: < 2.2e-16
+
+
+--- VIF (Variancia Inflációs Faktor) ---
+ N65_XAR18     UNI_AR  GZDSZRV18 TERULET_KM RESZVENYTA   PHARMACY 
+  1.231464   1.912960   2.032160   1.703054   3.871321   3.402460 
+
+--- Kollinearitási diagnosztika (Tolerance, VIF, Condition Index) ---
+Tolerance and Variance Inflation Factor
+---------------------------------------
+   Variables Tolerance      VIF
+1  N65_XAR18 0.8120418 1.231464
+2     UNI_AR 0.5227500 1.912960
+3  GZDSZRV18 0.4920873 2.032160
+4 TERULET_KM 0.5871806 1.703054
+5 RESZVENYTA 0.2583098 3.871321
+6   PHARMACY 0.2939050 3.402460
+
+
+Eigenvalue and Condition Index
+------------------------------
+   Eigenvalue Condition Index    intercept    N65_XAR18       UNI_AR    GZDSZRV18     TERULET_KM  RESZVENYTA    PHARMACY
+1 5.506567682        1.000000 0.0004276717 0.0004289835 0.0022342804 0.0018495349 0.003796811215 0.002223151 0.003238548
+2 0.904886001        2.466855 0.0004745982 0.0002738549 0.0007683964 0.0003478786 0.027144593617 0.173695734 0.006461416
+3 0.326605290        4.106094 0.0029678390 0.0035104647 0.0038196347 0.0327774355 0.030137939728 0.009780776 0.229081714
+4 0.173319505        5.636594 0.0007786812 0.0003442375 0.1610561722 0.0018454454 0.473073701816 0.083694048 0.009799741
+5 0.041807348       11.476625 0.0494233388 0.0577722384 0.0138443476 0.9010717762 0.000003586183 0.252364803 0.022786495
+6 0.039323790       11.833489 0.0262223671 0.0169838135 0.8181441191 0.0605110292 0.461741471458 0.409047256 0.714958223
+7 0.007490384       27.113679 0.9197055040 0.9206864075 0.0001330496 0.0015969001 0.004101895983 0.069194233 0.013673863
+
+--- KMO (Kaiser–Meyer–Olkin) mintavételi megfelelőség ---
+Kaiser-Meyer-Olkin factor adequacy
+Call: psych::KMO(r = as.matrix(exog_df))
+Overall MSA =  0.39
+MSA for each item = 
+ N65_XAR18     UNI_AR  GZDSZRV18 TERULET_KM RESZVENYTA   PHARMACY 
+      0.66       0.33       0.57       0.18       0.41       0.34 

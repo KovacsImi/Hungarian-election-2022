@@ -1,11 +1,11 @@
 ==============================================================================
 Fidesz–KDNP 2018 (Járás) – SEM modell diagnosztika
-Generálva: 2026-12-14 20:42:38
+Generálva: 2026-12-15 11:56:07
 ==============================================================================
 
 --- Végső kiválasztott SEM18 modell összefoglalója ---
 
-Call:spatialreg::errorsarlm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR +     POP18 + SZJA_2018 + GZDSZRV18, data = data, listw = listw)
+Call:errorsarlm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + POP18 +     SZJA_2018 + GZDSZRV18, data = data, listw = listw)
 
 Residuals:
       Min        1Q    Median        3Q       Max 

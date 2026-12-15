@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Fidesz–KDNP 2018 (SAR) direkt, indirekt és totál hatások</title>
+<style>
+/*!
+ * lightable v0.0.1
+ * Copyright 2020 Hao Zhu
+ * Licensed under MIT (https://github.com/haozhu233/kableExtra/blob/master/LICENSE)
+ */
+
+.lightable-minimal {
+  border-collapse: separate;
+  border-spacing: 16px 1px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.lightable-minimal td {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.lightable-minimal th {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.lightable-minimal thead tr:last-child th {
+  border-bottom: 2px solid #00000050;
+  empty-cells: hide;
+
+}
+
+.lightable-minimal tbody tr:first-child td {
+  padding-top: 0.5em;
+}
+
+.lightable-minimal.lightable-hover tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.lightable-minimal.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-classic {
+  border-top: 0.16em solid #111111;
+  border-bottom: 0.16em solid #111111;
+  width: 100%;
+  margin-bottom: 10px;
+  margin: 10px 5px;
+}
+
+.lightable-classic tfoot tr td {
+  border: 0;
+}
+
+.lightable-classic tfoot tr:first-child td {
+  border-top: 0.14em solid #111111;
+}
+
+.lightable-classic caption {
+  color: #222222;
+}
+
+.lightable-classic td {
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #222222;
+}
+
+.lightable-classic th {
+  padding-left: 5px;
+  padding-right: 5px;
+  font-weight: normal;
+  color: #222222;
+}
+
+.lightable-classic thead tr:last-child th {
+  border-bottom: 0.10em solid #111111;
+}
+
+.lightable-classic.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-classic.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-classic-2 {
+  border-top: 3px double #111111;
+  border-bottom: 3px double #111111;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.lightable-classic-2 tfoot tr td {
+  border: 0;
+}
+
+.lightable-classic-2 tfoot tr:first-child td {
+  border-top: 3px double #111111;
+}
+
+.lightable-classic-2 caption {
+  color: #222222;
+}
+
+.lightable-classic-2 td {
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #222222;
+}
+
+.lightable-classic-2 th {
+  padding-left: 5px;
+  padding-right: 5px;
+  font-weight: normal;
+  color: #222222;
+}
+
+.lightable-classic-2 tbody tr:last-child td {
+  border-bottom: 3px double #111111;
+}
+
+.lightable-classic-2 thead tr:last-child th {
+  border-bottom: 1px solid #111111;
+}
+
+.lightable-classic-2.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-classic-2.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-material {
+  min-width: 100%;
+  white-space: nowrap;
+  table-layout: fixed;
+  font-family: Roboto, sans-serif;
+  border: 1px solid #EEE;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.lightable-material tfoot tr td {
+  border: 0;
+}
+
+.lightable-material tfoot tr:first-child td {
+  border-top: 1px solid #EEE;
+}
+
+.lightable-material th {
+  height: 56px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.lightable-material td {
+  height: 52px;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-top: 1px solid #eeeeee;
+}
+
+.lightable-material.lightable-hover tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.lightable-material.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-material.lightable-striped tbody td {
+  border: 0;
+}
+
+.lightable-material.lightable-striped thead tr:last-child th {
+  border-bottom: 1px solid #ddd;
+}
+
+.lightable-material-dark {
+  min-width: 100%;
+  white-space: nowrap;
+  table-layout: fixed;
+  font-family: Roboto, sans-serif;
+  border: 1px solid #FFFFFF12;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  background-color: #363640;
+}
+
+.lightable-material-dark tfoot tr td {
+  border: 0;
+}
+
+.lightable-material-dark tfoot tr:first-child td {
+  border-top: 1px solid #FFFFFF12;
+}
+
+.lightable-material-dark th {
+  height: 56px;
+  padding-left: 16px;
+  padding-right: 16px;
+  color: #FFFFFF60;
+}
+
+.lightable-material-dark td {
+  height: 52px;
+  padding-left: 16px;
+  padding-right: 16px;
+  color: #FFFFFF;
+  border-top: 1px solid #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-hover tbody tr:hover {
+  background-color: #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-striped tbody tr:nth-child(even) {
+  background-color: #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-striped tbody td {
+  border: 0;
+}
+
+.lightable-material-dark.lightable-striped thead tr:last-child th {
+  border-bottom: 1px solid #FFFFFF12;
+}
+
+.lightable-paper {
+  width: 100%;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.lightable-paper tfoot tr td {
+  border: 0;
+}
+
+.lightable-paper tfoot tr:first-child td {
+  border-top: 1px solid #00000020;
+}
+
+.lightable-paper thead tr:last-child th {
+  color: #666;
+  vertical-align: bottom;
+  border-bottom: 1px solid #00000020;
+  line-height: 1.15em;
+  padding: 10px 5px;
+}
+
+.lightable-paper td {
+  vertical-align: middle;
+  border-bottom: 1px solid #00000010;
+  line-height: 1.15em;
+  padding: 7px 5px;
+}
+
+.lightable-paper.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-paper.lightable-striped tbody tr:nth-child(even) {
+  background-color: #00000008;
+}
+
+.lightable-paper.lightable-striped tbody td {
+  border: 0;
+}
+
+body { margin: 24px; }
+</style>
+</head>
+<body>
+<table class=" lightable-classic" style="font-family: Cambria; width: auto !important; margin-left: auto; margin-right: auto;border-bottom: 0;">
+<caption>Fidesz–KDNP 2018 (SAR) direkt, indirekt és totál hatások</caption>
+ <thead>
+<tr>
+<th style="empty-cells: hide;" colspan="1"></th>
+<th style="padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="3"><div style="border-bottom: 1px solid #111111; margin-bottom: -1px; ">Nyers (b)</div></th>
+<th style="padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="3"><div style="border-bottom: 1px solid #111111; margin-bottom: -1px; ">Standardizált (β)</div></th>
+</tr>
+  <tr>
+   <th style="text-align:left;"> Változó </th>
+   <th style="text-align:right;"> direkt </th>
+   <th style="text-align:right;"> indirekt </th>
+   <th style="text-align:right;"> totál </th>
+   <th style="text-align:right;"> direkt </th>
+   <th style="text-align:right;"> indirekt </th>
+   <th style="text-align:right;"> totál </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> 65 év felettiek aránya </td>
+   <td style="text-align:right;"> -0.50*** </td>
+   <td style="text-align:right;"> -0.61** </td>
+   <td style="text-align:right;"> -1.11** </td>
+   <td style="text-align:right;"> -0.16*** </td>
+   <td style="text-align:right;"> -0.20** </td>
+   <td style="text-align:right;"> -0.35** </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Felsőfokú végzettségűek aránya </td>
+   <td style="text-align:right;"> -0.26** </td>
+   <td style="text-align:right;"> -0.32* </td>
+   <td style="text-align:right;"> -0.58* </td>
+   <td style="text-align:right;"> -0.16** </td>
+   <td style="text-align:right;"> -0.20* </td>
+   <td style="text-align:right;"> -0.36* </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Gazdasági szervezetek száma 1000 főre </td>
+   <td style="text-align:right;"> 0.02* </td>
+   <td style="text-align:right;"> 0.02* </td>
+   <td style="text-align:right;"> 0.04* </td>
+   <td style="text-align:right;"> 0.15* </td>
+   <td style="text-align:right;"> 0.18* </td>
+   <td style="text-align:right;"> 0.32* </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Járás területe (km²) </td>
+   <td style="text-align:right;"> 0.0046** </td>
+   <td style="text-align:right;"> 0.0057** </td>
+   <td style="text-align:right;"> 0.01** </td>
+   <td style="text-align:right;"> 0.17** </td>
+   <td style="text-align:right;"> 0.22** </td>
+   <td style="text-align:right;"> 0.39** </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Részvénytársaságok száma (db) </td>
+   <td style="text-align:right;"> -0.0073 </td>
+   <td style="text-align:right;"> -0.0091 </td>
+   <td style="text-align:right;"> -0.02 </td>
+   <td style="text-align:right;"> -0.07 </td>
+   <td style="text-align:right;"> -0.09 </td>
+   <td style="text-align:right;"> -0.17 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Közforgalmú gyógyszertárak száma (db) </td>
+   <td style="text-align:right;"> -0.27*** </td>
+   <td style="text-align:right;"> -0.33** </td>
+   <td style="text-align:right;"> -0.60*** </td>
+   <td style="text-align:right;"> -0.38*** </td>
+   <td style="text-align:right;"> -0.47** </td>
+   <td style="text-align:right;"> -0.86*** </td>
+  </tr>
+</tbody>
+<tfoot>
+<tr><td style="padding: 0; " colspan="100%"><span style="font-style: italic;">Megjegyzés: </span></td></tr>
+<tr><td style="padding: 0; " colspan="100%">
+<sup></sup> Szimulációs p-értékek (R = 500): *p&lt;0.05; **p&lt;0.01; ***p&lt;0.001.</td></tr>
+</tfoot>
+</table>
+</body>
+</html>

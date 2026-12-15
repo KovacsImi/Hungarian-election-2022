@@ -1,6 +1,6 @@
 ==============================================================================
 Fidesz–KDNP 2022 (Járás) – SLX, SAR, SEM, SDEM, SDM összegzések
-Generálva: 2026-12-14 20:42:22
+Generálva: 2026-12-15 11:55:54
 ==============================================================================
 
 
@@ -9,7 +9,7 @@ MODELL: SLX
 ============================================================
 
 Call:
-lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + SZJA_2020 + 
+lmSLX(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + SZJA_2020 + 
     GZDSZRV21, data = as.data.frame(x), weights = weights)
 
 Coefficients:
@@ -31,7 +31,7 @@ lag.GZDSZRV21  -5.373e-02   1.250e-02  -4.297e+00   2.787e-05
 MODELL: SAR 
 ============================================================
 
-Call:spatialreg::lagsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR +     POP21 + SZJA_2020 + GZDSZRV21, data = data, listw = listw)
+Call:lagsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + SZJA_2020 +     GZDSZRV21, data = data, listw = listw)
 
 Residuals:
        Min         1Q     Median         3Q        Max 
@@ -66,7 +66,7 @@ test value: 12.366, p-value: 0.00043718
 MODELL: SEM 
 ============================================================
 
-Call:spatialreg::errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR +     POP21 + SZJA_2020 + GZDSZRV21, data = data, listw = listw)
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +     SZJA_2020 + GZDSZRV21, data = data, listw = listw)
 
 Residuals:
       Min        1Q    Median        3Q       Max 
@@ -99,7 +99,7 @@ AIC: 1088.3, (AIC for lm: 1203.1)
 MODELL: SDEM 
 ============================================================
 
-Call:spatialreg::errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR +     POP21 + SZJA_2020 + GZDSZRV21, data = data, listw = listw,     etype = "emixed")
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +     SZJA_2020 + GZDSZRV21, data = data, listw = listw, etype = "emixed")
 
 Residuals:
       Min        1Q    Median        3Q       Max 
@@ -137,7 +137,7 @@ AIC: 1085.8, (AIC for lm: 1186.7)
 MODELL: SDM 
 ============================================================
 
-Call:spatialreg::lagsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR +     POP21 + SZJA_2020 + GZDSZRV21, data = data, listw = listw,     type = "mixed")
+Call:lagsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + SZJA_2020 +     GZDSZRV21, data = data, listw = listw, type = "mixed")
 
 Residuals:
        Min         1Q     Median         3Q        Max 

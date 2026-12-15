@@ -1,11 +1,11 @@
 ==============================================================================
 Fidesz–KDNP 2022 (Járás) – SEM modell diagnosztika
-Generálva: 2026-12-14 20:42:30
+Generálva: 2026-12-15 11:56:00
 ==============================================================================
 
 --- Végső kiválasztott SEM22 modell összefoglalója ---
 
-Call:spatialreg::errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR +     POP21 + SZJA_2020 + GZDSZRV21, data = data, listw = listw)
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +     SZJA_2020 + GZDSZRV21, data = data, listw = listw)
 
 Residuals:
       Min        1Q    Median        3Q       Max 

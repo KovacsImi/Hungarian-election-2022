@@ -1,0 +1,90 @@
+==============================================================================
+Fidesz–KDNP 2018 (SAR) direkt, indirekt és totál hatások
+Generálva: 2026-12-15 11:55:08
+==============================================================================
+
+                               Változó   direkt indirekt    totál  direkt  indirekt    totál 
+                65 év felettiek aránya -0.50***  -0.61**  -1.11** -0.16***   -0.20**  -0.35**
+        Felsőfokú végzettségűek aránya  -0.26**   -0.32*   -0.58*  -0.16**    -0.20*   -0.36*
+ Gazdasági szervezetek száma 1000 főre    0.02*    0.02*    0.04*    0.15*     0.18*    0.32*
+                  Járás területe (km²) 0.0046** 0.0057**   0.01**   0.17**    0.22**   0.39**
+         Részvénytársaságok száma (db)  -0.0073  -0.0091    -0.02    -0.07     -0.09    -0.17
+ Közforgalmú gyógyszertárak száma (db) -0.27***  -0.33** -0.60*** -0.38***   -0.47** -0.86***
+
+--- Részletes nyers hatáselemzés ---
+Impact measures (lag, exact):
+                       Direct     Indirect       Total
+N65_XAR21 dy/dx  -0.495411616 -0.613389763 -1.10880138
+UNI_AR dy/dx     -0.258609957 -0.320195762 -0.57880572
+GZDSZRV21 dy/dx   0.015853326  0.019628664  0.03548199
+TERULET_KM dy/dx  0.004617988  0.005717724  0.01033571
+RESZVENYTA dy/dx -0.007316865 -0.009059315 -0.01637618
+PHARMACY dy/dx   -0.269595943 -0.333797969 -0.60339391
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                      Direct    Indirect       Total
+N65_XAR21 dy/dx  0.144583690 0.219839503 0.343874949
+UNI_AR dy/dx     0.098842278 0.141362526 0.231564792
+GZDSZRV21 dy/dx  0.006802177 0.009641649 0.015932558
+TERULET_KM dy/dx 0.001555147 0.002029189 0.003377839
+RESZVENYTA dy/dx 0.008600778 0.011399171 0.019826866
+PHARMACY dy/dx   0.059175683 0.119463697 0.168023213
+
+Simulated z-values:
+                    Direct   Indirect      Total
+N65_XAR21 dy/dx  -3.371388 -2.8367824 -3.2310716
+UNI_AR dy/dx     -2.617620 -2.3370656 -2.5440182
+GZDSZRV21 dy/dx   2.295210  2.0797996  2.2385059
+TERULET_KM dy/dx  2.963709  2.8603626  3.0828045
+RESZVENYTA dy/dx -0.841402 -0.7832341 -0.8153044
+PHARMACY dy/dx   -4.585395 -2.9499333 -3.7123073
+
+Simulated p-values:
+                 Direct       Indirect  Total     
+N65_XAR21 dy/dx  0.0007479    0.0045571 0.00123327
+UNI_AR dy/dx     0.0088545    0.0194358 0.01095854
+GZDSZRV21 dy/dx  0.0217211    0.0375439 0.02518808
+TERULET_KM dy/dx 0.0030396    0.0042316 0.00205060
+RESZVENYTA dy/dx 0.4001228    0.4334897 0.41489809
+PHARMACY dy/dx   0.0000045313 0.0031784 0.00020538
+
+--- Részletes standardizált hatáselemzés ---
+Impact measures (lag, exact):
+                      Direct   Indirect      Total
+N65_XAR21 dy/dx  -0.15847301 -0.1962120 -0.3546850
+UNI_AR dy/dx     -0.16112833 -0.1994997 -0.3606280
+GZDSZRV21 dy/dx   0.14503405  0.1795727  0.3246067
+TERULET_KM dy/dx  0.17452235  0.2160834  0.3906057
+RESZVENYTA dy/dx -0.07410526 -0.0917528 -0.1658581
+PHARMACY dy/dx   -0.38335031 -0.4746419 -0.8579923
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                     Direct   Indirect     Total
+N65_XAR21 dy/dx  0.04765115 0.07152562 0.1120041
+UNI_AR dy/dx     0.06185855 0.08694665 0.1426656
+GZDSZRV21 dy/dx  0.06224600 0.09100672 0.1480057
+TERULET_KM dy/dx 0.05535302 0.08027320 0.1269830
+RESZVENYTA dy/dx 0.08705651 0.11287712 0.1982370
+PHARMACY dy/dx   0.08363543 0.17866221 0.2471882
+
+Simulated z-values:
+                     Direct   Indirect      Total
+N65_XAR21 dy/dx  -3.2923107 -2.7863409 -3.1800371
+UNI_AR dy/dx     -2.6046261 -2.3443892 -2.5581167
+GZDSZRV21 dy/dx   2.3207317  2.0361752  2.2280357
+TERULET_KM dy/dx  3.1849314  2.7722664  3.1408466
+RESZVENYTA dy/dx -0.8451998 -0.7889626 -0.8204118
+PHARMACY dy/dx   -4.6173240 -2.8039120 -3.5888645
+
+Simulated p-values:
+                 Direct       Indirect  Total     
+N65_XAR21 dy/dx  0.00099368   0.0053307 0.00147256
+UNI_AR dy/dx     0.00919746   0.0190583 0.01052408
+GZDSZRV21 dy/dx  0.02030133   0.0417328 0.02587814
+TERULET_KM dy/dx 0.00144788   0.0055667 0.00168460
+RESZVENYTA dy/dx 0.39799932   0.4301338 0.41198141
+PHARMACY dy/dx   0.0000038872 0.0050487 0.00033212

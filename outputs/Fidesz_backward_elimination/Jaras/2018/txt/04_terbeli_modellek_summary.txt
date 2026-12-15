@@ -1,0 +1,183 @@
+==============================================================================
+Fidesz–KDNP (Backward Elimination) 2018 (Járás) – SLX, SAR, SEM, SDEM, SDM összegzések
+Generálva: 2026-12-15 11:54:52
+==============================================================================
+
+
+============================================================
+MODELL: SLX 
+============================================================ 
+
+Call:
+lmSLX(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 + 
+    TERULET_KM + RESZVENYTA + PHARMACY, data = as.data.frame(x), 
+    weights = weights)
+
+Coefficients:
+                Estimate    Std. Error  t value     Pr(>|t|)  
+(Intercept)      5.599e+01   4.520e+00   1.239e+01   5.083e-26
+N65_XAR18       -7.950e-01   2.388e-01  -3.329e+00   1.052e-03
+UNI_AR          -3.110e-01   1.128e-01  -2.756e+00   6.431e-03
+GZDSZRV18        2.640e-02   9.631e-03   2.741e+00   6.720e-03
+TERULET_KM       2.689e-03   1.929e-03   1.394e+00   1.650e-01
+RESZVENYTA      -3.066e-03   9.771e-03  -3.138e-01   7.540e-01
+PHARMACY        -1.973e-01   6.168e-02  -3.199e+00   1.623e-03
+lag.N65_XAR18   -3.650e-02   3.600e-01  -1.014e-01   9.194e-01
+lag.UNI_AR       2.868e-01   1.992e-01   1.439e+00   1.517e-01
+lag.GZDSZRV18    2.081e-02   1.488e-02   1.399e+00   1.636e-01
+lag.TERULET_KM   1.263e-02   3.033e-03   4.163e+00   4.818e-05
+lag.RESZVENYTA  -3.185e-02   1.623e-02  -1.963e+00   5.120e-02
+lag.PHARMACY    -1.938e-01   1.134e-01  -1.710e+00   8.902e-02
+
+
+============================================================
+MODELL: SAR 
+============================================================ 
+
+Call:lagsarlm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 +     TERULET_KM + RESZVENYTA + PHARMACY, data = data, listw = listw)
+
+Residuals:
+        Min          1Q      Median          3Q         Max 
+-11.6453487  -2.3164821  -0.0049924   2.7901558  10.0376955 
+
+Type: lag 
+Coefficients: (asymptotic standard errors) 
+              Estimate Std. Error z value  Pr(>|z|)
+(Intercept) 30.2556981  4.0846044  7.4073 1.290e-13
+N65_XAR18   -0.4525400  0.1360417 -3.3265 0.0008795
+UNI_AR      -0.2362305  0.0876746 -2.6944 0.0070516
+GZDSZRV18    0.0144814  0.0060640  2.3881 0.0169365
+TERULET_KM   0.0042184  0.0014133  2.9848 0.0028376
+RESZVENYTA  -0.0066837  0.0076873 -0.8694 0.3846054
+PHARMACY    -0.2462658  0.0502853 -4.8974 9.713e-07
+
+Rho: 0.59187, LR test value: 71.347, p-value: < 2.22e-16
+Asymptotic standard error: 0.059038
+    z-value: 10.025, p-value: < 2.22e-16
+Wald statistic: 100.5, p-value: < 2.22e-16
+
+Log likelihood: -564.3223 for lag model
+ML residual variance (sigma squared): 16.631, (sigma: 4.0781)
+Nagelkerke pseudo-R-squared: 0.67961 
+Number of observations: 197 
+Number of parameters estimated: 9 
+AIC: 1146.6, (AIC for lm: 1216)
+LM test for residual autocorrelation
+test value: 0.37848, p-value: 0.53842
+
+
+============================================================
+MODELL: SEM 
+============================================================ 
+
+Call:errorsarlm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 +     TERULET_KM + RESZVENYTA + PHARMACY, data = data, listw = listw)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-12.932692  -2.268417  -0.057493   2.589522  10.913591 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+               Estimate  Std. Error z value   Pr(>|z|)
+(Intercept) 65.13717953  3.63140063 17.9372  < 2.2e-16
+N65_XAR18   -0.76016281  0.19040067 -3.9924 0.00006540
+UNI_AR      -0.31291895  0.09290038 -3.3683  0.0007563
+GZDSZRV18    0.01967622  0.00759207  2.5917  0.0095508
+TERULET_KM   0.00247087  0.00156791  1.5759  0.1150492
+RESZVENYTA   0.00001948  0.00815747  0.0024  0.9980947
+PHARMACY    -0.19787128  0.04963328 -3.9867 0.00006701
+
+Lambda: 0.78159, LR test value: 65.534, p-value: 5.5511e-16
+Asymptotic standard error: 0.050554
+    z-value: 15.46, p-value: < 2.22e-16
+Wald statistic: 239.02, p-value: < 2.22e-16
+
+Log likelihood: -567.2287 for error model
+ML residual variance (sigma squared): 15.781, (sigma: 3.9725)
+Nagelkerke pseudo-R-squared: 0.67002 
+Number of observations: 197 
+Number of parameters estimated: 9 
+AIC: 1152.5, (AIC for lm: 1216)
+
+
+============================================================
+MODELL: SDEM 
+============================================================ 
+
+Call:errorsarlm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 +     TERULET_KM + RESZVENYTA + PHARMACY, data = data, listw = listw,     etype = "emixed")
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-11.28708  -1.95936   0.23436   2.57543  10.26029 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                 Estimate Std. Error z value  Pr(>|z|)
+(Intercept)    51.8235719  6.8063714  7.6140 2.665e-14
+N65_XAR18      -0.8345465  0.1852235 -4.5056 6.618e-06
+UNI_AR         -0.3309592  0.0957989 -3.4547 0.0005508
+GZDSZRV18       0.0277145  0.0077103  3.5945 0.0003251
+TERULET_KM      0.0029789  0.0016208  1.8379 0.0660799
+RESZVENYTA     -0.0029082  0.0083174 -0.3497 0.7266012
+PHARMACY       -0.1850668  0.0547311 -3.3814 0.0007212
+lag.N65_XAR18   0.4831639  0.3854718  1.2534 0.2100474
+lag.UNI_AR      0.0603974  0.2210517  0.2732 0.7846785
+lag.GZDSZRV18   0.0049810  0.0156613  0.3180 0.7504491
+lag.TERULET_KM  0.0100933  0.0034340  2.9393 0.0032901
+lag.RESZVENYTA -0.0339676  0.0185520 -1.8309 0.0671094
+lag.PHARMACY   -0.0620045  0.1245754 -0.4977 0.6186766
+
+Lambda: 0.611, LR test value: 47.206, p-value: 6.392e-12
+Asymptotic standard error: 0.072172
+    z-value: 8.4659, p-value: < 2.22e-16
+Wald statistic: 71.672, p-value: < 2.22e-16
+
+Log likelihood: -553.904 for error model
+ML residual variance (sigma squared): 14.868, (sigma: 3.8559)
+Nagelkerke pseudo-R-squared: 0.71177 
+Number of observations: 197 
+Number of parameters estimated: 15 
+AIC: 1137.8, (AIC for lm: 1183)
+
+
+============================================================
+MODELL: SDM 
+============================================================ 
+
+Call:lagsarlm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 +     TERULET_KM + RESZVENYTA + PHARMACY, data = data, listw = listw,     type = "mixed")
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-11.71901  -1.98237   0.13412   2.47878   9.68233 
+
+Type: mixed 
+Coefficients: (asymptotic standard errors) 
+                 Estimate Std. Error z value   Pr(>|z|)
+(Intercept)    21.5874845  5.4085954  3.9913 0.00006570
+N65_XAR18      -0.8342063  0.1965946 -4.2433 0.00002203
+UNI_AR         -0.3149249  0.0928886 -3.3904  0.0006980
+GZDSZRV18       0.0260462  0.0079307  3.2842  0.0010227
+TERULET_KM      0.0017460  0.0015965  1.0936  0.2741182
+RESZVENYTA      0.0011610  0.0080541  0.1441  0.8853850
+PHARMACY       -0.1879380  0.0507963 -3.6998  0.0002157
+lag.N65_XAR18   0.5254489  0.2991454  1.7565  0.0790031
+lag.UNI_AR      0.3624363  0.1649698  2.1970  0.0280215
+lag.GZDSZRV18  -0.0055905  0.0125298 -0.4462  0.6554684
+lag.TERULET_KM  0.0053530  0.0026348  2.0317  0.0421867
+lag.RESZVENYTA -0.0173429  0.0135046 -1.2842  0.1990650
+lag.PHARMACY    0.0137013  0.0953214  0.1437  0.8857073
+
+Rho: 0.58317, LR test value: 47.967, p-value: 4.3352e-12
+Asymptotic standard error: 0.073343
+    z-value: 7.9512, p-value: 1.7764e-15
+Wald statistic: 63.221, p-value: 1.8874e-15
+
+Log likelihood: -553.5234 for mixed model
+ML residual variance (sigma squared): 14.945, (sigma: 3.8659)
+Nagelkerke pseudo-R-squared: 0.71288 
+Number of observations: 197 
+Number of parameters estimated: 15 
+AIC: 1137, (AIC for lm: 1183)
+LM test for residual autocorrelation
+test value: 1.1107, p-value: 0.29192
+

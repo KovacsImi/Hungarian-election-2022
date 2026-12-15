@@ -1,0 +1,70 @@
+==============================================================================
+Fidesz–KDNP (Backward Elimination) 2022 (Járás) – Térbeli autokorreláció és RS/LM tesztek
+Generálva: 2026-12-15 11:54:21
+==============================================================================
+
+--- Globális Moran's I teszt az OLS reziduálisokon ---
+
+	Global Moran I for regression residuals
+
+data:  
+model: stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 + STADIONYN
++ CIVIL, data = data)
+weights: listw
+
+Moran I statistic standard deviate = 7.7566, p-value = 4.363e-15
+alternative hypothesis: greater
+sample estimates:
+Observed Moran I      Expectation         Variance 
+     0.299493047     -0.024535135      0.001745131 
+
+
+--- Rao's Score (LM) tesztek (spdep::lm.RStests) ---
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 + STADIONYN
++ CIVIL, data = data)
+test weights: listw
+
+RSerr = 45.947, df = 1, p-value = 0.00000000001215
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 + STADIONYN
++ CIVIL, data = data)
+test weights: listw
+
+RSlag = 35.778, df = 1, p-value = 0.000000002212
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 + STADIONYN
++ CIVIL, data = data)
+test weights: listw
+
+adjRSerr = 15.122, df = 1, p-value = 0.0001008
+
+
+	Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial dependence
+
+data:  
+model: stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +
+SZJA_2020 + GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 + STADIONYN
++ CIVIL, data = data)
+test weights: listw
+
+adjRSlag = 4.9527, df = 1, p-value = 0.02605
+
+
+Döntési iránymutatás:
+   Mindkét alap teszt szignifikáns, de a robusztus adjRSerr erősebb (p = 0.000101 vs. adjRSlag p = 0.026) -> SEM irány az elsődleges. 

@@ -1,0 +1,91 @@
+Stage,Action,Variable,Metric,Reason
+1_alap_tisztitas,dropped,THEATER,,Nem numerikus oszlop (character)
+1_alap_tisztitas,dropped,PSZICH_HOM,,Nem numerikus oszlop (character)
+1_alap_tisztitas,dropped,ADDICT_HOM,,Nem numerikus oszlop (character)
+1_alap_tisztitas,dropped,JAR_HIV_IN,,Konstans (zéró variancia)
+1_alap_tisztitas,dropped,OKMANY_IR_,,Nem numerikus oszlop (character)
+2_alias,dropped,VAROSARANY,,Tökéletes lineáris függőség (stats::alias)
+2_alias,dropped,N65_X,,Tökéletes lineáris függőség (stats::alias)
+2_alias,dropped,ALT8_AR,,Tökéletes lineáris függőség (stats::alias)
+3_korrelacio,dropped,SZJAMUNK,1,Extrém páronkénti korreláció SZJA_2018 változóval (|r| = 1.0000 >= 0.98)
+3_korrelacio,dropped,OSSZ_ADO_A,1,Extrém páronkénti korreláció OSSZ_ADO_2 változóval (|r| = 1.0000 >= 0.98)
+3_korrelacio,dropped,GAZD_SZERV,0.9994,Extrém páronkénti korreláció VALLALKOZA változóval (|r| = 0.9994 >= 0.98)
+3_korrelacio,dropped,KIADAS_ARA,0.9962,Extrém páronkénti korreláció OSSZ_ADO_2 változóval (|r| = 0.9962 >= 0.98)
+3_korrelacio,dropped,N40_49,0.9958,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9958 >= 0.98)
+3_korrelacio,dropped,N50_64,0.9948,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9948 >= 0.98)
+3_korrelacio,dropped,N30_39,0.9934,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9934 >= 0.98)
+3_korrelacio,dropped,SZJA_JOV_A,0.9933,Extrém páronkénti korreláció SZJA_2018 változóval (|r| = 0.9933 >= 0.98)
+3_korrelacio,dropped,IDEGFOR_AD,0.9918,Extrém páronkénti korreláció IDEGFOR_A2 változóval (|r| = 0.9918 >= 0.98)
+3_korrelacio,dropped,KOZEP,0.9915,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9915 >= 0.98)
+3_korrelacio,dropped,N18_29,0.9882,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9882 >= 0.98)
+3_korrelacio,dropped,N0_17,0.9878,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9878 >= 0.98)
+3_korrelacio,dropped,KORLATORT_,0.9871,Extrém páronkénti korreláció FAC_GAZDSZ változóval (|r| = 0.9871 >= 0.98)
+3_korrelacio,dropped,KIADAS,0.9853,Extrém páronkénti korreláció OSSZ_ADO változóval (|r| = 0.9853 >= 0.98)
+3_korrelacio,dropped,IDEGFOR_A2,0.9846,Extrém páronkénti korreláció OSSZ_ADO_2 változóval (|r| = 0.9846 >= 0.98)
+3_korrelacio,dropped,KOLCSONTO2,0.9829,Extrém páronkénti korreláció SZOC_ADO_A változóval (|r| = 0.9829 >= 0.98)
+4_kvazi_alias,dropped,FAC_INTEZ1,159945617699.273,Numerikus kvázi-alias a teljes modellben (VIF = 159945617699.3 > 10000)
+4_kvazi_alias,dropped,FAC_KULT1,155017585361.111,Numerikus kvázi-alias a teljes modellben (VIF = 155017585361.1 > 10000)
+4_kvazi_alias,dropped,FAC_EGESZS,1634957087.1604,Numerikus kvázi-alias a teljes modellben (VIF = 1634957087.2 > 10000)
+4_kvazi_alias,dropped,FAC_OSTERM,180760.6546,Numerikus kvázi-alias a teljes modellben (VIF = 180760.7 > 10000)
+4_kvazi_alias,dropped,N0_17AR18,115918.1626,Numerikus kvázi-alias a teljes modellben (VIF = 115918.2 > 10000)
+4_kvazi_alias,dropped,VALLALKOZA,29375.4274,Numerikus kvázi-alias a teljes modellben (VIF = 29375.4 > 10000)
+4_kvazi_alias,dropped,FAC_ONKOR2,10387.0602,Numerikus kvázi-alias a teljes modellben (VIF = 10387.1 > 10000)
+5_backward_bic,dropped,POP18,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,SZJA_2018,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,MUNKNEL18,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,MUNKA180,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,N18_29AR18,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,N50_64AR18,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,N30_39AR18,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,N40_49AR18,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,KOZEP_AR,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,KORMABYN,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,STADIONYN,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,DOCTOR,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,ALT8,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,OSSZ_ADO,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,IPAR_ADO,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,SZOC_ADO,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,KOLCSONTOR,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,ONK_FIZETE,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,ONALLO_VAL,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,OSTERMELOK,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,LIBRARY,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,CINEMA,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,MUSEUM,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,ISM_PROG,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,CULT_PROG,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,HOSPITAL_B,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,FAMILY_CEN,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,NURSING_HO,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,FIREFIGHTE,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,BANK_IN,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,MENT__LL_I,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,JOV_ADO_AR,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,SZOC_ADO_A,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,ONK_FIZET2,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,FAC_ONKORM,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,FAC_GAZDSZ,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,FAC_KULT2,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,FAC_EGESZ2,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,FAC_INTEZ2,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,ALLASKER,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,KOZFOG,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,CULT_1000,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,KOZSEG2,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,GASARANY,,"Backward elimination (BIC, k = 5.28) kiejtette"
+5_backward_bic,dropped,KOZSEGARAN,,"Backward elimination (BIC, k = 5.28) kiejtette"
+6_vif_szures,dropped,VAROS2,73.3613,Iteratív VIF-szűrés (VIF = 73.36 >= 5.0)
+6_vif_szures,dropped,UNI,27.7226,Iteratív VIF-szűrés (VIF = 27.72 >= 5.0)
+6_vif_szures,dropped,JOV_ADO,6.8635,Iteratív VIF-szűrés (VIF = 6.86 >= 5.0)
+7_p_ertek_tisztitas,dropped,DOCTOR1000,0.8144,Nem szignifikáns OLS együttható (p = 0.8144 >= 0.05)
+7_p_ertek_tisztitas,dropped,IPAR_ADO_A,0.7666,Nem szignifikáns OLS együttható (p = 0.7666 >= 0.05)
+7_p_ertek_tisztitas,dropped,KOZFOG18,0.5051,Nem szignifikáns OLS együttható (p = 0.5051 >= 0.05)
+7_p_ertek_tisztitas,dropped,OSSZ_ADO_2,0.395,Nem szignifikáns OLS együttható (p = 0.3950 >= 0.05)
+7_p_ertek_tisztitas,dropped,VAROS3,0.1975,Nem szignifikáns OLS együttható (p = 0.1975 >= 0.05)
+8_vegleges,selected,N65_XAR18,0.0006,"Bent maradt (VIF = 1.23, OLS p = 0.0006)"
+8_vegleges,selected,UNI_AR,0.0013,"Bent maradt (VIF = 1.91, OLS p = 0.0013)"
+8_vegleges,selected,GZDSZRV18,0.0064,"Bent maradt (VIF = 2.03, OLS p = 0.0064)"
+8_vegleges,selected,TERULET_KM,0,"Bent maradt (VIF = 1.70, OLS p = 0.0000)"
+8_vegleges,selected,RESZVENYTA,0.0099,"Bent maradt (VIF = 3.87, OLS p = 0.0099)"
+8_vegleges,selected,PHARMACY,0.0003,"Bent maradt (VIF = 3.40, OLS p = 0.0003)"

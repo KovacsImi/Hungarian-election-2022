@@ -1,0 +1,215 @@
+==============================================================================
+Fidesz–KDNP (Backward Elimination) 2022 (Járás) – SLX, SAR, SEM, SDEM, SDM összegzések
+Generálva: 2026-12-15 11:54:28
+==============================================================================
+
+
+============================================================
+MODELL: SLX 
+============================================================ 
+
+Call:
+lmSLX(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + SZJA_2020 + 
+    GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 + STADIONYN + 
+    CIVIL, data = as.data.frame(x), weights = weights)
+
+Coefficients:
+                Estimate    Std. Error  t value     Pr(>|t|)  
+(Intercept)      1.802e+02   1.665e+01   1.082e+01   2.965e-21
+N65_XAR21       -1.259e+00   1.871e-01  -6.728e+00   2.323e-10
+UNI_AR          -5.108e-01   1.071e-01  -4.769e+00   3.864e-06
+POP21           -1.565e-05   1.037e-05  -1.510e+00   1.330e-01
+SZJA_2020       -9.589e-03   2.089e-03  -4.589e+00   8.425e-06
+GZDSZRV21        2.001e-02   6.967e-03   2.871e+00   4.588e-03
+MUNKA180        -5.749e-02   4.597e-02  -1.251e+00   2.127e-01
+N30_39AR21      -1.590e+00   4.459e-01  -3.566e+00   4.664e-04
+N40_49AR21      -1.705e+00   4.647e-01  -3.669e+00   3.224e-04
+STADIONYN        1.258e-01   6.320e-02   1.991e+00   4.805e-02
+CIVIL            1.068e+00   3.066e-01   3.484e+00   6.223e-04
+lag.N65_XAR21   -7.797e-01   2.722e-01  -2.864e+00   4.687e-03
+lag.UNI_AR      -4.682e-01   2.418e-01  -1.936e+00   5.450e-02
+lag.POP21       -9.141e-06   2.207e-05  -4.141e-01   6.793e-01
+lag.SZJA_2020    7.185e-03   3.051e-03   2.355e+00   1.962e-02
+lag.GZDSZRV21   -2.635e-03   1.027e-02  -2.565e-01   7.979e-01
+lag.MUNKA180    -2.052e-01   7.106e-02  -2.888e+00   4.362e-03
+lag.N30_39AR21  -1.524e+00   8.687e-01  -1.754e+00   8.117e-02
+lag.N40_49AR21  -1.903e-01   8.875e-01  -2.145e-01   8.304e-01
+lag.STADIONYN    4.502e-01   1.037e-01   4.339e+00   2.403e-05
+lag.CIVIL       -6.998e-01   4.592e-01  -1.524e+00   1.293e-01
+
+
+============================================================
+MODELL: SAR 
+============================================================ 
+
+Call:lagsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + SZJA_2020 +     GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 + STADIONYN +     CIVIL, data = data, listw = listw)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-10.13935  -2.31166   0.11203   2.39063   9.40697 
+
+Type: lag 
+Coefficients: (asymptotic standard errors) 
+                  Estimate     Std. Error  z value      Pr(>|z|)
+(Intercept) 111.7671956504  10.1217520189  11.0423     < 2.2e-16
+N65_XAR21    -1.3665687948   0.1361909993 -10.0342     < 2.2e-16
+UNI_AR       -0.5561051768   0.0997334161  -5.5759 0.00000002462
+POP21        -0.0000362176   0.0000098039  -3.6942     0.0002206
+SZJA_2020    -0.0032092931   0.0014350621  -2.2363     0.0253292
+GZDSZRV21     0.0155640112   0.0046908574   3.3179     0.0009068
+MUNKA180     -0.1192151141   0.0317920366  -3.7498     0.0001769
+N30_39AR21   -1.7115287711   0.3287788138  -5.2057 0.00000019325
+N40_49AR21   -1.0318655664   0.3984308149  -2.5898     0.0096025
+STADIONYN     0.1222177213   0.0584335935   2.0916     0.0364774
+CIVIL         0.6176924396   0.2024647261   3.0509     0.0022818
+
+Rho: 0.34469, LR test value: 31.206, p-value: 0.000000023199
+Asymptotic standard error: 0.061205
+    z-value: 5.6317, p-value: 0.000000017845
+Wald statistic: 31.716, p-value: 0.000000017845
+
+Log likelihood: -525.2226 for lag model
+ML residual variance (sigma squared): 11.826, (sigma: 3.4389)
+Nagelkerke pseudo-R-squared: 0.83941 
+Number of observations: 197 
+Number of parameters estimated: 13 
+AIC: 1076.4, (AIC for lm: 1105.7)
+LM test for residual autocorrelation
+test value: 8.4114, p-value: 0.0037287
+
+
+============================================================
+MODELL: SEM 
+============================================================ 
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +     SZJA_2020 + GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 +     STADIONYN + CIVIL, data = data, listw = listw)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-8.99837 -1.78966  0.10768  2.16362  7.07231 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                  Estimate     Std. Error z value     Pr(>|z|)
+(Intercept) 140.8360349641   8.6034690753 16.3697    < 2.2e-16
+N65_XAR21    -1.2914894602   0.1495745508 -8.6344    < 2.2e-16
+UNI_AR       -0.4164689561   0.0892938162 -4.6640 0.0000031008
+POP21        -0.0000145279   0.0000080818 -1.7976    0.0722381
+SZJA_2020    -0.0081267852   0.0016570498 -4.9044 0.0000009373
+GZDSZRV21     0.0175903160   0.0052860532  3.3277    0.0008757
+MUNKA180     -0.0474557278   0.0373016136 -1.2722    0.2032962
+N30_39AR21   -1.5048670477   0.3350482627 -4.4915 0.0000070726
+N40_49AR21   -1.8040144601   0.3822101732 -4.7200 0.0000023590
+STADIONYN    -0.0162633042   0.0517223482 -0.3144    0.7531909
+CIVIL         1.0035852860   0.2227538463  4.5054 0.0000066262
+
+Lambda: 0.76465, LR test value: 66.972, p-value: 2.2204e-16
+Asymptotic standard error: 0.05301
+    z-value: 14.424, p-value: < 2.22e-16
+Wald statistic: 208.07, p-value: < 2.22e-16
+
+Log likelihood: -507.3397 for error model
+ML residual variance (sigma squared): 8.6736, (sigma: 2.9451)
+Nagelkerke pseudo-R-squared: 0.86607 
+Number of observations: 197 
+Number of parameters estimated: 13 
+AIC: 1040.7, (AIC for lm: 1105.7)
+
+
+============================================================
+MODELL: SDEM 
+============================================================ 
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +     SZJA_2020 + GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 +     STADIONYN + CIVIL, data = data, listw = listw, etype = "emixed")
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-7.023360 -1.806339  0.092063  1.776009  8.679462 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                     Estimate     Std. Error z value  Pr(>|z|)
+(Intercept)    162.2292318300  21.1896167877  7.6561 1.910e-14
+N65_XAR21       -1.3028870123   0.1455531937 -8.9513 < 2.2e-16
+UNI_AR          -0.4798647111   0.0912309973 -5.2599 1.441e-07
+POP21           -0.0000144170   0.0000092784 -1.5538  0.120225
+SZJA_2020       -0.0088047009   0.0015981510 -5.5093 3.603e-08
+GZDSZRV21        0.0176924434   0.0054427382  3.2507  0.001151
+MUNKA180        -0.0711144765   0.0350452207 -2.0292  0.042436
+N30_39AR21      -1.6371057139   0.3546560420 -4.6160 3.911e-06
+N40_49AR21      -1.9411816204   0.3765858169 -5.1547 2.541e-07
+STADIONYN        0.1282752563   0.0558297836  2.2976  0.021584
+CIVIL            1.1325717709   0.2332699663  4.8552 1.203e-06
+lag.N65_XAR21   -0.2894370999   0.2945747325 -0.9826  0.325824
+lag.UNI_AR      -0.2451997277   0.2380267474 -1.0301  0.302947
+lag.POP21       -0.0000127935   0.0000228089 -0.5609  0.574865
+lag.SZJA_2020    0.0093952670   0.0031151505  3.0160  0.002561
+lag.GZDSZRV21   -0.0024322673   0.0108855826 -0.2234  0.823194
+lag.MUNKA180    -0.0968180814   0.0738799655 -1.3105  0.190034
+lag.N30_39AR21  -0.7612078246   0.8033784044 -0.9475  0.343380
+lag.N40_49AR21  -0.5267600580   0.9452158964 -0.5573  0.577329
+lag.STADIONYN    0.4936638567   0.1217538761  4.0546 5.022e-05
+lag.CIVIL       -0.7927842296   0.4536966251 -1.7474  0.080570
+
+Lambda: 0.62573, LR test value: 42.003, p-value: 0.000000000091127
+Asymptotic standard error: 0.070539
+    z-value: 8.8706, p-value: < 2.22e-16
+Wald statistic: 78.688, p-value: < 2.22e-16
+
+Log likelihood: -490.5483 for error model
+ML residual variance (sigma squared): 7.7748, (sigma: 2.7883)
+Nagelkerke pseudo-R-squared: 0.88706 
+Number of observations: 197 
+Number of parameters estimated: 23 
+AIC: 1027.1, (AIC for lm: 1067.1)
+
+
+============================================================
+MODELL: SDM 
+============================================================ 
+
+Call:lagsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + SZJA_2020 +     GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 + STADIONYN +     CIVIL, data = data, listw = listw, type = "mixed")
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-7.17428 -1.75476  0.16468  1.69872  8.38586 
+
+Type: mixed 
+Coefficients: (asymptotic standard errors) 
+                    Estimate    Std. Error z value  Pr(>|z|)
+(Intercept)    86.9757532397 17.7968458931  4.8871 1.023e-06
+N65_XAR21      -1.2224810399  0.1535738149 -7.9602 1.776e-15
+UNI_AR         -0.4531505501  0.0880697265 -5.1454 2.670e-07
+POP21          -0.0000129218  0.0000085047 -1.5194  0.128668
+SZJA_2020      -0.0097206900  0.0017142522 -5.6705 1.424e-08
+GZDSZRV21       0.0185816716  0.0057122350  3.2530  0.001142
+MUNKA180       -0.0419847607  0.0378164501 -1.1102  0.266902
+N30_39AR21     -1.5211544912  0.3658777369 -4.1575 3.217e-05
+N40_49AR21     -1.8585863110  0.3809534629 -4.8788 1.067e-06
+STADIONYN       0.0589985845  0.0525147653  1.1235  0.261239
+CIVIL           1.1536293147  0.2513431790  4.5899 4.435e-06
+lag.N65_XAR21   0.3035797983  0.2526513812  1.2016  0.229528
+lag.UNI_AR     -0.0421579440  0.2026655294 -0.2080  0.835215
+lag.POP21       0.0000077263  0.0000182673  0.4230  0.672325
+lag.SZJA_2020   0.0102166853  0.0025114387  4.0681 4.741e-05
+lag.GZDSZRV21  -0.0102862761  0.0084950974 -1.2108  0.225953
+lag.MUNKA180   -0.0877071189  0.0591680939 -1.4823  0.138250
+lag.N30_39AR21 -0.1763123569  0.7256613468 -0.2430  0.808030
+lag.N40_49AR21  0.7182220658  0.7417400416  0.9683  0.332898
+lag.STADIONYN   0.2629226103  0.0894580417  2.9391  0.003292
+lag.CIVIL      -1.1716455048  0.3793555595 -3.0885  0.002012
+
+Rho: 0.57124, LR test value: 41.556, p-value: 0.00000000011453
+Asymptotic standard error: 0.07346
+    z-value: 7.7763, p-value: 7.5495e-15
+Wald statistic: 60.471, p-value: 7.4385e-15
+
+Log likelihood: -490.7718 for mixed model
+ML residual variance (sigma squared): 7.9324, (sigma: 2.8165)
+Nagelkerke pseudo-R-squared: 0.88681 
+Number of observations: 197 
+Number of parameters estimated: 23 
+AIC: 1027.5, (AIC for lm: 1067.1)
+LM test for residual autocorrelation
+test value: 0.23157, p-value: 0.63036
+

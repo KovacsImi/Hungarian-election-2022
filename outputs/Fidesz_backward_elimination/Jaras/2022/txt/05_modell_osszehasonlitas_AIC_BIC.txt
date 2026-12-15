@@ -1,0 +1,16 @@
+==============================================================================
+Fidesz–KDNP (Backward Elimination) 2022 (Járás) – Modell szelekció (AIC / BIC)
+Generálva: 2026-12-15 11:54:28
+==============================================================================
+
+ Model df    LogLik      AIC      BIC  Delta_AIC Delta_BIC        Best_AIC        Best_BIC
+   OLS 12 -540.8258 1105.652 1145.050 78.5549961  61.68901                                
+   SLX 22 -511.5499 1067.100 1139.330 40.0031446  55.96919                                
+   SAR 13 -525.2226 1076.445 1119.127 49.3485326  35.76575                                
+   SEM 13 -507.3397 1040.679 1083.361 13.5827842   0.00000                 <<< LEGJOBB BIC
+  SDEM 23 -490.5483 1027.097 1102.610  0.0000000  19.24925 <<< LEGJOBB AIC                
+   SDM 23 -490.7718 1027.544 1103.057  0.4469745  19.69623                                
+
+Legjobb modell AIC alapján: SDEM 
+Legjobb modell BIC alapján: SEM 
+Választott fő modell: SEM 

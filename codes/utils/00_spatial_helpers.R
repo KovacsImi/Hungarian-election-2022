@@ -124,8 +124,12 @@ save_ggplot_png <- function(plot_obj, file_path, width = 10, height = 6.2, dpi =
 #' @param convert_uni_to_pct Logikai; ha TRUE és az UNI_AR (vagy UNI_ARANY) [0, 1] skálán van
 #'   (max <= 1), átszámítja százalékos [0, 100] skálára, hogy összhangban legyen
 #'   a többi arány- és százalékos változóval (pl. N65_XAR21, FIDESZ_LA).
+#' @param convert_edu_to_pct Logikai; ha TRUE, az `ALT8_AR` és `KOZEP_AR` [0, 1] arányokat is
+#'   [0, 100] százalékpontra váltja (a `DOCTOR1000` lakosságarányos mutatót nem érinti).
 #' @return Lista: `geo` (sf objektum) és `data` (data.table, geometria nélkül).
-load_jaras_data <- function(shp_path, convert_uni_to_pct = TRUE) {
+load_jaras_data <- function(shp_path,
+                            convert_uni_to_pct = TRUE,
+                            convert_edu_to_pct = FALSE) {
   if (!file.exists(shp_path)) {
     stop("A megadott shapefile nem található: ", shp_path)
   }
@@ -133,23 +137,30 @@ load_jaras_data <- function(shp_path, convert_uni_to_pct = TRUE) {
   geo_sf <- sf::read_sf(shp_path)
   attr_dt <- data.table::as.data.table(sf::st_drop_geometry(geo_sf))
 
-  # A shapefile-ban az UNI_AR [0, 1] arányként szerepel, míg a korcsoport-arányok
-  # (N65_XAR18 / N65_XAR21) és a pártok listás eredményei (FIDESZ18_A / FIDESZ_LA)
-  # százalékos [0, 100] formában vannak. A 100-zal való szorzás egységesíti a béta
-  # együtthatók értelmezését (1 százalékpont változás hatása) az AIC/BIC/p-értékek
-  # változása nélkül.
-  uni_col <- intersect(c("UNI_AR", "UNI_ARANY"), names(attr_dt))[1]
-  if (isTRUE(convert_uni_to_pct) && !is.na(uni_col)) {
-    max_uni <- suppressWarnings(max(attr_dt[[uni_col]], na.rm = TRUE))
-    if (is.finite(max_uni) && max_uni <= 1.0001) {
-      raw_col <- paste0(uni_col, "_RAW")
-      attr_dt[, (raw_col) := get(uni_col)]
-      attr_dt[, (uni_col) := get(uni_col) * 100]
-      geo_sf[[raw_col]] <- geo_sf[[uni_col]]
-      geo_sf[[uni_col]] <- geo_sf[[uni_col]] * 100
+  # A shapefile-ban az UNI_AR (és opcionálisan az ALT8_AR, KOZEP_AR) [0, 1] arányként
+  # szerepel, míg a korcsoport-arányok és a pártok listás eredményei [0, 100] százalékos
+  # formában vannak. A 100-zal való szorzás egységesíti a béta/nyers együtthatók
+  # értelmezését az AIC/BIC/p-értékek változása nélkül.
+  cols_to_scale <- character()
+  if (isTRUE(convert_uni_to_pct)) {
+    uni_col <- intersect(c("UNI_AR", "UNI_ARANY"), names(attr_dt))[1]
+    if (!is.na(uni_col)) cols_to_scale <- c(cols_to_scale, uni_col)
+  }
+  if (isTRUE(convert_edu_to_pct)) {
+    cols_to_scale <- c(cols_to_scale, intersect(c("ALT8_AR", "KOZEP_AR"), names(attr_dt)))
+  }
+
+  for (col_nm in unique(cols_to_scale)) {
+    max_val <- suppressWarnings(max(attr_dt[[col_nm]], na.rm = TRUE))
+    if (is.finite(max_val) && max_val <= 1.0001) {
+      raw_col <- paste0(col_nm, "_RAW")
+      attr_dt[, (raw_col) := get(col_nm)]
+      attr_dt[, (col_nm) := get(col_nm) * 100]
+      geo_sf[[raw_col]] <- geo_sf[[col_nm]]
+      geo_sf[[col_nm]] <- geo_sf[[col_nm]] * 100
       message(
-        "Megjegyzés: A(z) ", uni_col, " változó [0, 1] skáláról [0, 100] százalékos ",
-        "skálára lett átszámítva (", uni_col, " * 100)."
+        "Megjegyzés: A(z) ", col_nm, " változó [0, 1] skáláról [0, 100] százalékos ",
+        "skálára lett átszámítva (", col_nm, " * 100)."
       )
     }
   }
@@ -355,6 +366,43 @@ run_spatial_dependence_tests <- function(ols_model, listw) {
   )
 }
 
+#' Térbeli modell hívás egységes végrehajtása szingularitási `tol.solve` fallback-kel
+#'
+#' @param fn_name `spatialreg` függvénynév (`"lmSLX"`, `"lagsarlm"`, `"errorsarlm"`).
+#' @param reg_formula Regressziós képlet.
+#' @param data Adattábla.
+#' @param listw `listw` súlymátrix.
+#' @param extra_args További névvel ellátott argumentumok listája.
+#' @param tol_fallback Szingularitási hiba esetén alkalmazott `tol.solve` küszöb.
+#' @return Becsült modellobjektum (`$call` mezőkkel `stargazer`-re normalizálva).
+run_spatial_fit_call <- function(fn_name,
+                                 reg_formula,
+                                 data,
+                                 listw,
+                                 extra_args = list(),
+                                 tol_fallback = 1e-25) {
+  fn_obj <- getExportedValue("spatialreg", fn_name)
+  base_args <- c(list(formula = reg_formula, data = quote(data), listw = quote(listw)), extra_args)
+
+  mod <- tryCatch(
+    do.call(fn_obj, base_args),
+    error = function(e) {
+      if (!identical(fn_name, "lmSLX") &&
+          grepl("singular", conditionMessage(e), ignore.case = TRUE)) {
+        do.call(fn_obj, c(base_args, list(tol.solve = tol_fallback)))
+      } else {
+        stop(e)
+      }
+    }
+  )
+
+  if (!is.null(mod) && !is.null(mod$call)) {
+    mod$call[[1]] <- as.name(fn_name)
+    mod$call$formula <- reg_formula
+  }
+  mod
+}
+
 #' Mind a 6 modell (OLS, SLX, SAR, SEM, SDEM, SDM) becslése és összehasonlítása
 #'
 #' @param reg_formula Regressziós képlet.
@@ -376,24 +424,27 @@ fit_spatial_model_suite <- function(reg_formula,
   }
   ols_model$call$formula <- reg_formula
 
-  fit_safely <- function(expr) {
+  fit_safely <- function(fn_name, extra_args = list()) {
     tryCatch(
       {
-        mod <- eval.parent(substitute(expr))
-        if (!is.null(mod) && !is.null(mod$call)) {
-          mod$call$formula <- reg_formula
-        }
+        mod <- run_spatial_fit_call(
+          fn_name     = fn_name,
+          reg_formula = reg_formula,
+          data        = data,
+          listw       = listw,
+          extra_args  = extra_args
+        )
         list(model = mod, error = NULL)
       },
       error = function(e) list(model = NULL, error = conditionMessage(e))
     )
   }
 
-  res_slx  <- fit_safely(spatialreg::lmSLX(reg_formula, data = data, listw = listw))
-  res_sar  <- fit_safely(spatialreg::lagsarlm(reg_formula, data = data, listw = listw))
-  res_sem  <- fit_safely(spatialreg::errorsarlm(reg_formula, data = data, listw = listw))
-  res_sdem <- fit_safely(spatialreg::errorsarlm(reg_formula, data = data, listw = listw, etype = "emixed"))
-  res_sdm  <- fit_safely(spatialreg::lagsarlm(reg_formula, data = data, listw = listw, type = "mixed"))
+  res_slx  <- fit_safely("lmSLX")
+  res_sar  <- fit_safely("lagsarlm")
+  res_sem  <- fit_safely("errorsarlm")
+  res_sdem <- fit_safely("errorsarlm", list(etype = "emixed"))
+  res_sdm  <- fit_safely("lagsarlm", list(type = "mixed"))
 
   models <- list(
     OLS  = ols_model,

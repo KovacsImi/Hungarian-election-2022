@@ -1,0 +1,161 @@
+==============================================================================
+Fidesz–KDNP (Backward Elimination) 2018 – Backward elimination napló (BIC)
+Generálva: 2026-12-15 11:54:50
+==============================================================================
+
+Endogén változó: FIDESZ18_A 
+Fő szelekciós kritérium: BIC 
+Lépcsőzetes szűrés (változószám): Nyers (90) -> Tisztított (85) -> Alias-mentes (82) -> Korreláció-szűrt (66) -> Kvázi-alias (59) -> Step BIC (14) -> VIF<5 (11) -> Végső (6)
+
+Kiválasztott végső exogén változók (6 db):
+  N65_XAR18, UNI_AR, GZDSZRV18, TERULET_KM, RESZVENYTA, PHARMACY
+
+Összehasonlító AIC step() kimenet (31 db):
+  N65_XAR18, UNI_AR, SZJA_2018, GZDSZRV18, MUNKNEL18, KOZFOG18, DOCTOR1000, N18_29AR18, N50_64AR18, KOZEP_AR, DOCTOR, UNI, TERULET_KM, IPAR_ADO, JOV_ADO, ONK_FIZETE, RESZVENYTA, ONALLO_VAL, LIBRARY, ISM_PROG, CULT_PROG, NURSING_HO, PHARMACY, OSSZ_ADO_2, IPAR_ADO_A, FAC_INTEZ2, KOZFOG, VAROS2, VAROS3, GASARANY, KOZSEGARAN
+
+--- Végső OLS modell összegzése ---
+
+Call:
+stats::lm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 + 
+    TERULET_KM + RESZVENYTA + PHARMACY, data = df_mod)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-11.6574  -3.3686   0.0221   3.1336  15.0112 
+
+Coefficients:
+             Estimate Std. Error t value     Pr(>|t|)    
+(Intercept) 60.835138   3.133162  19.417      < 2e-16 ***
+N65_XAR18   -0.593662   0.170736  -3.477     0.000628 ***
+UNI_AR      -0.356264   0.109252  -3.261     0.001316 ** 
+GZDSZRV18    0.021136   0.007669   2.756     0.006419 ** 
+TERULET_KM   0.009641   0.001699   5.673 0.0000000516 ***
+RESZVENYTA  -0.024920   0.009561  -2.606     0.009875 ** 
+PHARMACY    -0.237062   0.063844  -3.713     0.000269 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 5.18 on 190 degrees of freedom
+Multiple R-squared:  0.5398,	Adjusted R-squared:  0.5253 
+F-statistic: 37.14 on 6 and 190 DF,  p-value: < 2.2e-16
+
+
+--- Végső VIF értékek ---
+ N65_XAR18     UNI_AR  GZDSZRV18 TERULET_KM RESZVENYTA   PHARMACY 
+  1.231464   1.912960   2.032160   1.703054   3.871321   3.402460 
+
+--- Végső Condition Index / kollinearitás ---
+Tolerance and Variance Inflation Factor
+---------------------------------------
+   Variables Tolerance      VIF
+1  N65_XAR18 0.8120418 1.231464
+2     UNI_AR 0.5227500 1.912960
+3  GZDSZRV18 0.4920873 2.032160
+4 TERULET_KM 0.5871806 1.703054
+5 RESZVENYTA 0.2583098 3.871321
+6   PHARMACY 0.2939050 3.402460
+
+
+Eigenvalue and Condition Index
+------------------------------
+   Eigenvalue Condition Index    intercept    N65_XAR18       UNI_AR    GZDSZRV18     TERULET_KM  RESZVENYTA    PHARMACY
+1 5.506567682        1.000000 0.0004276717 0.0004289835 0.0022342804 0.0018495349 0.003796811215 0.002223151 0.003238548
+2 0.904886001        2.466855 0.0004745982 0.0002738549 0.0007683964 0.0003478786 0.027144593617 0.173695734 0.006461416
+3 0.326605290        4.106094 0.0029678390 0.0035104647 0.0038196347 0.0327774355 0.030137939728 0.009780776 0.229081714
+4 0.173319505        5.636594 0.0007786812 0.0003442375 0.1610561722 0.0018454454 0.473073701816 0.083694048 0.009799741
+5 0.041807348       11.476625 0.0494233388 0.0577722384 0.0138443476 0.9010717762 0.000003586183 0.252364803 0.022786495
+6 0.039323790       11.833489 0.0262223671 0.0169838135 0.8181441191 0.0605110292 0.461741471458 0.409047256 0.714958223
+7 0.007490384       27.113679 0.9197055040 0.9206864075 0.0001330496 0.0015969001 0.004101895983 0.069194233 0.013673863
+
+--- Teljes kizárási / megtartási napló ---
+               Stage   Action   Variable            Metric                                                                    Reason
+    1_alap_tisztitas  dropped    THEATER                NA                                          Nem numerikus oszlop (character)
+    1_alap_tisztitas  dropped PSZICH_HOM                NA                                          Nem numerikus oszlop (character)
+    1_alap_tisztitas  dropped ADDICT_HOM                NA                                          Nem numerikus oszlop (character)
+    1_alap_tisztitas  dropped JAR_HIV_IN                NA                                                 Konstans (zéró variancia)
+    1_alap_tisztitas  dropped OKMANY_IR_                NA                                          Nem numerikus oszlop (character)
+             2_alias  dropped VAROSARANY                NA                                Tökéletes lineáris függőség (stats::alias)
+             2_alias  dropped      N65_X                NA                                Tökéletes lineáris függőség (stats::alias)
+             2_alias  dropped    ALT8_AR                NA                                Tökéletes lineáris függőség (stats::alias)
+        3_korrelacio  dropped   SZJAMUNK            1.0000  Extrém páronkénti korreláció SZJA_2018 változóval (|r| = 1.0000 >= 0.98)
+        3_korrelacio  dropped OSSZ_ADO_A            1.0000 Extrém páronkénti korreláció OSSZ_ADO_2 változóval (|r| = 1.0000 >= 0.98)
+        3_korrelacio  dropped GAZD_SZERV            0.9994 Extrém páronkénti korreláció VALLALKOZA változóval (|r| = 0.9994 >= 0.98)
+        3_korrelacio  dropped KIADAS_ARA            0.9962 Extrém páronkénti korreláció OSSZ_ADO_2 változóval (|r| = 0.9962 >= 0.98)
+        3_korrelacio  dropped     N40_49            0.9958      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9958 >= 0.98)
+        3_korrelacio  dropped     N50_64            0.9948      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9948 >= 0.98)
+        3_korrelacio  dropped     N30_39            0.9934      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9934 >= 0.98)
+        3_korrelacio  dropped SZJA_JOV_A            0.9933  Extrém páronkénti korreláció SZJA_2018 változóval (|r| = 0.9933 >= 0.98)
+        3_korrelacio  dropped IDEGFOR_AD            0.9918 Extrém páronkénti korreláció IDEGFOR_A2 változóval (|r| = 0.9918 >= 0.98)
+        3_korrelacio  dropped      KOZEP            0.9915      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9915 >= 0.98)
+        3_korrelacio  dropped     N18_29            0.9882      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9882 >= 0.98)
+        3_korrelacio  dropped      N0_17            0.9878      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9878 >= 0.98)
+        3_korrelacio  dropped KORLATORT_            0.9871 Extrém páronkénti korreláció FAC_GAZDSZ változóval (|r| = 0.9871 >= 0.98)
+        3_korrelacio  dropped     KIADAS            0.9853   Extrém páronkénti korreláció OSSZ_ADO változóval (|r| = 0.9853 >= 0.98)
+        3_korrelacio  dropped IDEGFOR_A2            0.9846 Extrém páronkénti korreláció OSSZ_ADO_2 változóval (|r| = 0.9846 >= 0.98)
+        3_korrelacio  dropped KOLCSONTO2            0.9829 Extrém páronkénti korreláció SZOC_ADO_A változóval (|r| = 0.9829 >= 0.98)
+       4_kvazi_alias  dropped FAC_INTEZ1 159945617699.2732   Numerikus kvázi-alias a teljes modellben (VIF = 159945617699.3 > 10000)
+       4_kvazi_alias  dropped  FAC_KULT1 155017585361.1105   Numerikus kvázi-alias a teljes modellben (VIF = 155017585361.1 > 10000)
+       4_kvazi_alias  dropped FAC_EGESZS   1634957087.1604     Numerikus kvázi-alias a teljes modellben (VIF = 1634957087.2 > 10000)
+       4_kvazi_alias  dropped FAC_OSTERM       180760.6546         Numerikus kvázi-alias a teljes modellben (VIF = 180760.7 > 10000)
+       4_kvazi_alias  dropped  N0_17AR18       115918.1626         Numerikus kvázi-alias a teljes modellben (VIF = 115918.2 > 10000)
+       4_kvazi_alias  dropped VALLALKOZA        29375.4274          Numerikus kvázi-alias a teljes modellben (VIF = 29375.4 > 10000)
+       4_kvazi_alias  dropped FAC_ONKOR2        10387.0602          Numerikus kvázi-alias a teljes modellben (VIF = 10387.1 > 10000)
+      5_backward_bic  dropped      POP18                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped  SZJA_2018                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped  MUNKNEL18                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped   MUNKA180                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped N18_29AR18                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped N50_64AR18                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped N30_39AR18                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped N40_49AR18                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped   KOZEP_AR                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped   KORMABYN                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped  STADIONYN                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped     DOCTOR                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped       ALT8                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped   OSSZ_ADO                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped   IPAR_ADO                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped   SZOC_ADO                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped KOLCSONTOR                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped ONK_FIZETE                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped ONALLO_VAL                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped OSTERMELOK                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped    LIBRARY                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped     CINEMA                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped     MUSEUM                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped   ISM_PROG                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped  CULT_PROG                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped HOSPITAL_B                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped FAMILY_CEN                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped NURSING_HO                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped FIREFIGHTE                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped    BANK_IN                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped MENT__LL_I                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped JOV_ADO_AR                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped SZOC_ADO_A                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped ONK_FIZET2                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped FAC_ONKORM                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped FAC_GAZDSZ                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped  FAC_KULT2                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped FAC_EGESZ2                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped FAC_INTEZ2                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped   ALLASKER                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped     KOZFOG                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped  CULT_1000                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped    KOZSEG2                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped   GASARANY                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+      5_backward_bic  dropped KOZSEGARAN                NA                            Backward elimination (BIC, k = 5.28) kiejtette
+        6_vif_szures  dropped     VAROS2           73.3613                                  Iteratív VIF-szűrés (VIF = 73.36 >= 5.0)
+        6_vif_szures  dropped        UNI           27.7226                                  Iteratív VIF-szűrés (VIF = 27.72 >= 5.0)
+        6_vif_szures  dropped    JOV_ADO            6.8635                                   Iteratív VIF-szűrés (VIF = 6.86 >= 5.0)
+ 7_p_ertek_tisztitas  dropped DOCTOR1000            0.8144                      Nem szignifikáns OLS együttható (p = 0.8144 >= 0.05)
+ 7_p_ertek_tisztitas  dropped IPAR_ADO_A            0.7666                      Nem szignifikáns OLS együttható (p = 0.7666 >= 0.05)
+ 7_p_ertek_tisztitas  dropped   KOZFOG18            0.5051                      Nem szignifikáns OLS együttható (p = 0.5051 >= 0.05)
+ 7_p_ertek_tisztitas  dropped OSSZ_ADO_2            0.3950                      Nem szignifikáns OLS együttható (p = 0.3950 >= 0.05)
+ 7_p_ertek_tisztitas  dropped     VAROS3            0.1975                      Nem szignifikáns OLS együttható (p = 0.1975 >= 0.05)
+          8_vegleges selected  N65_XAR18            0.0006                                  Bent maradt (VIF = 1.23, OLS p = 0.0006)
+          8_vegleges selected     UNI_AR            0.0013                                  Bent maradt (VIF = 1.91, OLS p = 0.0013)
+          8_vegleges selected  GZDSZRV18            0.0064                                  Bent maradt (VIF = 2.03, OLS p = 0.0064)
+          8_vegleges selected TERULET_KM            0.0000                                  Bent maradt (VIF = 1.70, OLS p = 0.0000)
+          8_vegleges selected RESZVENYTA            0.0099                                  Bent maradt (VIF = 3.87, OLS p = 0.0099)
+          8_vegleges selected   PHARMACY            0.0003                                  Bent maradt (VIF = 3.40, OLS p = 0.0003)

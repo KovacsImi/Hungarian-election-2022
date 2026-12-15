@@ -27,10 +27,14 @@
 #' @param convert_uni_to_pct Skálázza-e az `UNI_AR` [0, 1] arányt [0, 100] százalékpontra.
 #' @param impacts_R `spatialreg::impacts()` szimulációs iterációk száma.
 #' @param seed Véletlenszám-mag az `impacts()` szimulációhoz.
+#' @param selection_mode `"fixed"` (alapértelmezett fix változószett), `"backward_bic"` vagy `"backward_aic"`.
+#' @param candidate_vars Backward szelekcióhoz jelölt exogén változónevek vektora.
+#' @param selection_opts Opcionális lista a `run_backward_variable_selection()` paramétereivel.
+#' @param convert_edu_to_pct Skálázza-e az `ALT8_AR` és `KOZEP_AR` [0, 1] arányokat is [0, 100] skálára.
 #' @return Strukturált lista az adatokkal, súlymátrixszal, modellekkel, tesztekkel, diagnosztikával.
 run_jaras_year_analysis <- function(year,
                                     endogen_var,
-                                    exogen_vars,
+                                    exogen_vars = NULL,
                                     topic_label,
                                     out_base,
                                     file_prefix = NULL,
@@ -40,7 +44,12 @@ run_jaras_year_analysis <- function(year,
                                     gal_rel = NULL,
                                     convert_uni_to_pct = TRUE,
                                     impacts_R = 500,
-                                    seed = 2022) {
+                                    seed = 2022,
+                                    selection_mode = c("fixed", "backward_bic", "backward_aic"),
+                                    candidate_vars = NULL,
+                                    selection_opts = list(),
+                                    convert_edu_to_pct = FALSE) {
+  selection_mode <- match.arg(selection_mode)
   options(scipen = 7)
   out_dirs <- init_output_dirs(out_base)
   project_root <- find_project_root()
@@ -51,7 +60,11 @@ run_jaras_year_analysis <- function(year,
   gal_path <- file.path(project_root, gal_rel)
 
   # 1. Adatok beolvasása (sf logika) + opcionális származtatott változó
-  loaded <- load_jaras_data(shp_path, convert_uni_to_pct = convert_uni_to_pct)
+  loaded <- load_jaras_data(
+    shp_path           = shp_path,
+    convert_uni_to_pct = convert_uni_to_pct,
+    convert_edu_to_pct = convert_edu_to_pct
+  )
   geo_sf <- loaded$geo
   attr_dt <- loaded$data
 
@@ -59,6 +72,37 @@ run_jaras_year_analysis <- function(year,
     derived <- derive_fn(geo_sf, attr_dt)
     geo_sf  <- derived$geo
     attr_dt <- derived$data
+  }
+
+  # 1/b. Opcionális backward elimination változószelekció
+  sel_res <- NULL
+  if (!identical(selection_mode, "fixed")) {
+    if (!exists("run_backward_variable_selection", mode = "function")) {
+      stop("Backward szelekcióhoz be kell tölteni a 'codes/utils/04_backward_selection.R' modult.")
+    }
+    if (is.null(candidate_vars)) {
+      candidate_vars <- get_jaras_backward_candidates(year)
+    }
+    crit <- if (identical(selection_mode, "backward_bic")) "bic" else "aic"
+    sel_args <- c(
+      list(
+        attr_dt        = attr_dt,
+        endogen_var    = endogen_var,
+        candidate_vars = candidate_vars,
+        criterion      = crit
+      ),
+      selection_opts
+    )
+    sel_res <- do.call(run_backward_variable_selection, sel_args)
+    exogen_vars <- sel_res$selected_vars
+    export_backward_selection_logs(
+      sel_res = sel_res,
+      out_txt = file.path(out_dirs$txt,    sprintf("00_backward_selection_log_%s.txt", year)),
+      out_csv = file.path(out_dirs$tables, sprintf("backward_selection_log_%s.csv", year)),
+      title   = paste0(topic_label, " – Backward elimination napló (", toupper(crit), ")")
+    )
+  } else if (is.null(exogen_vars) || length(exogen_vars) == 0L) {
+    stop("Fix módban az `exogen_vars` paraméter megadása kötelező.")
   }
 
   # 2. Queen típusú szomszédsági súlymátrix és GAL-ellenőrzés
@@ -273,6 +317,7 @@ run_jaras_year_analysis <- function(year,
     year          = year,
     endogen_var   = endogen_var,
     exogen_vars   = exogen_vars,
+    selection     = sel_res,
     geo           = geo_sf,
     data          = attr_dt,
     weights       = weights,
@@ -295,19 +340,15 @@ run_jaras_year_analysis <- function(year,
 #' Biztosítja, hogy a visszaadott modell `$call$formula` mezője a kibontott
 #' képletet tárolja (a `stargazer` kompatibilitásához).
 fit_spatial_by_name <- function(model_name, reg_formula, data, listw) {
-  mod <- switch(
+  switch(
     model_name,
-    SEM  = spatialreg::errorsarlm(reg_formula, data = data, listw = listw),
-    SAR  = spatialreg::lagsarlm(reg_formula, data = data, listw = listw),
-    SDEM = spatialreg::errorsarlm(reg_formula, data = data, listw = listw, etype = "emixed"),
-    SDM  = spatialreg::lagsarlm(reg_formula, data = data, listw = listw, type = "mixed"),
-    SLX  = spatialreg::lmSLX(reg_formula, data = data, listw = listw),
+    SEM  = run_spatial_fit_call("errorsarlm", reg_formula, data, listw),
+    SAR  = run_spatial_fit_call("lagsarlm",   reg_formula, data, listw),
+    SDEM = run_spatial_fit_call("errorsarlm", reg_formula, data, listw, list(etype = "emixed")),
+    SDM  = run_spatial_fit_call("lagsarlm",   reg_formula, data, listw, list(type = "mixed")),
+    SLX  = run_spatial_fit_call("lmSLX",      reg_formula, data, listw),
     stop("Ismeretlen térbeli modell típus: ", model_name)
   )
-  if (!is.null(mod$call)) {
-    mod$call$formula <- reg_formula
-  }
-  mod
 }
 
 #' 2018 vs. 2022 összehasonlító modellpár (egységesített exogén névtérrel)
@@ -317,10 +358,12 @@ fit_spatial_by_name <- function(model_name, reg_formula, data, listw) {
 #' @param topic_label Olvasható magyar témanév.
 #' @param out_base Kimeneti alapmappa (`Egyben/`).
 #' @param txt_prefix Kimeneti `.txt` fájlnév-előtag.
-#' @param primary_model Opcionálisan kényszerített modellnév (`NULL` = `res22$primary_name`).
+#' @param primary_model Opcionálisan kényszerített modellnév (`NULL` = `res22$primary_name`, `"per_year"` = évenkénti legjobb).
 #' @param rename_map_18 A 2018 -> 2022 exogén átnevezési térkép.
 #' @param impacts_R `spatialreg::impacts()` iterációszám spillover-modelleknél.
 #' @param seed Véletlenszám-mag.
+#' @param use_selected_exogen Ha TRUE, a 2018-as összevetés `res18$exogen_vars` változóit használja (eltérő változószettnél is).
+#' @param allow_different_primary Ha TRUE, 2018 és 2022 külön fő modellt is használhat (`res18$primary_name` vs `res22$primary_name`).
 #' @return Összehasonlító eredmény-lista (`aligned18`, `aligned22`, `impacts18_*`, `impacts22_*`, `out_dirs`).
 run_jaras_egyben_pair <- function(res18,
                                   res22,
@@ -336,45 +379,58 @@ run_jaras_egyben_pair <- function(res18,
                                     "GZDSZRV18" = "GZDSZRV21"
                                   ),
                                   impacts_R = 500,
-                                  seed = 2022) {
+                                  seed = 2022,
+                                  use_selected_exogen = FALSE,
+                                  allow_different_primary = FALSE) {
   options(scipen = 7)
   out_dirs <- init_output_dirs(out_base)
 
-  if (is.null(primary_model)) {
+  per_year_mode <- isTRUE(allow_different_primary) || identical(primary_model, "per_year")
+  if (is.null(primary_model) || identical(primary_model, "per_year")) {
     primary_model <- if (!is.null(res22)) res22$primary_name else res18$primary_name
   }
+  pm18 <- if (per_year_mode && !is.null(res18)) res18$primary_name else primary_model
+  pm22 <- if (per_year_mode && !is.null(res22)) res22$primary_name else primary_model
 
   # 2018-as modellek közös (2022-es) exogén oszlopnevekre igazítva
   aligned18 <- NULL
   imp18_raw <- NULL
   imp18_std <- NULL
   if (!is.null(res18)) {
+    exog18 <- if (isTRUE(use_selected_exogen)) res18$exogen_vars else names(rename_map_18)
+    matched_keys <- intersect(names(rename_map_18), exog18)
+    active_map18 <- if (length(matched_keys) > 0L) rename_map_18[matched_keys] else NULL
+
     prep18_raw <- prepare_regression_data(
       attr_dt       = res18$data,
       endogen_var   = res18$endogen_var,
-      exogen_vars   = names(rename_map_18),
-      rename_exogen = rename_map_18,
+      exogen_vars   = exog18,
+      rename_exogen = active_map18,
       standardize   = FALSE
     )
     prep18_std <- prepare_regression_data(
       attr_dt       = res18$data,
       endogen_var   = res18$endogen_var,
-      exogen_vars   = names(rename_map_18),
-      rename_exogen = rename_map_18,
+      exogen_vars   = exog18,
+      rename_exogen = active_map18,
       standardize   = TRUE
     )
     ols18_a <- stats::lm(prep18_raw$formula, data = prep18_raw$data)
     ols18_a$call$formula <- prep18_raw$formula
     ols18_as <- stats::lm(prep18_std$formula, data = prep18_std$data)
     ols18_as$call$formula <- prep18_std$formula
-    sp18_a  <- fit_spatial_by_name(primary_model, prep18_raw$formula, prep18_raw$data, res18$weights$listw)
-    sp18_as <- fit_spatial_by_name(primary_model, prep18_std$formula, prep18_std$data, res18$weights$listw)
+    sp18_a  <- fit_spatial_by_name(pm18, prep18_raw$formula, prep18_raw$data, res18$weights$listw)
+    sp18_as <- fit_spatial_by_name(pm18, prep18_std$formula, prep18_std$data, res18$weights$listw)
 
     aligned18 <- list(OLS = ols18_a, OLS_std = ols18_as)
-    aligned18[[primary_model]]                <- sp18_a
-    aligned18[[paste0(primary_model, "_std")]] <- sp18_as
+    aligned18[[pm18]]                <- sp18_a
+    aligned18[[paste0(pm18, "_std")]] <- sp18_as
+    aligned18$primary                <- sp18_a
+    aligned18$primary_std            <- sp18_as
+    aligned18$primary_name           <- pm18
+    aligned18$exogen                 <- prep18_raw$exogen
 
-    if (primary_model %in% c("SAR", "SDM", "SDEM", "SLX")) {
+    if (pm18 %in% c("SAR", "SDM", "SDEM", "SLX")) {
       set.seed(seed)
       imp18_raw <- spatialreg::impacts(sp18_a,  listw = res18$weights$listw, R = impacts_R)
       set.seed(seed)
@@ -387,67 +443,95 @@ run_jaras_egyben_pair <- function(res18,
   imp22_raw <- NULL
   imp22_std <- NULL
   if (!is.null(res22)) {
+    sp22_a <- if (identical(pm22, res22$primary_name)) {
+      res22$primary
+    } else {
+      res22$suite$models[[pm22]]
+    }
+    sp22_as <- if (identical(pm22, res22$primary_name)) {
+      res22$primary_std
+    } else {
+      prep22_std <- prepare_regression_data(res22$data, res22$endogen_var, res22$exogen_vars, standardize = TRUE)
+      fit_spatial_by_name(pm22, prep22_std$formula, prep22_std$data, res22$weights$listw)
+    }
     aligned22 <- list(OLS = res22$ols$model, OLS_std = res22$ols_std)
-    aligned22[[primary_model]]                <- res22$primary
-    aligned22[[paste0(primary_model, "_std")]] <- res22$primary_std
-    imp22_raw <- res22$impacts_raw
-    imp22_std <- res22$impacts_std
+    aligned22[[pm22]]                <- sp22_a
+    aligned22[[paste0(pm22, "_std")]] <- sp22_as
+    aligned22$primary                <- sp22_a
+    aligned22$primary_std            <- sp22_as
+    aligned22$primary_name           <- pm22
+    aligned22$exogen                 <- res22$exogen_vars
+
+    if (identical(pm22, res22$primary_name)) {
+      imp22_raw <- res22$impacts_raw
+      imp22_std <- res22$impacts_std
+    } else if (pm22 %in% c("SAR", "SDM", "SDEM", "SLX")) {
+      set.seed(seed)
+      imp22_raw <- spatialreg::impacts(sp22_a,  listw = res22$weights$listw, R = impacts_R)
+      set.seed(seed)
+      imp22_std <- spatialreg::impacts(sp22_as, listw = res22$weights$listw, R = impacts_R)
+    }
   }
+
+  model_tag <- if (identical(pm18, pm22)) pm18 else paste0(pm18, "_", pm22)
+  title_tag <- if (identical(pm18, pm22)) pm18 else paste0(pm18, " (2018) és ", pm22, " (2022)")
 
   # Összegzés .txt
   capture_to_txt(
-    file_path = file.path(out_dirs$txt, paste0("01_", txt_prefix, "_", primary_model, "_osszegzes.txt")),
-    title     = paste0(topic_label, " (Járás) – 2018 vs. 2022 OLS és ", primary_model, " modellek összehasonlítása"),
+    file_path = file.path(out_dirs$txt, paste0("01_", txt_prefix, "_", model_tag, "_osszegzes.txt")),
+    title     = paste0(topic_label, " (Járás) – 2018 vs. 2022 OLS és ", title_tag, " modellek összehasonlítása"),
     expr      = {
       if (!is.null(aligned18)) {
         cat("=== 2018-AS MODELLEK (", res18$endogen_var, ") ===\n", sep = "")
         cat("--- OLS18 (nyers) ---\n"); print(summary(aligned18$OLS))
         cat("\n--- OLS18 (standardizált) ---\n"); print(summary(aligned18$OLS_std))
-        cat("\n--- ", primary_model, "18 (nyers) ---\n", sep = "")
-        print(summary(aligned18[[primary_model]], Nagelkerke = TRUE))
-        cat("\n--- ", primary_model, "18 (standardizált) ---\n", sep = "")
-        print(summary(aligned18[[paste0(primary_model, "_std")]], Nagelkerke = TRUE))
+        cat("\n--- ", pm18, "18 (nyers) ---\n", sep = "")
+        print(summary(aligned18[[pm18]], Nagelkerke = TRUE))
+        cat("\n--- ", pm18, "18 (standardizált) ---\n", sep = "")
+        print(summary(aligned18[[paste0(pm18, "_std")]], Nagelkerke = TRUE))
       }
       if (!is.null(aligned22)) {
         cat("\n=== 2022-ES MODELLEK (", res22$endogen_var, ") ===\n", sep = "")
         cat("--- OLS22 (nyers) ---\n"); print(summary(aligned22$OLS))
         cat("\n--- OLS22 (standardizált) ---\n"); print(summary(aligned22$OLS_std))
-        cat("\n--- ", primary_model, "22 (nyers) ---\n", sep = "")
-        print(summary(aligned22[[primary_model]], Nagelkerke = TRUE))
-        cat("\n--- ", primary_model, "22 (standardizált) ---\n", sep = "")
-        print(summary(aligned22[[paste0(primary_model, "_std")]], Nagelkerke = TRUE))
+        cat("\n--- ", pm22, "22 (nyers) ---\n", sep = "")
+        print(summary(aligned22[[pm22]], Nagelkerke = TRUE))
+        cat("\n--- ", pm22, "22 (standardizált) ---\n", sep = "")
+        print(summary(aligned22[[paste0(pm22, "_std")]], Nagelkerke = TRUE))
       }
     }
   )
 
   # Diagnosztikai összevetés .txt
   capture_to_txt(
-    file_path = file.path(out_dirs$txt, paste0("02_", txt_prefix, "_", primary_model, "_diagnosztika.txt")),
-    title     = paste0(topic_label, " (Járás) – ", primary_model, " diagnosztikák összehasonlítása"),
+    file_path = file.path(out_dirs$txt, paste0("02_", txt_prefix, "_", model_tag, "_diagnosztika.txt")),
+    title     = paste0(topic_label, " (Járás) – ", title_tag, " diagnosztikák összehasonlítása"),
     expr      = {
       if (!is.null(res18)) {
-        cat("--- 2018 ", primary_model, " diagnosztikák ---\n", sep = "")
+        cat("--- 2018 ", pm18, " diagnosztikák ---\n", sep = "")
         print(res18$diagnostics$summary_df, row.names = FALSE)
         cat("\n")
       }
       if (!is.null(res22)) {
-        cat("--- 2022 ", primary_model, " diagnosztikák ---\n", sep = "")
+        cat("--- 2022 ", pm22, " diagnosztikák ---\n", sep = "")
         print(res22$diagnostics$summary_df, row.names = FALSE)
       }
     }
   )
 
   invisible(list(
-    primary_model = primary_model,
-    res18         = res18,
-    res22         = res22,
-    aligned18     = aligned18,
-    aligned22     = aligned22,
-    imp18_raw     = imp18_raw,
-    imp18_std     = imp18_std,
-    imp22_raw     = imp22_raw,
-    imp22_std     = imp22_std,
-    out_dirs      = out_dirs
+    primary_model    = primary_model,
+    primary_model_18 = pm18,
+    primary_model_22 = pm22,
+    res18            = res18,
+    res22            = res22,
+    aligned18        = aligned18,
+    aligned22        = aligned22,
+    imp18_raw        = imp18_raw,
+    imp18_std        = imp18_std,
+    imp22_raw        = imp22_raw,
+    imp22_std        = imp22_std,
+    out_dirs         = out_dirs
   ))
 }
 
