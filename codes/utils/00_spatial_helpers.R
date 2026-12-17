@@ -738,7 +738,7 @@ run_model_diagnostics <- function(model,
           ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", hjust = 0.5))
       }
 
-      p_obs <- build_value_map("observed_val", paste0(model_label, " – Tényleges (megfigyelt) értékek"))
+      p_obs <- build_value_map("observed_val", paste0(model_label, " – Tényleges eredmény"))
       p_fit <- build_value_map("fitted_val",   paste0(model_label, " – Becsült (illesztett) értékek"))
 
       path_obs <- file.path(plots_dir, paste0(file_prefix, "_megfigyelt_terkep.png"))

@@ -447,8 +447,8 @@ def build_all_data() -> dict[str, Any]:
             "diag_txt": "outputs/Részvétel/Jaras/Egyben/txt/02_Reszvetel_18_22_SEM_diagnosztika.txt",
             "lisa18_txt": "outputs/Részvétel/Jaras/LISA/txt/Reszvetel_2018_LISA_osszegzes.txt",
             "lisa22_txt": "outputs/Részvétel/Jaras/LISA/txt/Reszvetel_2022_LISA_osszegzes.txt",
-            "img_lisa18": "outputs/Részvétel/Jaras/LISA/plots/Reszvetel_2018_LISA_cluster_es_significance.png",
-            "img_lisa22": "outputs/Részvétel/Jaras/LISA/plots/Reszvetel_2022_LISA_cluster_es_significance.png",
+            "img_lisa18": "outputs/Részvétel/Jaras/LISA/plots/Reszvetel_2018_LISA_cluster_map.png",
+            "img_lisa22": "outputs/Részvétel/Jaras/LISA/plots/Reszvetel_2022_LISA_cluster_map.png",
             "pref": "SEM",
         },
         {
@@ -464,8 +464,8 @@ def build_all_data() -> dict[str, Any]:
             "diag_txt": "outputs/Fidesz/Jaras/Egyben/txt/02_Fidesz_18_22_SEM_diagnosztika.txt",
             "lisa18_txt": "outputs/Fidesz/Jaras/LISA/txt/Fidesz_2018_LISA_osszegzes.txt",
             "lisa22_txt": "outputs/Fidesz/Jaras/LISA/txt/Fidesz_2022_LISA_osszegzes.txt",
-            "img_lisa18": "outputs/Fidesz/Jaras/LISA/plots/Fidesz_2018_LISA_cluster_es_significance.png",
-            "img_lisa22": "outputs/Fidesz/Jaras/LISA/plots/Fidesz_2022_LISA_cluster_es_significance.png",
+            "img_lisa18": "outputs/Fidesz/Jaras/LISA/plots/Fidesz_2018_LISA_cluster_map.png",
+            "img_lisa22": "outputs/Fidesz/Jaras/LISA/plots/Fidesz_2022_LISA_cluster_map.png",
             "pref": "SEM",
         },
         {
@@ -481,8 +481,8 @@ def build_all_data() -> dict[str, Any]:
             "diag_txt": "outputs/Ellenzek/Jaras/Egyben/txt/02_Ellenzek_18_22_SEM_diagnosztika.txt",
             "lisa18_txt": "outputs/Ellenzek/Jaras/LISA/txt/Ellenzek_2018_LISA_osszegzes.txt",
             "lisa22_txt": "outputs/Ellenzek/Jaras/LISA/txt/Ellenzek_2022_LISA_osszegzes.txt",
-            "img_lisa18": "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2018_LISA_cluster_es_significance.png",
-            "img_lisa22": "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2022_LISA_cluster_es_significance.png",
+            "img_lisa18": "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2018_LISA_cluster_map.png",
+            "img_lisa22": "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2022_LISA_cluster_map.png",
             "pref": "SEM",
         },
         {
@@ -498,8 +498,8 @@ def build_all_data() -> dict[str, Any]:
             "diag_txt": "outputs/MiHazank-Jobbik/Jaras/Egyben/txt/02_MiHazank_Jobbik_18_22_SAR_diagnosztika.txt",
             "lisa18_txt": "outputs/MiHazank-Jobbik/Jaras/LISA/txt/Jobbik_2018_LISA_osszegzes.txt",
             "lisa22_txt": "outputs/MiHazank-Jobbik/Jaras/LISA/txt/MiHazank_2022_LISA_osszegzes.txt",
-            "img_lisa18": "outputs/MiHazank-Jobbik/Jaras/LISA/plots/Jobbik_2018_LISA_cluster_es_significance.png",
-            "img_lisa22": "outputs/MiHazank-Jobbik/Jaras/LISA/plots/MiHazank_2022_LISA_cluster_es_significance.png",
+            "img_lisa18": "outputs/MiHazank-Jobbik/Jaras/LISA/plots/Jobbik_2018_LISA_cluster_map.png",
+            "img_lisa22": "outputs/MiHazank-Jobbik/Jaras/LISA/plots/MiHazank_2022_LISA_cluster_map.png",
             "pref": "SAR",
         },
     ]
@@ -524,9 +524,7 @@ def build_all_data() -> dict[str, Any]:
                 "lisa18": encode_image_b64(PROJECT_ROOT / td["img_lisa18"]),
                 "lisa22": encode_image_b64(PROJECT_ROOT / td["img_lisa22"]),
                 "obs18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_megfigyelt_terkep.png"),
-                "fit18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_illesztett_terkep.png"),
                 "obs22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_megfigyelt_terkep.png"),
-                "fit22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_illesztett_terkep.png"),
                 "qq18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_qq_plot.png"),
                 "res18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_reziduum_terkep.png"),
                 "qq22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_qq_plot.png"),
@@ -544,7 +542,7 @@ def build_all_data() -> dict[str, Any]:
         "diag": parse_diagnostics_txt(PROJECT_ROOT / "outputs/Ellenzek/Jaras/Egyben/txt/02_Ellenzek_NoJobbik_18_22_SEM_diagnosztika.txt"),
         "lisa_nj": parse_lisa_summary(PROJECT_ROOT / "outputs/Ellenzek/Jaras/LISA/txt/Ellenzek_2018_NoJobbik_LISA_osszegzes.txt"),
         "img_lisa_nj": encode_image_b64(
-            PROJECT_ROOT / "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2018_NoJobbik_LISA_cluster_es_significance.png"
+            PROJECT_ROOT / "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2018_NoJobbik_LISA_cluster_map.png"
         ),
     }
 
@@ -728,7 +726,7 @@ def render_reg_table(
           {''.join(ftrs)}
         </tbody>
       </table>
-      <p class="table-note">Szignifikancia: <code>*p&lt;0,05; **p&lt;0,01; ***p&lt;0,001</code>. Az együtthatók és statisztikák közvetlenül a frissített R/stargazer kimenetekből származnak.</p>
+      <p class="table-note">Szignifikancia: <code>*p&lt;0,05; **p&lt;0,01; ***p&lt;0,001</code>. Az együtthatók és illeszkedési mutatók közvetlenül a becsült modellekből származnak.</p>
     </div>"""
 
 
@@ -770,7 +768,7 @@ def render_impacts_table(rows: list[dict[str, str]], is_std: bool) -> str:
         </thead>
         <tbody>{''.join(trs)}</tbody>
       </table>
-      <p class="table-note">Számítva: <code>spatialreg::impacts(..., R = 500)</code> szimulációs p-értékekkel (<code>*p&lt;0,05; **p&lt;0,01; ***p&lt;0,001</code>).</p>
+      <p class="table-note">Szimulációs p-értékek alapján számítva (<code>*p&lt;0,05; **p&lt;0,01; ***p&lt;0,001</code>).</p>
     </div>"""
 
 
@@ -868,8 +866,8 @@ def render_topic_section(
     imgs = t["imgs"]
 
     lisa_tabs = [
-        ("2018 LISA", f"lisa-{k}-18", imgs["lisa18"], f"{t['short']} 2018 – LISA klaszter- és szignifikancia-térkép", render_lisa_strip(t["lisa18"], "2018")),
-        ("2022 LISA", f"lisa-{k}-22", imgs["lisa22"], f"{t['short']} 2022 – LISA klaszter- és szignifikancia-térkép", render_lisa_strip(t["lisa22"], "2022")),
+        ("2018 LISA", f"lisa-{k}-18", imgs["lisa18"], f"{t['short']} 2018 – LISA klasztertérkép", render_lisa_strip(t["lisa18"], "2018")),
+        ("2022 LISA", f"lisa-{k}-22", imgs["lisa22"], f"{t['short']} 2022 – LISA klasztertérkép", render_lisa_strip(t["lisa22"], "2022")),
     ]
 
     lisa_btns = "".join(
@@ -904,54 +902,37 @@ def render_topic_section(
         {narrative_html}
       </div>
 
-      <h3>LISA (Local Moran's I) térbeli klaszterek (9 999 permutáció)</h3>
+      <h3>LISA (Local Moran's I) térbeli klaszterek</h3>
       <div class="tab-group">
         <div class="tab-bar">{lisa_btns}</div>
         {lisa_panels}
       </div>
 
-      <h3>Multikollinearitás és Rao's Score (LM) térbeli dependencia tesztek</h3>
-      {render_rs_col_table(t)}
+      <h3>AIC–BIC táblázat</h3>
+      {render_ic_table(t['ic_rows'], win)}
 
-      <h3>6-modelles AIC / BIC összehasonlítás és a nyertes {win} regressziós együtthatói</h3>
-      <div class="sub-grid-vertical">
-        {render_ic_table(t['ic_rows'], win)}
-        {render_reg_table(t['reg'], win, t['param_label'], col18_lbl, col22_lbl)}
-      </div>
+      <h3>Regressziós modell együtthatói</h3>
+      {render_reg_table(t['reg'], win, t['param_label'], col18_lbl, col22_lbl)}
 
       {extra_html}
 
-      <h3>Térképes illeszkedés és reziduális diagnosztika ({win})</h3>
+      <h3>Térképes eredmények és reziduális diagnosztika ({win})</h3>
       <div class="tab-group">
         <div class="tab-bar">
-          <button class="tab-btn active" onclick="switchTab(this, 'map-{k}-22')">2022 Megfigyelt vs. Illesztett</button>
-          <button class="tab-btn" onclick="switchTab(this, 'map-{k}-18')">2018 Megfigyelt vs. Illesztett</button>
+          <button class="tab-btn active" onclick="switchTab(this, 'map-{k}-obs')">Tényleges eredmények (2018 vs. 2022)</button>
           <button class="tab-btn" onclick="switchTab(this, 'diag-{k}-22')">2022 Reziduum &amp; Q–Q</button>
           <button class="tab-btn" onclick="switchTab(this, 'diag-{k}-18')">2018 Reziduum &amp; Q–Q</button>
         </div>
 
-        <div id="map-{k}-22" class="tab-panel active">
+        <div id="map-{k}-obs" class="tab-panel active">
           <div class="fig-grid-2">
             <figure class="fig-card">
-              <img id="img-{k}-obs22" src="{imgs['obs22']}" alt="{t['short']} 2022 megfigyelt" loading="lazy" onclick="openLightbox('img-{k}-obs22', '{t['short']} 2022 – Megfigyelt értékek (%)')">
-              <figcaption>2022 Megfigyelt értékek (%) <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
+              <img id="img-{k}-obs18" src="{imgs['obs18']}" alt="{t['short']} 2018 tényleges eredmény" loading="lazy" onclick="openLightbox('img-{k}-obs18', '{t['short']} 2018 – Tényleges eredmény (%)')">
+              <figcaption>2018 – Tényleges eredmény (%) <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
             </figure>
             <figure class="fig-card">
-              <img id="img-{k}-fit22" src="{imgs['fit22']}" alt="{t['short']} 2022 illesztett" loading="lazy" onclick="openLightbox('img-{k}-fit22', '{t['short']} 2022 – {win} illesztett értékek (%)')">
-              <figcaption>2022 Illesztett ({win}) értékek (%) <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div id="map-{k}-18" class="tab-panel">
-          <div class="fig-grid-2">
-            <figure class="fig-card">
-              <img id="img-{k}-obs18" src="{imgs['obs18']}" alt="{t['short']} 2018 megfigyelt" loading="lazy" onclick="openLightbox('img-{k}-obs18', '{t['short']} 2018 – Megfigyelt értékek (%)')">
-              <figcaption>2018 Megfigyelt értékek (%) <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-            </figure>
-            <figure class="fig-card">
-              <img id="img-{k}-fit18" src="{imgs['fit18']}" alt="{t['short']} 2018 illesztett" loading="lazy" onclick="openLightbox('img-{k}-fit18', '{t['short']} 2018 – {win} illesztett értékek (%)')">
-              <figcaption>2018 Illesztett ({win}) értékek (%) <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
+              <img id="img-{k}-obs22" src="{imgs['obs22']}" alt="{t['short']} 2022 tényleges eredmény" loading="lazy" onclick="openLightbox('img-{k}-obs22', '{t['short']} 2022 – Tényleges eredmény (%)')">
+              <figcaption>2022 – Tényleges eredmény (%) <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
             </figure>
           </div>
         </div>
@@ -1024,8 +1005,8 @@ def build_html(data: dict[str, Any]) -> str:
     nj_lisa = ell_nj["lisa_nj"]
     ell_extra = f"""
       <div class="callout-card">
-        <h3>Kontrollvizsgálat: 2018-as ellenzéki összefogás a Jobbik nélkül (<code>OSSZF_JOBB</code> vs. 2022)</h3>
-        <p>Az OTDK-dolgozat egyik kulcskérdése, hogy a 2022-es hatpárti <em>Egységben Magyarországért</em> listája miért szerepelt mintegy 700 ezer szavazattal gyengébben a 2018-as külön induló pártok összegeznél. Ha a 2018-as baloldali-liberális-zöld pártok (MSZP–Párbeszéd + DK + LMP + Momentum + Együtt) eredményét a Jobbik nélkül összegezzük, a 2018-as térbeli eloszlás és a <code>SEM</code> paraméterek rendkívül közel kerülnek a 2022-es valósághoz (<code>Nagelkerke R² = {sg_val(ell_nj, 'Nagelkerke R2', 0)}</code>, <code>λ = {sg_val(ell_nj, 'Lambda', 0)}</code>; 2018 Jobbik nélkül globális Moran's I = <strong>{fmt_num_hu(nj_lisa['moran_i'], 3)}</strong> vs. 2022: <strong>{fmt_num_hu(ell['lisa22']['moran_i'], 3)}</strong>).</p>
+        <h3>Kontrollvizsgálat: 2018-as ellenzéki összefogás a Jobbik nélkül (vs. 2022)</h3>
+        <p>Az OTDK dolgozat egyik kulcskérdése, hogy a 2022-es hatpárti <em>Egységben Magyarországért</em> listája miért szerepelt mintegy 700 ezer szavazattal gyengébben a 2018-as külön induló pártok összegénél. Ha a 2018-as baloldali-liberális-zöld pártok (MSZP–Párbeszéd + DK + LMP + Momentum + Együtt) eredményét a Jobbik nélkül összegezzük, a 2018-as térbeli eloszlás és a <code>SEM</code> paraméterek rendkívül közel kerülnek a 2022-es valósághoz (<code>Nagelkerke R² = {sg_val(ell_nj, 'Nagelkerke R2', 0)}</code>, <code>λ = {sg_val(ell_nj, 'Lambda', 0)}</code>; 2018 Jobbik nélkül globális Moran's I = <strong>{fmt_num_hu(nj_lisa['moran_i'], 3)}</strong> vs. 2022: <strong>{fmt_num_hu(ell['lisa22']['moran_i'], 3)}</strong>).</p>
         <div class="tab-group">
           <div class="tab-bar">
             <button class="tab-btn active" onclick="switchTab(this, 'nj-reg-tab')">NoJobbik Regressziós tábla</button>
@@ -1042,8 +1023,8 @@ def build_html(data: dict[str, Any]) -> str:
           <div id="nj-lisa-tab" class="tab-panel">
             {render_lisa_strip(nj_lisa, '2018 Jobbik nélkül')}
             <figure class="fig-card">
-              <img id="img-ell-nj-lisa" src="{ell_nj['img_lisa_nj']}" alt="2018 Jobbik nélkül LISA" loading="lazy" onclick="openLightbox('img-ell-nj-lisa', 'Ellenzék 2018 (Jobbik nélkül) – LISA klaszter- és szignifikancia-térkép')">
-              <figcaption>Ellenzék 2018 (Jobbik nélkül) – LISA klaszter- és szignifikancia-térkép <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
+              <img id="img-ell-nj-lisa" src="{ell_nj['img_lisa_nj']}" alt="2018 Jobbik nélkül LISA" loading="lazy" onclick="openLightbox('img-ell-nj-lisa', 'Ellenzék 2018 (Jobbik nélkül) – LISA klasztertérkép')">
+              <figcaption>Ellenzék 2018 (Jobbik nélkül) – LISA klasztertérkép <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
             </figure>
           </div>
         </div>
@@ -1052,7 +1033,7 @@ def build_html(data: dict[str, Any]) -> str:
     # Mi Hazánk SAR impacts() extra szekcióblokk
     mhz_extra = f"""
       <div class="callout-card">
-        <h3>SAR Spillover hatáselemzés: Direkt, Indirekt és Totál hatások (<code>spatialreg::impacts()</code>)</h3>
+        <h3>SAR Spillover hatáselemzés: Direkt, Indirekt és Totál hatások</h3>
         <p>Mivel a <code>SAR</code> modell tartalmazza a szomszédos járások függő változóját (\\(\\rho W y\\)), a regressziós \\(\\hat{{\\beta}}\\) együtthatók önmagukban nem értelmezhetők teljes parciális hatásként. A <strong>direkt hatás</strong> a saját járáson belüli (visszacsatolásokkal korrigált) hatást, az <strong>indirekt (spillover) hatás</strong> a szomszédos járásokból átszűrődő multiplikátor-hatást mutatja: mind 2018-ban (Jobbik, \\(\\rho = {sg_val(mhz, 'Rho', 0)}\\)), mind 2022-ben (Mi Hazánk, \\(\\rho = {sg_val(mhz, 'Rho', 2)}\\)) a szomszédsági továbbgyűrűzés több mint kétszerese a közvetlen hatásnak.</p>
         <div class="tab-group">
           <div class="tab-bar">
@@ -1274,7 +1255,7 @@ def build_html(data: dict[str, Any]) -> str:
       transform: translateY(-1px);
     }}
 
-    /* Layout with Sticky TOC Sidebar */
+    /* Layout with Sticky Collapsible TOC Sidebar */
     .page-shell {{
       max-width: 1460px;
       margin: 1.8rem auto 3.5rem;
@@ -1283,6 +1264,14 @@ def build_html(data: dict[str, Any]) -> str:
       grid-template-columns: 265px minmax(0, 1fr);
       gap: 1.75rem;
       align-items: start;
+      transition: max-width var(--transition);
+    }}
+    .page-shell.toc-collapsed {{
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 1180px;
+    }}
+    .page-shell.toc-collapsed .toc-sidebar {{
+      display: none;
     }}
     .toc-sidebar {{
       position: sticky;
@@ -1296,14 +1285,20 @@ def build_html(data: dict[str, Any]) -> str:
       max-height: calc(100vh - var(--nav-height) - 2.5rem);
       overflow-y: auto;
     }}
+    .toc-head {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      padding-left: 0.5rem;
+    }}
     .toc-title {{
       font-family: 'Outfit', sans-serif;
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
-      margin-bottom: 0.75rem;
-      padding-left: 0.5rem;
+      margin-bottom: 0;
     }}
     .toc-list {{ list-style: none; display: flex; flex-direction: column; gap: 3px; }}
     .toc-link {{
@@ -1460,12 +1455,27 @@ def build_html(data: dict[str, Any]) -> str:
     }}
     .data-table thead th:first-child {{ text-align: left; }}
     .data-table tbody tr:hover {{ background: var(--bg-glass-hover); }}
-    .data-table td.num {{ text-align: right; font-family: 'Fira Code', monospace; font-size: 0.81rem; }}
+    .data-table td.num {{
+      text-align: right;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.81rem;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }}
     .data-table td.center {{ text-align: center; }}
     .data-table tr.winner-row {{ background: rgba(0, 212, 255, 0.11); }}
     .data-table tr.summary-row {{ background: rgba(124, 58, 237, 0.09); border-top: 1px solid var(--border-glow); }}
     .spatial-th, .spatial-col {{ background: rgba(0, 212, 255, 0.06); }}
-    .sig-star {{ color: var(--accent-amber); font-weight: 700; margin-left: 2px; }}
+    .sig-star {{
+      color: var(--accent-amber);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
+      margin-left: 3px;
+      letter-spacing: 0.02em;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      vertical-align: baseline;
+    }}
     .table-note {{ font-size: 0.77rem; color: var(--text-muted); padding: 0.55rem 0.75rem; margin: 0; }}
     th.sortable {{ cursor: pointer; user-select: none; }}
     th.sortable:hover {{ color: var(--accent-cyan); }}
@@ -1553,7 +1563,7 @@ def build_html(data: dict[str, Any]) -> str:
     }}
 
     /* Cards Grid (Hypotheses / Formulas) */
-    .cards-grid-2 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 0.8rem 0; }}
+    .cards-grid-2 {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0.8rem 0; }}
     .mini-card {{
       background: var(--bg-glass); border: 1px solid var(--border-glass);
       border-radius: 14px; padding: 1rem 1.1rem;
@@ -1603,7 +1613,7 @@ def build_html(data: dict[str, Any]) -> str:
       .sim-layout {{ grid-template-columns: 1fr; }}
     }}
     @media (max-width: 720px) {{
-      .fig-grid-2, .sim-cards {{ grid-template-columns: 1fr; }}
+      .fig-grid-2, .sim-cards, .cards-grid-2 {{ grid-template-columns: 1fr; }}
     }}
   </style>
 </head>
@@ -1626,6 +1636,7 @@ def build_html(data: dict[str, Any]) -> str:
       </div>
     </a>
     <div class="nav-actions">
+      <button class="nav-btn" onclick="toggleToc()" id="tocToggleBtn" title="Tartalomjegyzék megnyitása vagy bezárása">☰ Tartalomjegyzék</button>
       <a href="https://kovacsimi.github.io/" class="nav-btn">🏠 Főoldal</a>
       <a href="https://github.com/KovacsImi/Hungarian-election-2022" target="_blank" rel="noopener noreferrer" class="nav-btn">GitHub Repo</a>
       <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn"><span id="themeIcon">☀️</span> <span id="themeLabel">Világos</span></button>
@@ -1633,10 +1644,13 @@ def build_html(data: dict[str, Any]) -> str:
     </div>
   </nav>
 
-  <div class="page-shell">
+  <div class="page-shell toc-collapsed" id="pageShell">
     <!-- SIDEBAR TOC -->
     <aside class="toc-sidebar" aria-label="Tartalomjegyzék">
-      <div class="toc-title">Tartalomjegyzék</div>
+      <div class="toc-head">
+        <div class="toc-title">Tartalomjegyzék</div>
+        <button class="nav-btn" style="padding: 0.2rem 0.55rem; font-size: 0.76rem;" onclick="toggleToc()" title="Tartalomjegyzék bezárása">✕</button>
+      </div>
       <ul class="toc-list">
         <li><a class="toc-link active" href="#sec-hero">Áttekintés &amp; KPI-k</a></li>
         <li><a class="toc-link" href="#sec-interactive">2. Interaktív eszközök</a></li>
@@ -1663,14 +1677,14 @@ def build_html(data: dict[str, Any]) -> str:
           A választói magatartás <span class="gradient-text">térbeli mintázatai</span> a 2018-as és 2022-es országgyűlési választáson
         </h1>
         <p>
-          Magyarország <strong>{queen['n']} járásának</strong> ökonometriai és választásföldrajzi összehasonlító elemzése a <code>valasztas.hu</code> és a KSH/TeIR adatai alapján. A dolgozat az eredeti, egységes 5 exogén változós modellspecifikációt alkalmazza mind a négy politikai dimenzióra (<code>Részvétel</code>, <code>Fidesz–KDNP</code>, <code>Ellenzék</code>, <code>Jobbik vs. Mi Hazánk</code>), <code>OLS</code>, <code>SLX</code>, <code>SAR</code>, <code>SEM</code>, <code>SDEM</code>, <code>SDM</code> és <code>Local Moran's I</code> módszerekkel.
+          Magyarország <strong>{queen['n']} járásának</strong> ökonometriai és választásföldrajzi összehasonlító elemzése a Nemzeti Választási Iroda (valasztas.hu) és a KSH/TeIR adatai alapján. A dolgozat az eredeti, egységes 5 exogén változós modellspecifikációt alkalmazza mind a négy politikai dimenzióra (Részvétel, Fidesz–KDNP, Ellenzék, Jobbik vs. Mi Hazánk), az egyszerű lineáris regressziótól a térbeli ökonometriai modelleken át a lokális autokorreláció vizsgálatáig.
         </p>
         <div class="hero-tags">
-          <span class="tag">R 4.6+ &bull; sf / spdep / spatialreg</span>
+          <span class="tag">Térbeli ökonometria</span>
           <span class="tag">N = {queen['n']} járás (0 sziget)</span>
           <span class="tag">Queen W ({queen['links']} kapcsolat, átl. {fmt_num_hu(queen['avg'], 2)})</span>
-          <span class="tag">Rao's Score (lm.RStests) + AIC/BIC</span>
-          <span class="tag">9 999 LISA permutáció (α = 0,05)</span>
+          <span class="tag">Rao's Score tesztek + AIC/BIC</span>
+          <span class="tag">Local Moran's I (LISA, α = 0,05)</span>
         </div>
 
         <div class="kpi-grid">
@@ -1708,7 +1722,7 @@ def build_html(data: dict[str, Any]) -> str:
           <span class="section-num">2</span>
           <div>
             <h2>Interaktív eszközök: Választási Szimulátor &amp; Járási Adatfelfedező</h2>
-            <p class="section-sub">Valós <code>jaras.dbf</code> (N = 197) adatokra és a becsült térbeli modellek együtthatóira épülő interaktív felület</p>
+            <p class="section-sub">Valós járási (N = 197) adatokra és a becsült térbeli modellek együtthatóira épülő interaktív felület</p>
           </div>
         </div>
 
@@ -1817,7 +1831,7 @@ def build_html(data: dict[str, Any]) -> str:
           <span class="section-num">3</span>
           <div>
             <h2>Vezetői összefoglaló, kutatási kérdések és hipotézisek</h2>
-            <p class="section-sub">Az OTDK-dolgozat elméleti feltevései összevetve a modernizált, újrafuttatott modellekkel</p>
+            <p class="section-sub">Az OTDK dolgozat elméleti feltevései összevetve az újrafuttatott modellekkel</p>
           </div>
         </div>
         <p>A kutatás három fő kérdésre keresi a választ: (1) mely társadalmi-gazdasági törésvonalak mentén tagolódik az egyes pártok és a részvétel területi támogatottsága; (2) milyen objektív kistérségi mutatókkal ragadható meg ez a térbeli mintázat; valamint (3) melyik a legerősebb törésvonal a pártszimpátia hátterében 2018 és 2022 között. Mindkét választáson az <strong>1 főre jutó SZJA-adóalap</strong> és a vele összefüggő gazdasági-képzettségi tengely bizonyult a legmeghatározóbbnak.</p>
@@ -1850,7 +1864,7 @@ def build_html(data: dict[str, Any]) -> str:
             <p class="section-sub">Politikai törésvonalak, társas befolyásolás, Queen W súlymátrix és 6 térbeli modell specifikációja</p>
           </div>
         </div>
-        <p>A klasszikus Lipset–Rokkan-féle törésvonal-elmélet és az újabb térbeli választásföldrajzi kutatások (pl. Scala–Johnson urban–rural kontinuum, társas interakciós és kontextuseffektusok) szerint az egyéni döntések térben autokorrelált társadalmi közegben születnek. A tisztán területi aggregált adatok vizsgálatánál az OTDK-elemzés a települési szintet (<code>N = 3 177</code>, sérülő reziduum-normalitás az aprófalvas szórás miatt) elvetette a fő elemzésben, és a <strong>197 magyar járásra</strong> épített robusztus, egységes 5-változós specifikációt.</p>
+        <p>A klasszikus Lipset–Rokkan-féle törésvonal-elmélet és az újabb térbeli választásföldrajzi kutatások (pl. Scala–Johnson urban–rural kontinuum, társas interakciós és kontextuseffektusok) szerint az egyéni döntések térben autokorrelált társadalmi közegben születnek. A tisztán területi aggregált adatok vizsgálatánál az OTDK dolgozatban a települési szint (N = 3 177, sérülő reziduum-normalitás az aprófalvas szórás miatt) elvetésre került a fő elemzésben, és a <strong>197 magyar járásra</strong> épült robusztus, egységes 5-változós specifikáció.</p>
 
         <h3>Adatok leíró statisztikái (N = 197 járás, 2018 vs. 2022)</h3>
         <div class="table-wrap">
@@ -1872,7 +1886,7 @@ def build_html(data: dict[str, Any]) -> str:
         </div>
 
         <h3>Térbeli modellek és ökonometriai specifikáció</h3>
-        <p>A szomszédsági struktúrát sorstandardizált <strong>Queen típusú folytonossági súlymátrix</strong> (\\(W\\)) rögzíti (197 régió, 1 080 nem zéró kapcsolat, átlagosan 5,48 szomszéd, 0 sziget). A modellezési folyamat minden témánál az <code>OLS</code> alapbecslésből indul, ellenőrzi a multikollinearitást (<code>VIF</code>, <code>KMO</code>, Condition Index), majd a <code>spdep::lm.RStests()</code> Rao-tesztek és a teljes hatos modellcsalád (<code>OLS</code>, <code>SLX</code>, <code>SAR</code>, <code>SEM</code>, <code>SDEM</code>, <code>SDM</code>) <code>AIC/BIC</code> értékei alapján választja ki az optimális modellt:</p>
+        <p>A szomszédsági struktúrát sorstandardizált <strong>Queen típusú folytonossági súlymátrix</strong> (\\(W\\)) rögzíti (197 régió, 1 080 nem zéró kapcsolat, átlagosan 5,48 szomszéd, 0 sziget). A modellezési folyamat minden témánál az <code>OLS</code> alapbecslésből indul, ellenőrzi a multikollinearitást (<code>VIF</code>, <code>KMO</code>, Condition Index), majd a Rao-féle score (LM) térbeli dependencia tesztek és az egyszerű lineáris regresszió és a térbeli modellcsalád <code>AIC/BIC</code> értékei alapján választja ki az optimális modellt:</p>
         <div class="cards-grid-2">
           <div class="formula-box">
             <strong>SAR (Spatial Autoregressive / Lag):</strong>
@@ -1989,6 +2003,14 @@ def build_html(data: dict[str, Any]) -> str:
 
   <script>
     const REPORT_DATA = {js_data_json};
+
+    // --- Tartalomjegyzék (TOC) nyitása/zárása ---
+    function toggleToc() {{
+      const shell = document.getElementById('pageShell');
+      const btn = document.getElementById('tocToggleBtn');
+      const collapsed = shell.classList.toggle('toc-collapsed');
+      if (btn) btn.textContent = collapsed ? '☰ Tartalomjegyzék' : '✕ Tartalomjegyzék';
+    }}
 
     // --- Témaváltás ---
     function toggleTheme() {{
@@ -2125,7 +2147,7 @@ def build_html(data: dict[str, Any]) -> str:
       showAllRows = !showAllRows;
       const b = document.getElementById('showAllBtn');
       b.classList.toggle('active', showAllRows);
-      b.textContent = showAllRows ? 'Csak top 20 sor' : 'Mind a 197 sor';
+      b.textContent = showAllRows ? 'Csak top 10 sor' : 'Mind a 197 sor';
       renderDistrictTable();
     }}
 
@@ -2179,7 +2201,7 @@ def build_html(data: dict[str, Any]) -> str:
       }});
 
       const total = rows.length;
-      const shown = showAllRows ? rows : rows.slice(0, 20);
+      const shown = showAllRows ? rows : rows.slice(0, 10);
       const tbody = document.getElementById('distTableBody');
       tbody.innerHTML = shown.map(d => {{
         const dStr = (d.delta >= 0 ? '+' : '') + d.delta.toFixed(2).replace('.', ',');
@@ -2237,16 +2259,14 @@ def main() -> None:
                     "lisa18": encode_image_b64(PROJECT_ROOT / td["img_lisa18"], max_width=1050, quality=72),
                     "lisa22": encode_image_b64(PROJECT_ROOT / td["img_lisa22"], max_width=1050, quality=72),
                     "obs18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_megfigyelt_terkep.png", max_width=1050, quality=72),
-                    "fit18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_illesztett_terkep.png", max_width=1050, quality=72),
                     "obs22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_megfigyelt_terkep.png", max_width=1050, quality=72),
-                    "fit22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_illesztett_terkep.png", max_width=1050, quality=72),
                     "qq18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_qq_plot.png", max_width=1050, quality=72),
                     "res18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_reziduum_terkep.png", max_width=1050, quality=72),
                     "qq22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_qq_plot.png", max_width=1050, quality=72),
                     "res22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_reziduum_terkep.png", max_width=1050, quality=72),
                 }
         data["topics"]["ellenzek_nj"]["img_lisa_nj"] = encode_image_b64(
-            PROJECT_ROOT / "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2018_NoJobbik_LISA_cluster_es_significance.png",
+            PROJECT_ROOT / "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2018_NoJobbik_LISA_cluster_map.png",
             max_width=1050,
             quality=72,
         )
