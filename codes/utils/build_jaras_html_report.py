@@ -688,10 +688,10 @@ def render_reg_table(
 
     footer_specs = [
         ("Nagelkerke R²", nk_row),
-        (f"Térbeli paraméter ({param_label})", par_row),
-        ("R²", r2_row),
-        ("Korrigált R² (Adj. R²)", ar2_row),
     ]
+    if param_label != "Rho":
+        footer_specs.append((f"Térbeli paraméter ({param_label})", par_row))
+    footer_specs.append(("Korrigált R² (Adj. R²)", ar2_row))
     ftrs = []
     for lbl, arr in footer_specs:
         tds = [f"<td><strong>{lbl}</strong></td>"]
@@ -845,10 +845,10 @@ def render_lisa_strip(lisa: dict[str, Any], label: str) -> str:
     <div class="lisa-strip">
       <div class="lisa-stat"><span>{label} Globális Moran's I:</span> <strong>{fmt_num_hu(lisa['moran_i'], 3)}</strong> (Z = {fmt_num_hu(lisa['z'], 2)}, p {html.escape(lisa['p_str'])})</div>
       <div class="lisa-pills">
-        <span class="lisa-pill hh">High-High: {lisa['hh']}</span>
-        <span class="lisa-pill ll">Low-Low: {lisa['ll']}</span>
-        <span class="lisa-pill lh">Low-High: {lisa['lh']}</span>
-        <span class="lisa-pill hl">High-Low: {lisa['hl']}</span>
+        <span class="lisa-pill hh">HH: {lisa['hh']}</span>
+        <span class="lisa-pill ll">LL: {lisa['ll']}</span>
+        <span class="lisa-pill lh">LH: {lisa['lh']}</span>
+        <span class="lisa-pill hl">HL: {lisa['hl']}</span>
         <span class="lisa-pill ns">Nem szign.: {lisa['ns']}</span>
       </div>
     </div>"""
@@ -865,25 +865,25 @@ def render_topic_section(
     win = t["winner"]
     imgs = t["imgs"]
 
-    lisa_tabs = [
-        ("2018 LISA", f"lisa-{k}-18", imgs["lisa18"], f"{t['short']} 2018 – LISA klasztertérkép", render_lisa_strip(t["lisa18"], "2018")),
-        ("2022 LISA", f"lisa-{k}-22", imgs["lisa22"], f"{t['short']} 2022 – LISA klasztertérkép", render_lisa_strip(t["lisa22"], "2022")),
-    ]
-
-    lisa_btns = "".join(
-        f'<button class="tab-btn{" active" if idx == 0 else ""}" onclick="switchTab(this, \'{tid}\')">{lbl}</button>'
-        for idx, (lbl, tid, _, _, _) in enumerate(lisa_tabs)
-    )
-    lisa_panels = "".join(
-        f"""<div id="{tid}" class="tab-panel{" active" if idx == 0 else ""}">
-          {strip}
+    lisa_cap18 = f"{t['short']} 2018 – LISA klasztertérkép"
+    lisa_cap22 = f"{t['short']} 2022 – LISA klasztertérkép"
+    lisa_grid_html = f"""
+      <div class="fig-grid-2">
+        <div class="lisa-col">
+          {render_lisa_strip(t["lisa18"], "2018")}
           <figure class="fig-card">
-            <img id="img-{tid}" src="{src}" alt="{html.escape(cap)}" loading="lazy" onclick="openLightbox('img-{tid}', '{html.escape(cap)}')">
-            <figcaption>{html.escape(cap)} <span class="zoom-hint">🔍 Kattints a nagyításhoz</span></figcaption>
+            <img id="img-lisa-{k}-18" src="{imgs['lisa18']}" alt="{html.escape(lisa_cap18)}" loading="lazy" onclick="openLightbox('img-lisa-{k}-18', '{html.escape(lisa_cap18)}')">
+            <figcaption>{html.escape(lisa_cap18)} <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
           </figure>
-        </div>"""
-        for idx, (_, tid, src, cap, strip) in enumerate(lisa_tabs)
-    )
+        </div>
+        <div class="lisa-col">
+          {render_lisa_strip(t["lisa22"], "2022")}
+          <figure class="fig-card">
+            <img id="img-lisa-{k}-22" src="{imgs['lisa22']}" alt="{html.escape(lisa_cap22)}" loading="lazy" onclick="openLightbox('img-lisa-{k}-22', '{html.escape(lisa_cap22)}')">
+            <figcaption>{html.escape(lisa_cap22)} <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
+          </figure>
+        </div>
+      </div>"""
 
     col18_lbl = f"{t['short']} 2018" if k != "mihazank" else "Jobbik 2018"
     col22_lbl = f"{t['short']} 2022" if k != "mihazank" else "Mi Hazánk 2022"
@@ -902,11 +902,8 @@ def render_topic_section(
         {narrative_html}
       </div>
 
-      <h3>LISA (Local Moran's I) térbeli klaszterek</h3>
-      <div class="tab-group">
-        <div class="tab-bar">{lisa_btns}</div>
-        {lisa_panels}
-      </div>
+      <h3>LISA (Local Moran's I) térbeli klaszterek (2018 vs. 2022)</h3>
+      {lisa_grid_html}
 
       <h3>AIC–BIC táblázat</h3>
       {render_ic_table(t['ic_rows'], win)}
@@ -1021,11 +1018,22 @@ def build_html(data: dict[str, Any]) -> str:
             {render_diag_table(ell_nj['diag'])}
           </div>
           <div id="nj-lisa-tab" class="tab-panel">
-            {render_lisa_strip(nj_lisa, '2018 Jobbik nélkül')}
-            <figure class="fig-card">
-              <img id="img-ell-nj-lisa" src="{ell_nj['img_lisa_nj']}" alt="2018 Jobbik nélkül LISA" loading="lazy" onclick="openLightbox('img-ell-nj-lisa', 'Ellenzék 2018 (Jobbik nélkül) – LISA klasztertérkép')">
-              <figcaption>Ellenzék 2018 (Jobbik nélkül) – LISA klasztertérkép <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-            </figure>
+            <div class="fig-grid-2">
+              <div class="lisa-col">
+                {render_lisa_strip(nj_lisa, '2018 Jobbik nélkül')}
+                <figure class="fig-card">
+                  <img id="img-ell-nj-lisa" src="{ell_nj['img_lisa_nj']}" alt="2018 Jobbik nélkül LISA" loading="lazy" onclick="openLightbox('img-ell-nj-lisa', 'Ellenzék 2018 (Jobbik nélkül) – LISA klasztertérkép')">
+                  <figcaption>2018 (Jobbik nélkül) – LISA klasztertérkép <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
+                </figure>
+              </div>
+              <div class="lisa-col">
+                {render_lisa_strip(ell['lisa22'], '2022 Összefogás')}
+                <figure class="fig-card">
+                  <img id="img-ell-nj-lisa22" src="{ell['imgs']['lisa22']}" alt="2022 Összefogás LISA" loading="lazy" onclick="openLightbox('img-ell-nj-lisa22', 'Ellenzék 2022 – LISA klasztertérkép')">
+                  <figcaption>2022 Összefogás – LISA klasztertérkép <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
+                </figure>
+              </div>
+            </div>
           </div>
         </div>
       </div>"""
@@ -1066,10 +1074,10 @@ def build_html(data: dict[str, Any]) -> str:
     <p>A többi témától eltérően a 2018-as Jobbik és a 2022-es Mi Hazánk esetén mind a robusztus Rao's Score teszt (<code>adjRSlag</code>: p &lt; 0,000001), mind a BIC kritérium a <strong>Spatial Autoregressive (<code>SAR</code>)</strong> modellt hozta ki nyertesnek (2018 BIC: <strong>1 037</strong>, <code>ρ = {sg_val(mhz, 'Rho', 0)}</code>, <code>NK R² = {sg_val(mhz, 'Nagelkerke R2', 0)}</code>; 2022 BIC: <strong>624</strong>, <code>ρ = {sg_val(mhz, 'Rho', 2)}</code>, <code>NK R² = {sg_val(mhz, 'Nagelkerke R2', 2)}</code>). Ez arra utal, hogy a radikális jobboldali támogatottságban erős regionális-szomszédsági átterjedési (spillover) dinamika működik.</p>
     <p>Területileg a két párt bázisa részben átrendeződött (Budapesten mindkettő átlag alatti, míg az Alföld déli–középső része, különösen a Mórahalmi és Csongrád-Csanád / Jász-Nagykun-Szolnok megyei járások közös bázispontok). A 2018-as Jobbik modellben a <strong>gazdasági szervezetek száma</strong> (direkt \\(\\beta = -0{{,}}24^{{***}}\\), totál \\(-0{{,}}64^{{***}}\\)) és a <strong>nyers OLS-ben az SZJA-adóalap</strong> is erős negatív hatású volt (\\(\\beta_{{OLS}} = -0{{,}}40^{{***}}\\), ami a <code>SAR</code>-ban térbeli kontroll mellett elhalványul). 2022-ben a Mi Hazánk <code>SAR</code> modelljében az 5 exogén mutató közül <strong>egyedül a gazdasági szervezetek alacsonyabb sűrűsége maradt statisztikailag szignifikáns</strong> (direkt \\(\\beta = -0{{,}}19^{{**}}\\), indirekt \\(-0{{,}}39^{{*}}\\), totál \\(-0{{,}}58^{{**}}\\)).</p>"""
 
-    sec_51 = render_topic_section("sec-reszvetel", "5.1", resz, narr_resz)
-    sec_52 = render_topic_section("sec-fidesz", "5.2", fid, narr_fid)
-    sec_53 = render_topic_section("sec-ellenzek", "5.3", ell, narr_ell, extra_html=ell_extra)
-    sec_54 = render_topic_section("sec-mihazank", "5.4", mhz, narr_mhz, extra_html=mhz_extra)
+    sec_51 = render_topic_section("sec-reszvetel", "6.1", resz, narr_resz)
+    sec_52 = render_topic_section("sec-fidesz", "6.2", fid, narr_fid)
+    sec_53 = render_topic_section("sec-ellenzek", "6.3", ell, narr_ell, extra_html=ell_extra)
+    sec_54 = render_topic_section("sec-mihazank", "6.4", mhz, narr_mhz, extra_html=mhz_extra)
 
     # Szintézis mátrix (4 téma standardizált béta + modellilleszkedés)
     def get_beta_cell(t_obj: dict[str, Any], yr: str, term: str) -> str:
@@ -1487,9 +1495,10 @@ def build_html(data: dict[str, Any]) -> str:
     .badge-amber {{ background: rgba(245, 158, 11, 0.18); color: var(--accent-amber); }}
     .badge-warn {{ background: rgba(239, 68, 68, 0.18); color: var(--accent-danger); }}
 
-    .lisa-strip {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem; }}
-    .lisa-stat {{ font-size: 0.86rem; color: var(--text-secondary); }}
-    .lisa-pills {{ display: flex; flex-wrap: wrap; gap: 0.4rem; }}
+    .lisa-col {{ display: flex; flex-direction: column; gap: 0.55rem; }}
+    .lisa-strip {{ display: flex; flex-direction: column; gap: 0.42rem; background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: 12px; padding: 0.65rem 0.8rem; }}
+    .lisa-stat {{ font-size: 0.83rem; color: var(--text-secondary); }}
+    .lisa-pills {{ display: flex; flex-wrap: wrap; gap: 0.35rem; }}
     .lisa-pill {{ font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.58rem; border-radius: 999px; }}
     .lisa-pill.hh {{ background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }}
     .lisa-pill.ll {{ background: rgba(59, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); }}
@@ -1657,13 +1666,16 @@ def build_html(data: dict[str, Any]) -> str:
         <li><a class="toc-link sub" href="#sim-box">2.1 Választási szimulátor</a></li>
         <li><a class="toc-link sub" href="#explorer-box">2.2 197 járás adatfelfedező</a></li>
         <li><a class="toc-link" href="#sec-hypotheses">3. Kutatási kérdések &amp; hipotézisek</a></li>
-        <li><a class="toc-link" href="#sec-methodology">4. Elmélet, adatok &amp; módszertan</a></li>
-        <li><a class="toc-link" href="#sec-reszvetel">5.1 Választási részvétel (SEM)</a></li>
-        <li><a class="toc-link" href="#sec-fidesz">5.2 Fidesz–KDNP (SEM)</a></li>
-        <li><a class="toc-link" href="#sec-ellenzek">5.3 Ellenzéki összefogás (SEM)</a></li>
-        <li><a class="toc-link" href="#sec-mihazank">5.4 Mi Hazánk – Jobbik (SAR)</a></li>
-        <li><a class="toc-link" href="#sec-synthesis">6. Szintézis &amp; korlátok</a></li>
-        <li><a class="toc-link" href="#sec-appendix">7. Reprodukálható R-kód</a></li>
+        <li><a class="toc-link" href="#sec-literature">4. Szakirodalmi áttekintés</a></li>
+        <li><a class="toc-link sub" href="#lit-social">4.1 Társadalmi és demográfiai háttér</a></li>
+        <li><a class="toc-link sub" href="#lit-spatial">4.2 Térbeli ökonometriai háttér</a></li>
+        <li><a class="toc-link" href="#sec-methodology">5. Adatok &amp; specifikáció</a></li>
+        <li><a class="toc-link" href="#sec-reszvetel">6.1 Választási részvétel (SEM)</a></li>
+        <li><a class="toc-link" href="#sec-fidesz">6.2 Fidesz–KDNP (SEM)</a></li>
+        <li><a class="toc-link" href="#sec-ellenzek">6.3 Ellenzéki összefogás (SEM)</a></li>
+        <li><a class="toc-link" href="#sec-mihazank">6.4 Mi Hazánk – Jobbik (SAR)</a></li>
+        <li><a class="toc-link" href="#sec-synthesis">7. Szintézis &amp; korlátok</a></li>
+        <li><a class="toc-link" href="#sec-appendix">8. Reprodukálható R-kód</a></li>
       </ul>
     </aside>
 
@@ -1855,16 +1867,44 @@ def build_html(data: dict[str, Any]) -> str:
         </div>
       </section>
 
-      <!-- 4. ELMÉLETI HÁTTÉR, ADATOK ÉS MÓDSZERTAN -->
-      <section id="sec-methodology" class="glass-card">
+      <!-- 4. SZAKIRODALMI ÁTTEKINTÉS -->
+      <section id="sec-literature" class="glass-card">
         <div class="section-header">
           <span class="section-num">4</span>
           <div>
-            <h2>Elméleti háttér, adatarchitektúra és térbeli ökonometriai módszertan</h2>
-            <p class="section-sub">Politikai törésvonalak, társas befolyásolás, Queen W súlymátrix és 6 térbeli modell specifikációja</p>
+            <h2>Szakirodalmi áttekintés</h2>
+            <p class="section-sub">A választói magatartás társadalomelméleti alapjai és a térbeli ökonometriai modellezés háttere (az OTDK dolgozat 2.1–2.7. fejezetei alapján)</p>
           </div>
         </div>
-        <p>A klasszikus Lipset–Rokkan-féle törésvonal-elmélet és az újabb térbeli választásföldrajzi kutatások (pl. Scala–Johnson urban–rural kontinuum, társas interakciós és kontextuseffektusok) szerint az egyéni döntések térben autokorrelált társadalmi közegben születnek. A tisztán területi aggregált adatok vizsgálatánál az OTDK dolgozatban a települési szint (N = 3 177, sérülő reziduum-normalitás az aprófalvas szórás miatt) elvetésre került a fő elemzésben, és a <strong>197 magyar járásra</strong> épült robusztus, egységes 5-változós specifikáció.</p>
+
+        <div id="lit-social">
+          <h3>4.1 Társadalmi törésvonalak, társas befolyásolás és demográfiai folyamatok (2.1–2.5)</h3>
+          <p>A választói magatartás társadalmi beágyazottságának értelmezése a klasszikus szociológia két alappilléréhez, Karl Marx és Max Weber osztály- és rendelméletéhez nyúlik vissza. Marx 19. századi, az ipari forradalom viszonyaira épülő osztálymodelljében a társadalmi helyzetet kizárólag a termelőeszközökhöz fűződő tulajdoni viszony határozza meg: a földtulajdonosok, a tőkések és a munkásosztály közötti gazdasági érdekellentét – az értéktöbblet lefölözése és az osztályharc – képezi minden egyéb megosztottság alapzatát (Farkas 2013), míg a politikai pártok szerepével Marx csak mellékesen foglalkozott (von Beyme 1985). Ezzel szemben Max Weber (1967) többdimenziós társadalomképéből indult ki. Noha az osztályhelyzetet nála is a piaci pozíció és a gazdasági javakhoz való hozzáférés jelöli ki, mellette megjelenik a rendi helyzet: a közös társadalmi megbecsültség, sajátos életvitel és privilégiumok által formált közösség (Farkas 2013). Míg az osztályoktól szervezett társulások nélkül legfeljebb egynemű tömegcselekvés várható, addig a rendek valódi közösségi cselekvésre képesek. Weber a pártokat már önálló szereplőként, a hatalom szférájában helyezte el, amelyek anyagi vagy eszmei programok mentén – illetve magáért a hatalomért és megbecsülésért – szervezve alakítják a közösségi cselekvést (Weber 1967).</p>
+          <p>A modern politológia töréselméletének kiindulópontja Lipset és Rokkan (1967) történeti-szociológiai modellje, amely négy nagy történelmi konfliktust különít el: a nemzeti forradalmakhoz kötődő többségi–kisebbségi (etnikai–kulturális) és állam–egyház szembenállást, valamint az ipari forradalomból fakadó mezőgazdasági–ipari (ma város–vidék) és munkás–tőkés ellentétet. Ezek a törésvonalak önmagukban látens társadalmi különbségek, amelyeket a pártok megfogalmazva, tematizálva és felerősítve fordítanak le választói tömbökre (Róna 2008). A kortárs attitűdkutatások megerősítik, hogy amikor a szavazópolgároknak sokrétű véleményüket egyetlen voksban kell szintetizálniuk, a pártokat élesen elválasztó, polarizáló ügyek – így a vallás, a nacionalizmus vagy a bevándorlás – válnak meghatározóvá (Orriols–Balcells 2012). Több választási cikluson átívelő vizsgálatok ugyanakkor rámutatnak arra is, hogy a választói bázisok területi eloszlása dinamikusan átrendeződhet: egy hanyatló baloldali párt korábbi fellegváraiban is képesek jelentős sikereket elérni új, jobboldali populista szereplők (Lysek–Pánek 2021).</p>
+          <p>A térbeli közelség hatásmechanizmusait Cho és Rudolph (2008) négy fő csatornára bontotta: (1) az önkiválasztási folyamat szerint a hasonló társadalmi státuszú és világnézetű egyének spontán vagy szándékos gazdasági szegregáció révén homogén lakókörnyezetekbe tömörülnek; (2) a célzott elitmobilizáció meghatározott rétegeket ösztönöz kampányokkal vagy kedvezményekkel; (3) a társas interakciók elmélete a mikroszintű személyes kapcsolatok véleményformáló erejét és a lakóhely gazdasági-etnikai makrokörnyezetét emeli ki; végül (4) az alkalmi megfigyelés (<em>casual observation</em>) a szomszédságban történő, sokszor nem tudatos, verbális vagy nonverbális érintkezéseken keresztül érvényesül. A pártpreferencia lokális szűrőit tovább árnyalja Burbank (1997) személyes kontextus- és percepció-hipotézise: a választók a közvetlen környezetükből érkező információk fényében és saját lokális gazdasági élményeiket általánosítva ítélik meg az országos helyzetet. E klasszikus elméletek jelentőségét az is növeli, hogy még a 2010 utáni online közösségi platformok térnyerése előtt születtek.</p>
+          <p>Az empirikus választási szakirodalom a részvételi hajlandóság és a pártpreferencia legfontosabb meghatározói között a településszerkezetet (Scala–Johnson 2017; Vécsei 2011), a munkanélküliséget és településnagyságot (Bálint–Bozsonyi 2011), a civil társadalmi tőkét (Kmetty–Tóth 2011; Németh 2013), az iskolázottságot és egészségi állapotot (Lijphart 1997; Hansford–Gomez 2010), továbbá a kompetitív politikai versenyt (Cox 1999) emeli ki. A választókerületek súlyát és összetételét eközben tartós népességmozgás alakítja (Kury 2018): Magyarországon az északkeleti régiókból a Budapest–Bécs tengely (Közép-Magyarország, Közép- és Nyugat-Dunántúl) felé irányuló kelet–nyugati elvándorlás, a kisfalvakból a városokba költözés, valamint Budapestből a Pest megyei agglomerációba tartó szuburbanizáció formálja a választói szerkezetet (KSH 2022). Nemzetközi példák is mutatják, hogy a merev város–vidék ellentét helyett inkább egy város–agglomeráció–vidék kontinuum érvényesül (Scala–Johnson 2017), ahol a tercier gazdaságra épülő ún. <em>recreational counties</em> térségekben nem pusztán a földrajzi hely, hanem maga az életstílus formálja a liberálisabb vagy konzervatívabb politikai orientációt (Scala–Johnson–Rogers 2015).</p>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-glass); margin: 1.5rem 0;">
+
+        <div id="lit-spatial">
+          <h3>4.2 A térbeli ökonometriai becslés és a térbeli modellek elméleti háttere (2.6–2.7)</h3>
+          <p>A társadalom- és közgazdaságtudományban a változók puszta együttjárását mérő Pearson-féle korrelációval szemben a lineáris regresszió (\\(Y = \\beta_0 + \\beta_1 X + \\varepsilon\\)) már aszimmetrikus oksági irányt tételez fel egy magyarázott és egy vagy több magyarázó változó között. A modellparamétereket leggyakrabban a legkisebb négyzetes hiba (OLS) módszerével becsüljük, amely az \\(\\varepsilon\\) hibatagok négyzetösszegét minimalizálja; az illeszkedés jóságát az \\(R^2\\), illetve a felesleges magyarázó változók bevonását büntető korrigált \\(R^2\\) mutatja (Bálint 2010). A klasszikus OLS-becslés érvényességéhez azonban szigorú feltételeknek kell teljesülniük: a hibatagok feltételes várható értéke nulla, varianciájuk állandó (homoszkedaszticitás), a hibatagok egymással korrelálatlanok, és többváltozós esetben kizárt a magyarázó változók közötti teljes vagy közel teljes multikollinearitás (Bálint 2010). Térbeli adatoknál azonban a megfigyelések függetlensége rendszerint sérül, mivel a magas és alacsony értékek homogén térbeli rezsimekbe csoportosulnak. Emiatt a térbeli ökonometriában a független és függő változók helyett <strong>exogén</strong> és <strong>endogén</strong> változókról beszélünk, jelezve, hogy egy adott területi egység kimenetelére a szomszédos térelemek exogén jellemzői és endogén értékei egyaránt visszahatnak (Golgher–Voss 2016).</p>
+          <p>A térbeli modellezés első lépése a kapcsolati struktúra rögzítése egy területi súlymátrix (\\(W\\)) segítségével, amely távolsági rádiuszon (Bozsonyi–Tóth 2014) vagy poligonok érintkezésén alapulhat. A szimmetrikus bináris megközelítésben az egymással közös határszakasszal rendelkező térelemeket a <em>rook</em> (bástya), az egyetlen ponton érintkezőket a <em>bishop</em> (futó), míg a kettőt egyesítő, leggyakrabban alkalmazott szabályt a <em>queen</em> (királynő) szomszédsági mátrix képezi le (Anselin 1992). A teljes hálózat globális térbeli autokorrelációját a Moran's I statisztika méri, amely elvben \\(-1\\) (sakktáblaszerű tökéletes keveredés) és \\(+1\\) (zárt klasztereződés) között mozog, míg a \\(0\\) közeli érték térbeli mintázat hiányára és az OLS elegendőségére utal (Anselin 1992; Bálint 2010). Mivel a globális mutató nem tárja fel az egyes térségek egyedi helyzetét, a lokális szerkezet azonosítására a lokális Moran's I (LISA) mutatót alkalmazzuk (Anselin 1995; Waller–Gotway 2004). A LISA szignifikanciatesztje öt elkülönülő kategóriát azonosít: nem szignifikáns térelemek (fehér), magas értékű szomszédos tömbök (High-High, sötétpiros), alacsony értékű tömbök (Low-Low, sötétkék), valamint a környezetüktől elütő alacsony–magas (Low-High, világoskék) és magas–alacsony (High-Low, rózsaszín) kiugrók (Bálint 2010).</p>
+          <p>Amennyiben a diagnosztikai próbák térbeli dependenciát jeleznek, a térbeli hatás csatornájától függően öt fő regressziós modell közül választhatunk. A <strong>Spatially Lagged X (SLX)</strong> modell (\\(y = X\\beta + WX\\theta + \\varepsilon\\)) a szomszédos egységek exogén változóit építi be a \\(\\theta\\) paraméterrel; ez <strong>lokális spillovert</strong> ragad meg, hiszen a hatás a távolabbi, nem szomszédos egységek felé gyorsan lecseng (Golgher–Voss 2016). A <strong>Spatial Autoregressive (SAR)</strong> modell (\\(y = \\rho Wy + X\\beta + \\varepsilon\\)) ezzel szemben a szomszédok endogén értékeit késlelteti a \\(\\rho\\) autoregresszív együtthatóval, ami <strong>globális spillovert</strong> eredményez: egyetlen járás változása a szomszédsági láncon át, csökkenő erővel az egész térbeli struktúrán végighullámzik (Bálint 2010). A <strong>Spatial Error Model (SEM)</strong> (\\(y = X\\beta + u\\), ahol \\(u = \\lambda Wu + \\varepsilon\\)) a hibatagokban megbúvó térbeli autokorrelációt kezeli a \\(\\lambda\\) paraméter révén, megtisztítva az exogén \\(\\beta\\) együtthatókat a nem mért térbeli hatásoktól (Bálint 2010). Végül a két kombinált Durbin-specifikáció egyszerre több csatornán ragadja meg a térbeli kölcsönhatást: a <strong>Spatial Durbin Error Model (SDEM)</strong> az SLX és a SEM kombinációjaként párhuzamosan kezeli a lokális spillovert és a reziduumok korreláltságát, míg a <strong>Spatial Durbin Model (SDM)</strong> (\\(y = \\rho Wy + X\\beta + WX\\theta + \\varepsilon\\)) az SLX és a SAR ötvözésével a lokális és a globális átgyűrűzést is egyidejűleg modellezi (Golgher–Voss 2016).</p>
+        </div>
+      </section>
+
+      <!-- 5. ADATARCHITEKTÚRA, LEÍRÓ STATISZTIKÁK ÉS SPECIFIKÁCIÓ -->
+      <section id="sec-methodology" class="glass-card">
+        <div class="section-header">
+          <span class="section-num">5</span>
+          <div>
+            <h2>Adatarchitektúra, leíró statisztikák és modellspecifikáció</h2>
+            <p class="section-sub">A 197 járás adatforrásai, leíró statisztikái, a Queen W súlymátrix és a modellválasztási keret</p>
+          </div>
+        </div>
+        <p>A tisztán területi aggregált adatok vizsgálatánál az OTDK dolgozatban a települési szint (N = 3 177, sérülő reziduum-normalitás az aprófalvas szórás miatt) elvetésre került a fő elemzésben, és a <strong>197 magyar járásra</strong> épült robusztus, egységes 5-változós specifikáció.</p>
 
         <h3>Adatok leíró statisztikái (N = 197 járás, 2018 vs. 2022)</h3>
         <div class="table-wrap">
@@ -1907,16 +1947,16 @@ def build_html(data: dict[str, Any]) -> str:
         </div>
       </section>
 
-      <!-- 5. EMPIRIKUS EREDMÉNYEK (4 TÉMA) -->
+      <!-- 6. EMPIRIKUS EREDMÉNYEK (4 TÉMA) -->
       {sec_51}
       {sec_52}
       {sec_53}
       {sec_54}
 
-      <!-- 6. ÖSSZEHASONLÍTÓ SZINTÉZIS ÉS KORLÁTOK -->
+      <!-- 7. ÖSSZEHASONLÍTÓ SZINTÉZIS ÉS KORLÁTOK -->
       <section id="sec-synthesis" class="glass-card">
         <div class="section-header">
-          <span class="section-num">6</span>
+          <span class="section-num">7</span>
           <div>
             <h2>Összehasonlító szintézis, kutatási korlátok és további irányok</h2>
             <p class="section-sub">A négy politikai dimenzió standardizált hatásainak összevetése (2018 vs. 2022)</p>
@@ -1946,10 +1986,10 @@ def build_html(data: dict[str, Any]) -> str:
         <p><strong>Korlátok és továbbfejlesztés:</strong> Aggregált területi adatoknál figyelni kell az ökológiai tévedés és a módosítható területi egységek problémájának (<em>MAUP</em>) kockázatára. További kutatási lehetőség a többkategóriás város–agglomeráció–vidék kontinuum bevonása, a választások közötti nettó elmozdulás (Δ) közvetlen modellezése, valamint hosszabb idősoros összevetés (1998–2022).</p>
       </section>
 
-      <!-- 7. REPRODUKÁLHATÓSÁGI FÜGGELÉK -->
+      <!-- 8. REPRODUKÁLHATÓSÁGI FÜGGELÉK -->
       <section id="sec-appendix" class="glass-card">
         <div class="section-header">
-          <span class="section-num">7</span>
+          <span class="section-num">8</span>
           <div>
             <h2>Reprodukálhatósági függelék és modernizált R-kód</h2>
             <p class="section-sub">A 2022-es <code>rgdal</code> / <code>lm.LMtests</code> kód modernizált <code>sf</code> + <code>spdep::lm.RStests</code> + <code>spatialreg</code> architektúrája</p>
