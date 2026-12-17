@@ -1,0 +1,22 @@
+==============================================================================
+Fidesz–KDNP Település (Modellenkénti Backward) 2018 (2018) – Modellenkénti szelekciós AIC / BIC összehasonlítás
+Generálva: 2026-12-15 13:35:40
+==============================================================================
+
+ Model  k df    LogLik      AIC      BIC Fit_R2_or_NK Spatial_Param                                                                                                                              Selected_Vars Delta_AIC
+   OLS 12 14 -11395.09 22818.18 22903.07    0.3435614             —                    UNI_AR, GZDSZRV18, MUNKNEL18, KOZFOG18, DOCTOR1000, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, UNI, DOCTORYN, H_ZTART_S2 839.16305
+   SLX 13 28 -11196.18 22448.36 22618.15    0.4208215             — UNI_AR, GZDSZRV18, MUNKNEL18, KOZFOG18, DOCTOR1000, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, DOCTORYN, IPAR_ADO_A, ONALLO_VAL, H_ZTART_S2 469.34418
+   SAR 11 14 -11097.29 22222.57 22307.46    0.4557797    Rho = 0.49                                UNI_AR, GZDSZRV18, MUNKNEL18, KOZFOG18, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, UNI, DOCTORYN, H_ZTART_S2 243.55456
+   SEM  8 11 -11054.77 22131.54 22198.24    0.4701533 Lambda = 0.61                                                          UNI_AR, GZDSZRV18, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, DOCTORYN, H_ZTART_S2 152.51804
+  SDEM 10 23 -10986.43 22018.86 22158.33    0.4924636 Lambda = 0.51                                     UNI_AR, GZDSZRV18, MUNKNEL18, KOZFOG18, DOCTOR1000, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, DOCTORYN  39.84579
+   SDM 10 23 -10966.51 21979.02 22118.48    0.4987893    Rho = 0.51                                     UNI_AR, GZDSZRV18, MUNKNEL18, KOZFOG18, DOCTOR1000, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, DOCTORYN   0.00000
+ Delta_BIC        Best_AIC        Best_BIC
+ 784.58982                                
+ 499.66264                                
+ 188.98132                                
+  79.75373                                
+  39.84579                                
+   0.00000 <<< LEGJOBB AIC <<< LEGJOBB BIC
+
+Legjobb modell AIC alapján: SDM 
+Legjobb modell BIC alapján: SDM 

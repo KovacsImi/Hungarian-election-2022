@@ -1,0 +1,175 @@
+==============================================================================
+Fidesz–KDNP Település (Modellenkénti Backward) 2018 (2018) – OLS backward elimination napló
+Generálva: 2026-12-15 13:35:38
+==============================================================================
+
+Modell típus: OLS | Endogén változó: FIDESZ18_A 
+Szelekciós kritérium: BIC (p-érték rangsor szerint)
+Szűrési lánc: Nyers (86) -> Tisztított (86) -> Alias (81) -> Korreláció (67) -> Kvázi-alias (67) -> Cap (28) -> Backward (14) -> VIF<5 (12) -> Végső (12)
+
+Kiválasztott végső változók (12 db):
+  UNI_AR, GZDSZRV18, MUNKNEL18, KOZFOG18, DOCTOR1000, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, UNI, DOCTORYN, H_ZTART_S2
+
+AIC = 22818.18 | BIC = 22903.07 | LogLik = -11395.09 | df = 14
+
+--- Végső becsült modell összegzése ---
+
+Call:
+stats::lm(formula = FIDESZ18_A ~ UNI_AR + GZDSZRV18 + MUNKNEL18 + 
+    KOZFOG18 + DOCTOR1000 + N0_17AR18 + N30_39AR18 + KOZEP_AR + 
+    ALT8_AR + UNI + DOCTORYN + H_ZTART_S2, data = df_mod)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-42.304  -5.562   0.173   5.607  41.088 
+
+Coefficients:
+               Estimate  Std. Error t value Pr(>|t|)    
+(Intercept) 63.95859566  2.19424330  29.148  < 2e-16 ***
+UNI_AR      -0.46518002  0.04401874 -10.568  < 2e-16 ***
+GZDSZRV18    0.00823973  0.00132807   6.204 6.21e-10 ***
+MUNKNEL18   -0.05582193  0.00714093  -7.817 7.30e-15 ***
+KOZFOG18    -0.02444519  0.00520656  -4.695 2.78e-06 ***
+DOCTOR1000   2.01880131  0.41481666   4.867 1.19e-06 ***
+N0_17AR18    0.28296885  0.04109828   6.885 6.93e-12 ***
+N30_39AR18   0.30581977  0.07640203   4.003 6.40e-05 ***
+KOZEP_AR    -0.22135977  0.02145739 -10.316  < 2e-16 ***
+ALT8_AR      0.16171850  0.02246639   7.198 7.58e-13 ***
+UNI         -0.00021955  0.00007426  -2.957  0.00313 ** 
+DOCTORYN    -4.22214237  0.51803366  -8.150 5.17e-16 ***
+H_ZTART_S2  -0.05240484  0.00777241  -6.742 1.84e-11 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 8.757 on 3164 degrees of freedom
+Multiple R-squared:  0.3436,	Adjusted R-squared:  0.3411 
+F-statistic:   138 on 12 and 3164 DF,  p-value: < 2.2e-16
+
+
+--- Végső VIF értékek ---
+    UNI_AR  GZDSZRV18  MUNKNEL18   KOZFOG18 DOCTOR1000  N0_17AR18 N30_39AR18   KOZEP_AR    ALT8_AR        UNI   DOCTORYN H_ZTART_S2 
+  2.639925   1.110265   1.944375   1.999844   2.200064   1.643307   1.174832   1.742684   3.342088   1.236783   2.779446   1.711984 
+
+--- Végső Condition Index / kollinearitás ---
+Tolerance and Variance Inflation Factor
+---------------------------------------
+    Variables Tolerance      VIF
+1      UNI_AR 0.3787986 2.639925
+2   GZDSZRV18 0.9006860 1.110265
+3   MUNKNEL18 0.5143042 1.944375
+4    KOZFOG18 0.5000391 1.999844
+5  DOCTOR1000 0.4545321 2.200064
+6   N0_17AR18 0.6085292 1.643307
+7  N30_39AR18 0.8511855 1.174832
+8    KOZEP_AR 0.5738276 1.742684
+9     ALT8_AR 0.2992142 3.342088
+10        UNI 0.8085490 1.236783
+11   DOCTORYN 0.3597840 2.779446
+12 H_ZTART_S2 0.5841177 1.711984
+
+
+Eigenvalue and Condition Index
+------------------------------
+   Eigenvalue Condition Index      intercept       UNI_AR    GZDSZRV18     MUNKNEL18     KOZFOG18   DOCTOR1000       N0_17AR18    N30_39AR18        KOZEP_AR       ALT8_AR          UNI     DOCTORYN   H_ZTART_S2
+1  9.17920606        1.000000 0.000057909320 0.0009545957 0.0023855657 0.00150787570 0.0015176135 0.0015319691 0.0004763510625 0.00026015245 0.0002031383030 0.00022335542 0.0004899031 0.0013027631 0.0011114225
+2  1.31687388        2.640161 0.000011198210 0.0067401959 0.0000321668 0.01955515629 0.0433926016 0.0191884255 0.0004245950961 0.00001054493 0.0000106810755 0.00065191835 0.1688409082 0.0166091692 0.0021025597
+3  0.88605176        3.218645 0.000006590342 0.0007975083 0.0011007736 0.00272818185 0.0083234413 0.0994168437 0.0001365521681 0.00002330813 0.0000003327844 0.00004079337 0.4725686827 0.0235583602 0.0001506902
+4  0.65414422        3.745983 0.000096364831 0.0113304500 0.0408578421 0.03064601055 0.0643846546 0.1067339647 0.0000002033115 0.00056203293 0.0007876181778 0.00004621818 0.1668051715 0.0160010532 0.0163684340
+5  0.31919184        5.362616 0.000042333937 0.0041904911 0.6592290844 0.01761919410 0.0247348746 0.0678176470 0.0050203453729 0.00057617673 0.0003666095736 0.00025512245 0.0115448061 0.0135089818 0.0176701164
+6  0.19368463        6.884224 0.000004007991 0.0329580238 0.0669848238 0.45179047481 0.6007568988 0.0001045794 0.0000133064943 0.00003822854 0.0000045576887 0.00074514304 0.0120426588 0.0001284800 0.0048366660
+7  0.15276841        7.751500 0.001527650886 0.0420237862 0.0857873932 0.09520840355 0.0794821914 0.3086912912 0.0025269278986 0.00761393978 0.0095147646028 0.00955231502 0.0557247543 0.3914224746 0.0156220342
+8  0.11493362        8.936738 0.000122672907 0.5195635153 0.0165023348 0.14774940179 0.0006026256 0.1671191563 0.0000903225299 0.00136965961 0.0013168882158 0.00782315869 0.0800159021 0.2401695104 0.0619819283
+9  0.09177592       10.000879 0.000406597962 0.0233955984 0.0029878298 0.08400099589 0.0369784445 0.1878286313 0.0241036715484 0.00479818198 0.0025207875928 0.00602826463 0.0218820309 0.2318657657 0.7876668343
+10 0.04235409       14.721596 0.003140279177 0.0032933230 0.0605804256 0.10644922710 0.0729402234 0.0337913106 0.6321022612190 0.01481229864 0.1040022149804 0.00489930058 0.0046564325 0.0286222273 0.0396233717
+11 0.02764708       18.221241 0.002813457722 0.1512440345 0.0078931750 0.03814389552 0.0241020333 0.0027458818 0.1136367681966 0.25667936670 0.0092123283486 0.40384379504 0.0001415659 0.0024838266 0.0084913397
+12 0.01744858       22.936254 0.000046845913 0.0411919305 0.0097150682 0.00452682984 0.0181526491 0.0009325290 0.2213748506442 0.56383098387 0.4192444226024 0.07972685836 0.0004957654 0.0003585209 0.0013344472
+13 0.00391991       48.390988 0.991724090802 0.1623165473 0.0459435169 0.00007435302 0.0246317484 0.0040977704 0.0000938444578 0.14942512572 0.4528156560544 0.48616375687 0.0047914185 0.0339688670 0.0430401558
+
+--- Részletes szelekciós napló ---
+            Stage   Action   Variable  Metric                                                                    Reason
+          2_alias  dropped    KERULET      NA                                Tökéletes lineáris függőség (stats::alias)
+          2_alias  dropped NAGYKOZSEG      NA                                Tökéletes lineáris függőség (stats::alias)
+          2_alias  dropped K_30_49_AR      NA                                Tökéletes lineáris függőség (stats::alias)
+          2_alias  dropped      N65_X      NA                                Tökéletes lineáris függőség (stats::alias)
+          2_alias  dropped N40_49AR18      NA                                Tökéletes lineáris függőség (stats::alias)
+     3_korrelacio  dropped VALLALKOZA  0.9997 Extrém páronkénti korreláció GAZD_SZERV változóval (|r| = 0.9997 >= 0.98)
+     3_korrelacio  dropped   MUNKAJOV  0.9996        Extrém páronkénti korreláció JOV változóval (|r| = 0.9996 >= 0.98)
+     3_korrelacio  dropped     N40_49  0.9987      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9987 >= 0.98)
+     3_korrelacio  dropped     N50_64  0.9975      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9975 >= 0.98)
+     3_korrelacio  dropped     N30_39  0.9958      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9958 >= 0.98)
+     3_korrelacio  dropped      N0_17  0.9951      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9951 >= 0.98)
+     3_korrelacio  dropped     N18_29  0.9941      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9941 >= 0.98)
+     3_korrelacio  dropped        JOV  0.9919      Extrém páronkénti korreláció KOZEP változóval (|r| = 0.9919 >= 0.98)
+     3_korrelacio  dropped IDEGFOR_AD  0.9898 Extrém páronkénti korreláció IDEGFOR_A2 változóval (|r| = 0.9898 >= 0.98)
+     3_korrelacio  dropped   OSSZ_ADO  0.9874     Extrém páronkénti korreláció KIADAS változóval (|r| = 0.9874 >= 0.98)
+     3_korrelacio  dropped      KOZEP  0.9865      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9865 >= 0.98)
+     3_korrelacio  dropped FAMILY_CEN  0.9847   Extrém páronkénti korreláció JARHIVYN változóval (|r| = 0.9847 >= 0.98)
+     3_korrelacio  dropped     DOCTOR  0.9846      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9846 >= 0.98)
+     3_korrelacio  dropped H_ZTART_SI  0.9806      Extrém páronkénti korreláció POP18 változóval (|r| = 0.9806 >= 0.98)
+     4b_start_cap  dropped       ALT8  0.9801           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.9801)
+     4b_start_cap  dropped PSZICH_HOM  0.9637           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.9637)
+     4b_start_cap  dropped KOLCSONTO2  0.9199           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.9199)
+     4b_start_cap  dropped KOLCSONTOR  0.8855           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.8855)
+     4b_start_cap  dropped   SZOC_ADO  0.8648           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.8648)
+     4b_start_cap  dropped     MUSEUM  0.8723           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.8723)
+     4b_start_cap  dropped   KORMABYN  0.8598           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.8598)
+     4b_start_cap  dropped OSSZ_ADO_A  0.8483           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.8483)
+     4b_start_cap  dropped RESZVENYTA  0.8456           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.8456)
+     4b_start_cap  dropped   ISM_PROG  0.7651           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7651)
+     4b_start_cap  dropped OSTERMELOK  0.7514           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7514)
+     4b_start_cap  dropped KORLATORT_  0.7627           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7627)
+     4b_start_cap  dropped   IPAR_ADO  0.7962           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7962)
+     4b_start_cap  dropped   ALLASKER  0.7579           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7579)
+     4b_start_cap  dropped     KOZFOG  0.7496           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7496)
+     4b_start_cap  dropped OKMANY_IR_  0.6861           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.6861)
+     4b_start_cap  dropped  CULT_PROG  0.6206           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.6206)
+     4b_start_cap  dropped   PHARMACY  0.5627           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.5627)
+     4b_start_cap  dropped KIADAS_ARA  0.5480           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.5480)
+     4b_start_cap  dropped IDEGFOR_A2  0.5615           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.5615)
+     4b_start_cap  dropped ADDICT_HOM  0.4992           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.4992)
+     4b_start_cap  dropped N50_64AR18  0.4504           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.4504)
+     4b_start_cap  dropped    LIBRARY  0.3953           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.3953)
+     4b_start_cap  dropped ONK_FIZETE  0.4142           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.4142)
+     4b_start_cap  dropped NURSING_HO  0.3886           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.3886)
+     4b_start_cap  dropped HOSPITAL_B  0.3980           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.3980)
+     4b_start_cap  dropped SZOC_ADO_A  0.3681           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.3681)
+     4b_start_cap  dropped     KOZSEG  0.3622           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.3622)
+     4b_start_cap  dropped TERULET_KM  0.2933           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.2933)
+     4b_start_cap  dropped     CINEMA  0.3441           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.3441)
+     4b_start_cap  dropped GAZD_SZERV  0.4336           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.4336)
+     4b_start_cap  dropped    JOV_ADO  0.3847           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.3847)
+     4b_start_cap  dropped  SZJA_2018  0.2429           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.2429)
+     4b_start_cap  dropped FIREFIGHTE  0.2163           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.2163)
+     4b_start_cap  dropped    BANK_IN  0.1841           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.1841)
+     4b_start_cap  dropped MENT__LL_I  0.1924           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.1924)
+     4b_start_cap  dropped      GAZYN  0.1927           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.1927)
+     4b_start_cap  dropped      VAROS  0.1685           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.1685)
+     4b_start_cap  dropped    VAROSYN  0.7897           Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7897)
+ 5_backward_p_bic  dropped MEGYEI_JOG  0.3480                OLS p = 0.3480 | BIC: 22940.41 -> 22933.23 (Delta = -7.17)
+ 5_backward_p_bic  dropped  CULT_1000  0.1464                OLS p = 0.1464 | BIC: 22933.23 -> 22927.30 (Delta = -5.93)
+ 5_backward_p_bic  dropped N18_29AR18  0.1510                OLS p = 0.1510 | BIC: 22927.30 -> 22921.31 (Delta = -5.98)
+ 5_backward_p_bic  dropped  N65_XAR18  0.2129                OLS p = 0.2129 | BIC: 22921.31 -> 22914.81 (Delta = -6.50)
+ 5_backward_p_bic  dropped  JOV_ARANY  0.1981                OLS p = 0.1981 | BIC: 22914.81 -> 22908.42 (Delta = -6.39)
+ 5_backward_p_bic  dropped  STADIONYN  0.1464                OLS p = 0.1464 | BIC: 22908.42 -> 22902.48 (Delta = -5.94)
+ 5_backward_p_bic  dropped   JARHIVYN  0.1302                OLS p = 0.1302 | BIC: 22902.48 -> 22896.73 (Delta = -5.76)
+ 5_backward_p_bic  dropped ONK_FIZET2  0.1194                OLS p = 0.1194 | BIC: 22896.73 -> 22891.11 (Delta = -5.62)
+ 5_backward_p_bic  dropped LAK_S_LLOM  0.0842                OLS p = 0.0842 | BIC: 22891.11 -> 22886.04 (Delta = -5.06)
+ 5_backward_p_bic  dropped  ALTISK_DB  0.1421                OLS p = 0.1421 | BIC: 22886.04 -> 22880.15 (Delta = -5.89)
+ 5_backward_p_bic  dropped     ALT_YN  0.2178                OLS p = 0.2178 | BIC: 22880.15 -> 22873.61 (Delta = -6.54)
+ 5_backward_p_bic  dropped     KIADAS  0.0340                OLS p = 0.0340 | BIC: 22873.61 -> 22870.07 (Delta = -3.54)
+ 5_backward_p_bic  dropped JOV_ADO_AR  0.0323                OLS p = 0.0323 | BIC: 22870.07 -> 22866.62 (Delta = -3.46)
+ 5_backward_p_bic  dropped IPAR_ADO_A  0.0111                OLS p = 0.0111 | BIC: 22866.62 -> 22865.04 (Delta = -1.58)
+     6_vif_szures  dropped      POP18 32.5736                                  Iteratív VIF-szűrés (VIF = 32.57 >= 5.0)
+     6_vif_szures  dropped ONALLO_VAL  8.1502                                   Iteratív VIF-szűrés (VIF = 8.15 >= 5.0)
+       8_vegleges selected     UNI_AR  0.0000                    Bent maradt OLS modellben (VIF = 2.64, p_eff = 0.0000)
+       8_vegleges selected  GZDSZRV18  0.0000                    Bent maradt OLS modellben (VIF = 1.11, p_eff = 0.0000)
+       8_vegleges selected  MUNKNEL18  0.0000                    Bent maradt OLS modellben (VIF = 1.94, p_eff = 0.0000)
+       8_vegleges selected   KOZFOG18  0.0000                    Bent maradt OLS modellben (VIF = 2.00, p_eff = 0.0000)
+       8_vegleges selected DOCTOR1000  0.0000                    Bent maradt OLS modellben (VIF = 2.20, p_eff = 0.0000)
+       8_vegleges selected  N0_17AR18  0.0000                    Bent maradt OLS modellben (VIF = 1.64, p_eff = 0.0000)
+       8_vegleges selected N30_39AR18  0.0001                    Bent maradt OLS modellben (VIF = 1.17, p_eff = 0.0001)
+       8_vegleges selected   KOZEP_AR  0.0000                    Bent maradt OLS modellben (VIF = 1.74, p_eff = 0.0000)
+       8_vegleges selected    ALT8_AR  0.0000                    Bent maradt OLS modellben (VIF = 3.34, p_eff = 0.0000)
+       8_vegleges selected        UNI  0.0031                    Bent maradt OLS modellben (VIF = 1.24, p_eff = 0.0031)
+       8_vegleges selected   DOCTORYN  0.0000                    Bent maradt OLS modellben (VIF = 2.78, p_eff = 0.0000)
+       8_vegleges selected H_ZTART_S2  0.0000                    Bent maradt OLS modellben (VIF = 1.71, p_eff = 0.0000)

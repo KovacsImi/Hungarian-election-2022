@@ -1,0 +1,198 @@
+==============================================================================
+Fidesz–KDNP (Modellenkénti Backward) – 2018 (SEM) vs. 2022 (SEM) összegzés
+Generálva: 2026-12-15 12:45:27
+==============================================================================
+
+=== 2018-AS NYERTES ÉS OLS PÁRJA (FIDESZ18_A, modell: SEM) ===
+--- OLS18 (nyers) ---
+
+Call:
+stats::lm(formula = FIDESZ18_A ~ N65_XAR21 + SZJA_2020 + GZDSZRV21 + 
+    DOCTOR1000 + N50_64AR21 + CULT_PROG + IPAR_ADO_A, data = prep18_raw$data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-16.4003  -3.8991  -0.1812   3.6009  17.6752 
+
+Coefficients:
+               Estimate  Std. Error t value        Pr(>|t|)    
+(Intercept) 58.45835212  8.35025374   7.001 0.0000000000432 ***
+N65_XAR21   -0.61584947  0.23362847  -2.636         0.00909 ** 
+SZJA_2020   -0.01497628  0.00251416  -5.957 0.0000000123342 ***
+GZDSZRV21    0.00798891  0.00840191   0.951         0.34290    
+DOCTOR1000   2.08729620  6.59912934   0.316         0.75212    
+N50_64AR21   0.84021934  0.44032661   1.908         0.05788 .  
+CULT_PROG   -0.00115908  0.00040196  -2.884         0.00439 ** 
+IPAR_ADO_A   0.00003231  0.00001948   1.659         0.09885 .  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 6.038 on 189 degrees of freedom
+Multiple R-squared:  0.378,	Adjusted R-squared:  0.3549 
+F-statistic:  16.4 on 7 and 189 DF,  p-value: < 2.2e-16
+
+
+--- SEM18 (nyers) ---
+
+Call:errorsarlm(formula = FIDESZ18_A ~ N65_XAR21 + SZJA_2020 + GZDSZRV21 +     DOCTOR1000 + N50_64AR21 + CULT_PROG + IPAR_ADO_A, data = data,     listw = listw)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-11.50338  -2.09825  -0.26441   2.24002  10.82356 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                Estimate   Std. Error z value    Pr(>|z|)
+(Intercept) 82.010601176  6.634703679 12.3609   < 2.2e-16
+N65_XAR21   -0.768378545  0.187745645 -4.0927 0.000042646
+SZJA_2020   -0.010496019  0.002640075 -3.9757 0.000070187
+GZDSZRV21    0.019837883  0.006628164  2.9930    0.002763
+DOCTOR1000  13.286107830  4.142779433  3.2071    0.001341
+N50_64AR21  -0.744788107  0.307872226 -2.4191    0.015557
+CULT_PROG   -0.001074493  0.000226538 -4.7431 0.000002105
+IPAR_ADO_A  -0.000050905  0.000012308 -4.1360 0.000035348
+
+Lambda: 0.87841, LR test value: 149.44, p-value: < 2.22e-16
+Asymptotic standard error: 0.034543
+    z-value: 25.43, p-value: < 2.22e-16
+Wald statistic: 646.67, p-value: < 2.22e-16
+
+Log likelihood: -554.9565 for error model
+ML residual variance (sigma squared): 13.014, (sigma: 3.6075)
+Nagelkerke pseudo-R-squared: 0.70867 
+Number of observations: 197 
+Number of parameters estimated: 10 
+AIC: 1129.9, (AIC for lm: 1277.4)
+
+
+--- SEM18 (standardizált) ---
+
+Call:errorsarlm(formula = FIDESZ18_A ~ N65_XAR21 + SZJA_2020 + GZDSZRV21 +     DOCTOR1000 + N50_64AR21 + CULT_PROG + IPAR_ADO_A, data = data,     listw = listw)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-1.530111 -0.279097 -0.035171  0.297954  1.439685 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+             Estimate Std. Error z value    Pr(>|z|)
+(Intercept) -0.174464   0.282493 -0.6176    0.536848
+N65_XAR21   -0.245790   0.060056 -4.0927 0.000042646
+SZJA_2020   -0.319124   0.080270 -3.9757 0.000070187
+GZDSZRV21    0.181487   0.060638  2.9930    0.002763
+DOCTOR1000   0.145903   0.045495  3.2071    0.001341
+N50_64AR21  -0.136749   0.056528 -2.4191    0.015557
+CULT_PROG   -0.165381   0.034868 -4.7431 0.000002105
+IPAR_ADO_A  -0.182254   0.044066 -4.1360 0.000035348
+
+Lambda: 0.87841, LR test value: 149.44, p-value: < 2.22e-16
+Asymptotic standard error: 0.034543
+    z-value: 25.43, p-value: < 2.22e-16
+Wald statistic: 646.67, p-value: < 2.22e-16
+
+Log likelihood: -157.5483 for error model
+ML residual variance (sigma squared): 0.23025, (sigma: 0.47985)
+Nagelkerke pseudo-R-squared: 0.70867 
+Number of observations: 197 
+Number of parameters estimated: 10 
+AIC: 335.1, (AIC for lm: 482.54)
+
+
+=== 2022-ES NYERTES ÉS OLS PÁRJA (FIDESZ_LA, modell: SEM) ===
+--- OLS22 (nyers) ---
+
+Call:
+stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + 
+    SZJA_2020 + GZDSZRV21 + N30_39AR21 + N40_49AR21 + CIVIL, 
+    data = prep_raw$data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-11.216  -2.605  -0.223   2.746  11.230 
+
+Coefficients:
+                Estimate   Std. Error t value        Pr(>|t|)    
+(Intercept) 129.83093718   7.82148214  16.599         < 2e-16 ***
+N65_XAR21    -1.55829314   0.15013210 -10.379         < 2e-16 ***
+UNI_AR       -0.70739497   0.11503921  -6.149 0.0000000045731 ***
+POP21        -0.00001470   0.00001003  -1.465         0.14468    
+SZJA_2020    -0.00357427   0.00160375  -2.229         0.02702 *  
+GZDSZRV21     0.01701350   0.00557557   3.051         0.00261 ** 
+N30_39AR21   -1.97560605   0.38608008  -5.117 0.0000007625961 ***
+N40_49AR21   -0.74783530   0.42542661  -1.758         0.08040 .  
+CIVIL         1.38329842   0.19620953   7.050 0.0000000000331 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.1 on 188 degrees of freedom
+Multiple R-squared:  0.7874,	Adjusted R-squared:  0.7783 
+F-statistic: 87.02 on 8 and 188 DF,  p-value: < 2.2e-16
+
+
+--- SEM22 (nyers) ---
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +     SZJA_2020 + GZDSZRV21 + N30_39AR21 + N40_49AR21 + CIVIL,     data = data, listw = listw)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-8.7426570 -1.8968542 -0.0069271  1.9027745  7.4211059 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                 Estimate    Std. Error z value    Pr(>|z|)
+(Intercept) 135.481764721   7.485018958 18.1004   < 2.2e-16
+N65_XAR21    -1.239994003   0.144662855 -8.5716   < 2.2e-16
+UNI_AR       -0.401595316   0.088433677 -4.5412 0.000005593
+POP21        -0.000016216   0.000006940 -2.3367   0.0194562
+SZJA_2020    -0.007778822   0.001627729 -4.7789 0.000001762
+GZDSZRV21     0.017773645   0.005280265  3.3661   0.0007625
+N30_39AR21   -1.457573788   0.331697875 -4.3943 0.000011114
+N40_49AR21   -1.673798898   0.366466437 -4.5674 0.000004938
+CIVIL         0.992349933   0.221900992  4.4720 0.000007748
+
+Lambda: 0.77662, LR test value: 89.466, p-value: < 2.22e-16
+Asymptotic standard error: 0.051284
+    z-value: 15.143, p-value: < 2.22e-16
+Wald statistic: 229.32, p-value: < 2.22e-16
+
+Log likelihood: -508.1399 for error model
+ML residual variance (sigma squared): 8.6864, (sigma: 2.9473)
+Nagelkerke pseudo-R-squared: 0.86498 
+Number of observations: 197 
+Number of parameters estimated: 11 
+AIC: 1038.3, (AIC for lm: 1125.7)
+
+
+--- SEM22 (standardizált) ---
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +     SZJA_2020 + GZDSZRV21 + N30_39AR21 + N40_49AR21 + CIVIL,     data = data, listw = listw)
+
+Residuals:
+        Min          1Q      Median          3Q         Max 
+-1.00406350 -0.21784705 -0.00079557  0.21852698  0.85228800 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+             Estimate Std. Error z value    Pr(>|z|)
+(Intercept) -0.038920   0.108643 -0.3582   0.7201648
+N65_XAR21   -0.382865   0.044667 -8.5716   < 2.2e-16
+UNI_AR      -0.216041   0.047573 -4.5412 0.000005593
+POP21       -0.075407   0.032271 -2.3367   0.0194562
+SZJA_2020   -0.303974   0.063607 -4.7789 0.000001762
+GZDSZRV21    0.145550   0.043241  3.3661   0.0007625
+N30_39AR21  -0.189415   0.043105 -4.3943 0.000011114
+N40_49AR21  -0.263567   0.057706 -4.5674 0.000004938
+CIVIL        0.233878   0.052298  4.4720 0.000007748
+
+Lambda: 0.77662, LR test value: 89.466, p-value: < 2.22e-16
+Asymptotic standard error: 0.051285
+    z-value: 15.143, p-value: < 2.22e-16
+Wald statistic: 229.32, p-value: < 2.22e-16
+
+Log likelihood: -81.80063 for error model
+ML residual variance (sigma squared): 0.11457, (sigma: 0.33848)
+Nagelkerke pseudo-R-squared: 0.86498 
+Number of observations: 197 
+Number of parameters estimated: 11 
+AIC: 185.6, (AIC for lm: 273.07)
+

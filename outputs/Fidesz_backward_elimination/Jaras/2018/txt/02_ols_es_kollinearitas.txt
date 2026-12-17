@@ -1,6 +1,6 @@
 ==============================================================================
 Fidesz–KDNP (Backward Elimination) 2018 (Járás) – OLS alapmodell és multikollinearitás
-Generálva: 2026-12-15 11:54:51
+Generálva: 2026-12-15 12:48:09
 ==============================================================================
 
 Modell egyenlet: FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 + TERULET_KM + RESZVENYTA +      PHARMACY 

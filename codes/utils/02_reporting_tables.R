@@ -81,10 +81,15 @@ export_regression_comparison_table <- function(models_named,
 
   # A stargazer:::.model.identify() a model$call[[1]] nevét szó szerint ellenőrzi
   # ("lm()", "errorsarlm()", "lagsarlm()"), a `pkg::` névtér-előtagot nem ismeri fel.
-  # Helyi másolaton eltávolítjuk a névtér-előtagot, és biztosítjuk a konkrét `~` képletet.
+  # Helyi másolaton eltávolítjuk a névtér-előtagot, `SlX` osztályt `"lm"`-re normalizáljuk,
+  # és biztosítjuk a konkrét `~` képletet.
   caller_env <- parent.frame()
   sg_mods <- lapply(seq_along(models_named), function(idx) {
     m <- models_named[[idx]]
+    if (inherits(m, "SlX")) {
+      class(m) <- "lm"
+      if (!is.null(m$call)) m$call[[1]] <- as.name("lm")
+    }
     if (!is.null(m$call)) {
       fn_txt <- sub("^.*::+", "", paste(deparse(m$call[[1]]), collapse = ""))
       m$call[[1]] <- as.name(fn_txt)
@@ -109,6 +114,7 @@ export_regression_comparison_table <- function(models_named,
 
   # Csak a modellekben ténylegesen szereplő magyarázó változókat soroljuk fel, így az
   # eltérő változószetteknél (pl. backward elimination) sem csúsznak el a stargazer sorcímkék.
+  # A `lag.<var>` tagokhoz automatikusan kiegészítjük a magyar címkéket az alapváltozóból.
   present_rhs <- setdiff(
     unique(unlist(lapply(sg_mods, function(m) names(stats::coef(m))))),
     c("(Intercept)", "rho", "lambda")
@@ -122,7 +128,15 @@ export_regression_comparison_table <- function(models_named,
   # a listán kívül eső Konstans sort a táblázat legaljára sorolja (felülírva az intercept.top-ot).
   row_order <- c("^Constant$", paste0("^", escape_rx(all_rhs), "$"))
   rhs_labels <- vapply(all_rhs, function(nm) {
-    if (nm %in% names(covariate_labels)) unname(covariate_labels[[nm]]) else nm
+    if (nm %in% names(covariate_labels)) {
+      gsub("_", " ", unname(covariate_labels[[nm]]))
+    } else if (grepl("^lag\\.", nm)) {
+      base_nm <- sub("^lag\\.", "", nm)
+      base_lab <- if (base_nm %in% names(covariate_labels)) unname(covariate_labels[[base_nm]]) else gsub("_", " ", base_nm)
+      paste0(gsub("_", " ", base_lab), " (térbeli lag, W·X)")
+    } else {
+      gsub("_", " ", nm)
+    }
   }, character(1))
   intercept_label <- if ("(Intercept)" %in% names(covariate_labels)) {
     unname(covariate_labels[["(Intercept)"]])
@@ -353,14 +367,61 @@ format_impact_val <- function(est, pval = NULL, digits = 2) {
   }, character(1))
 }
 
+#' Térbeli modell spillover hatásainak (`impacts()`) biztonságos kiszámítása
+#'
+#' @param model Becsült `Sarlm` / `SlX` / `lm` modell.
+#' @param model_name `"OLS"`, `"SLX"`, `"SAR"`, `"SEM"`, `"SDEM"`, `"SDM"`.
+#' @param listw `listw` térbeli súlymátrix.
+#' @param R Szimulációs iterációk száma (`SAR` és `SDM` esetén).
+#' @param seed Véletlenszám-mag.
+#' @param trs Opcionális `spatialreg::trW()` nyomelem-vektor (nagy `N`-nél gyors szimulációhoz).
+#' @return `LagImpact` / `WXimpact` objektum, vagy `NULL` (`OLS` / `SEM`).
+compute_model_impacts <- function(model, model_name, listw, R = 500, seed = 2022, trs = NULL) {
+  if (is.null(model) || !model_name %in% c("SLX", "SAR", "SDEM", "SDM")) {
+    return(NULL)
+  }
+  tryCatch(
+    {
+      if (model_name %in% c("SLX", "SDEM")) {
+        spatialreg::impacts(model)
+      } else {
+        set.seed(seed)
+        if (!is.null(trs)) {
+          spatialreg::impacts(model, tr = trs, R = R)
+        } else {
+          spatialreg::impacts(model, listw = listw, R = R)
+        }
+      }
+    },
+    error = function(e) NULL
+  )
+}
+
 #' `spatialreg::impacts()` objektum rendezett táblázattá alakítása
 #'
-#' @param imp_obj `impacts()` kimenet (`LagImpact`).
+#' Támogatja mind a `LagImpact` (`SAR`, `SDM`), mind a `WXimpact` (`SLX`, `SDEM`)
+#' objektumokat.
+#'
+#' @param imp_obj `impacts()` kimenet (`LagImpact` vagy `WXimpact`).
 #' @param var_labels Nevezett karaktervektor (`változónév = "Magyar címke"`).
 #' @return `data.frame` direkt, indirekt, totál értékekkel, SE-, z- és p-értékekkel.
 extract_impacts_df <- function(imp_obj, var_labels = NULL) {
   sm <- summary(imp_obj, zstats = TRUE, short = TRUE)
-  raw_names <- sub("\\s+dy/dx$", "", attr(sm, "bnames"))
+  if (inherits(imp_obj, "WXimpact") || is.null(sm$res)) {
+    raw_names    <- sub("\\s+dy/dx$", "", rownames(sm$mat))
+    direct_est   <- as.numeric(sm$mat[, "Direct"])
+    indirect_est <- as.numeric(sm$mat[, "Indirect"])
+    total_est    <- as.numeric(sm$mat[, "Total"])
+  } else {
+    raw_names    <- sub("\\s+dy/dx$", "", attr(sm, "bnames"))
+    first_col_vec <- function(x) {
+      if (is.matrix(x) || is.data.frame(x)) as.numeric(x[, 1]) else as.numeric(x)
+    }
+    direct_est   <- first_col_vec(sm$res$direct)
+    indirect_est <- first_col_vec(sm$res$indirect)
+    total_est    <- first_col_vec(sm$res$total)
+  }
+
   labels <- if (!is.null(var_labels)) {
     ifelse(raw_names %in% names(var_labels), unname(var_labels[raw_names]), raw_names)
   } else {
@@ -370,9 +431,9 @@ extract_impacts_df <- function(imp_obj, var_labels = NULL) {
   data.frame(
     Variable    = raw_names,
     Valtozo     = labels,
-    Direct      = as.numeric(sm$res$direct[, 1]),
-    Indirect    = as.numeric(sm$res$indirect[, 1]),
-    Total       = as.numeric(sm$res$total[, 1]),
+    Direct      = direct_est,
+    Indirect    = indirect_est,
+    Total       = total_est,
     Direct_SE   = as.numeric(sm$semat[, "Direct"]),
     Indirect_SE = as.numeric(sm$semat[, "Indirect"]),
     Total_SE    = as.numeric(sm$semat[, "Total"]),

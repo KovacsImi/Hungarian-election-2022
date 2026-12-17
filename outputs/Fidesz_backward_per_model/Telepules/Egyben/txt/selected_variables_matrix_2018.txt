@@ -1,0 +1,20 @@
+==============================================================================
+Fidesz–KDNP Település 2018 – Modellenkénti változó-szelekciós mátrix (*p<0.05; **p<0.01; ***p<0.001)
+Generálva: 2026-12-15 13:35:58
+==============================================================================
+
+   Variable                                     Valtozo       OLS                             SLX       SAR      SEM                       SDEM                        SDM
+     UNI_AR              Felsőfokú végzettségűek aránya  -0.47***       X: -0.38*** | WX: -0.22**  -0.34*** -0.40***    X: -0.43*** | WX: -0.11     X: -0.40*** | WX: 0.11
+  GZDSZRV18       Gazdasági szervezetek száma 1000 főre 0.0082***      X: 0.0044*** | WX: 0.02*** 0.0054*** 0.0039** X: 0.0051*** | WX: 0.02***  X: 0.0035** | WX: 0.01***
+  MUNKNEL18 Nyilvántartott álláskeresők száma 1000 főre  -0.06***       X: -0.0036 | WX: -0.10***  -0.04***        —  X: -0.0037 | WX: -0.10***   X: 0.0075 | WX: -0.07***
+   KOZFOG18        Közfoglalkoztatottak száma 1000 főre  -0.02***        X: 0.0097 | WX: -0.08***  -0.02***        —    X: 0.01* | WX: -0.06***   X: 0.02** | WX: -0.06***
+ DOCTOR1000                 Háziorvosok száma 1000 főre   2.02***         X: 1.31** | WX: 4.45***         —        —   X: 1.55*** | WX: 4.07***    X: 1.13** | WX: 2.87***
+  N0_17AR18                          0–17 évesek aránya   0.28***        X: 0.25*** | WX: 0.27***   0.30***  0.22***      X: 0.24*** | WX: 0.18      X: 0.23*** | WX: 0.04
+ N30_39AR18                         30–39 évesek aránya   0.31***          X: 0.32*** | WX: 0.36*   0.25***  0.23***      X: 0.30*** | WX: 0.22      X: 0.28*** | WX: 0.06
+   KOZEP_AR              Középfokú végzettségűek aránya  -0.22***      X: -0.14*** | WX: -0.32***  -0.14*** -0.11*** X: -0.14*** | WX: -0.26*** X: -0.11*** | WX: -0.14***
+    ALT8_AR        8 általános iskolát végzettek aránya   0.16***          X: 0.16*** | WX: -0.03   0.15***  0.17***      X: 0.18*** | WX: 0.03    X: 0.18*** | WX: -0.07*
+        UNI              Egyetemet végzettek száma (fő) -0.0002**                               —  -0.0001*        —                          —                          —
+   DOCTORYN                     Háziorvos megléte (0/1)  -4.22***      X: -2.87*** | WX: -5.81***  -2.26*** -1.54*** X: -3.51*** | WX: -6.42*** X: -2.78*** | WX: -3.53***
+ H_ZTART_S2            Gázzal ellátott lakások mutatója  -0.05***        X: -0.03** | WX: -0.0062  -0.03*** -0.04***                          —                          —
+ IPAR_ADO_A                   Iparűzési adóbevétel / fő         — X: -0.000010* | WX: -0.000023**         —        —                          —                          —
+ ONALLO_VAL               Önálló vállalkozók száma (db)         —    X: -0.0004** | WX: -0.0005**         —        —                          —                          —

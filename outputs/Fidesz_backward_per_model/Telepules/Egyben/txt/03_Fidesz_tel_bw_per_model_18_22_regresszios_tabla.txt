@@ -1,0 +1,45 @@
+
+Regressziós modellek (Település – Modellenkénti Backward Elimination)
+==============================================================================================================================================================================
+                                                                                                             Dependent variable:                                              
+                                                               ---------------------------------------------------------------------------------------------------------------
+                                                                         Fidesz-KDNP listás eredményei 2018                      Fidesz-KDNP listás eredményei 2022           
+                                                                           OLS                       spatial                       OLS                       spatial          
+                                                                                                 autoregressive                                               error           
+                                                               Nyers (b) Standardizált (β) Nyers (b) Standardizált (β) Nyers (b) Standardizált (β) Nyers (b) Standardizált (β)
+                                                                  (1)           (2)           (3)           (4)           (5)           (6)           (7)           (8)       
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Constant                                                       61.01***        -0.00       33.97***        0.03*       113.94***       -0.00       114.41***      -0.001      
+Felsőfokú végzettségűek aránya                                 -0.54***      -0.29***      -0.40***      -0.22***      -0.61***      -0.43***      -0.53***      -0.37***     
+Közfoglalkoztatottak száma 1000 főre                           -0.02***      -0.08***       0.02**        0.07**        0.03***       0.10***       0.04***       0.11***     
+30–39 évesek aránya                                             0.29***       0.06***       0.28***       0.06***      -0.36***      -0.07***      -0.42***      -0.08***     
+Középfokú végzettségűek aránya                                 -0.22***      -0.20***      -0.11***      -0.10***      -0.32***      -0.24***      -0.25***      -0.19***     
+Gazdasági szervezetek száma 1000 főre                           0.01***       0.10***       0.003**       0.04**                                                              
+Nyilvántartott álláskeresők száma 1000 főre                    -0.05***      -0.15***        0.01          0.02                                                               
+Háziorvosok száma 1000 főre                                     2.63***       0.14***       1.13**        0.06**                                                              
+0–17 évesek aránya                                              0.28***       0.13***       0.23***       0.10***                                                             
+8 általános iskolát végzettek aránya                            0.18***       0.22***       0.18***       0.21***                                                             
+Háziorvos megléte (0/1)                                        -5.29***      -0.25***      -2.78***      -0.13***                                                             
+65 év felettiek aránya                                                                                                 -0.39***      -0.18***      -0.42***      -0.19***     
+1 főre jutó SZJA adóalap 1000 forintban                                                                                 -0.001         -0.02       -0.002***     -0.08***     
+18–29 évesek aránya                                                                                                     -0.19*        -0.05*        -0.20**       -0.05**     
+50–64 évesek aránya                                                                                                    -0.25***      -0.07***      -0.25***      -0.08***     
+40–49 évesek aránya                                                                                                    -0.36***      -0.08***      -0.43***      -0.10***     
+Felsőfokú végzettségűek aránya (térbeli lag, W·X)                                            0.11          0.06                                                               
+Gazdasági szervezetek száma 1000 főre (térbeli lag, W·X)                                    0.01***       0.13***                                                             
+Nyilvántartott álláskeresők száma 1000 főre (térbeli lag, W·X)                             -0.07***      -0.18***                                                             
+Közfoglalkoztatottak száma 1000 főre (térbeli lag, W·X)                                    -0.06***      -0.22***                                                             
+Háziorvosok száma 1000 főre (térbeli lag, W·X)                                              2.87***       0.15***                                                             
+0–17 évesek aránya (térbeli lag, W·X)                                                        0.04          0.02                                                               
+30–39 évesek aránya (térbeli lag, W·X)                                                       0.06          0.01                                                               
+Középfokú végzettségűek aránya (térbeli lag, W·X)                                          -0.14***      -0.12***                                                             
+8 általános iskolát végzettek aránya (térbeli lag, W·X)                                     -0.07*        -0.09*                                                              
+Háziorvos megléte (0/1) (térbeli lag, W·X)                                                 -3.53***      -0.16***                                                             
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Nagelkerke R2                                                                                0.50          0.50                                      0.58          0.58       
+Rho                                                                                          0.51          0.51                                                               
+Lambda                                                                                                                                               0.58          0.58       
+R2                                                               0.33          0.33                                      0.48          0.48                                   
+Adjusted R2                                                      0.33          0.33                                      0.47          0.47                                   
+==============================================================================================================================================================================
+Note:                                                                                                                                            *p<0.05; **p<0.01; ***p<0.001

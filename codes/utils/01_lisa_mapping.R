@@ -198,11 +198,12 @@ plot_lisa_cluster_map <- function(lisa_res,
   )
   names(legend_labels) <- lvls
 
+  border_lw <- if (nrow(plot_sf) > 500L) 0.04 else 0.2
   ggplot2::ggplot(plot_sf) +
     ggplot2::geom_sf(
       ggplot2::aes(fill = lisa_cluster),
       color = "#8C8C8C",
-      linewidth = 0.2
+      linewidth = border_lw
     ) +
     ggplot2::scale_fill_manual(
       values = palette_vals,
@@ -261,11 +262,12 @@ plot_lisa_significance_map <- function(lisa_res,
   )
   names(legend_labels) <- lvls
 
+  border_lw <- if (nrow(plot_sf) > 500L) 0.04 else 0.2
   ggplot2::ggplot(plot_sf) +
     ggplot2::geom_sf(
       ggplot2::aes(fill = lisa_sig_cat),
       color = "#8C8C8C",
-      linewidth = 0.2
+      linewidth = border_lw
     ) +
     ggplot2::scale_fill_manual(
       values = sig_palette,
@@ -369,11 +371,16 @@ run_lisa_export_suite <- function(geo_sf,
                                   label_hu,
                                   nsim = 9999,
                                   alpha = 0.05,
-                                  seed = 2022) {
+                                  seed = 2022,
+                                  id_col = NULL) {
+  if (is.null(id_col)) {
+    id_col <- if (nrow(geo_sf) > 500L && "TELEPULES" %in% names(geo_sf)) "TELEPULES" else "JARASNEV"
+  }
   lisa_res <- compute_lisa_results(
     geo_sf   = geo_sf,
     var_name = var_name,
     listw    = listw,
+    id_col   = id_col,
     nsim     = nsim,
     alpha    = alpha,
     seed     = seed

@@ -1,0 +1,17 @@
+==============================================================================
+Fidesz–KDNP 2022 – Modellenkénti változó-szelekciós mátrix (*p<0.05; **p<0.01; ***p<0.001)
+Generálva: 2026-12-15 12:45:27
+==============================================================================
+
+   Variable                                            Valtozo        OLS                          SLX          SAR        SEM                        SDEM                         SDM
+  N65_XAR21                             65 év felettiek aránya   -1.62***    X: -1.26*** | WX: -0.71**     -1.39***   -1.24***     X: -1.20*** | WX: -0.23     X: -1.22*** | WX: 0.52*
+     UNI_AR                     Felsőfokú végzettségűek aránya   -0.65***     X: -0.55*** | WX: -0.46*     -0.61***   -0.40***     X: -0.47*** | WX: -0.10   X: -0.50*** | WX: -0.0079
+      POP21                                 Lakónépesség száma -0.000026*                            — -0.000030*** -0.000016*                           —                           —
+  SZJA_2020            1 főre jutó SZJA adóalap 1000 forintban  -0.0050** X: -0.0098*** | WX: 0.0091**            — -0.0078*** X: -0.0081*** | WX: 0.01*** X: -0.0097*** | WX: 0.01***
+  GZDSZRV21              Gazdasági szervezetek száma 1000 főre     0.02**       X: 0.02** | WX: 0.0013      0.02***    0.02***     X: 0.02*** | WX: 0.0040    X: 0.02*** | WX: -0.0077
+   MUNKA180        180 napon túli álláskeresők száma 1000 főre   -0.14***        X: -0.06 | WX: -0.18*      -0.10**          —                           —                           —
+ N30_39AR21                                30–39 évesek aránya   -1.92***      X: -1.66*** | WX: -0.96     -1.88***   -1.46***     X: -1.57*** | WX: -0.03      X: -1.55*** | WX: 0.54
+ N40_49AR21                                40–49 évesek aránya    -1.41**      X: -1.94*** | WX: -0.03     -1.29***   -1.67***     X: -2.01*** | WX: -0.32    X: -1.89*** | WX: 1.69**
+  STADIONYN      Sportcsarnokok, sportlétesítmények száma (db)     0.20**        X: 0.07 | WX: 0.42***            —          —       X: 0.06 | WX: 0.38***                           —
+      CIVIL                       Civil szervezetek száma (db)    1.06***       X: 1.29*** | WX: -0.36      0.82***    0.99***      X: 1.37*** | WX: -0.24      X: 1.35*** | WX: -0.42
+ ISMRESZ100 Ismeretterjesztő rendezvények résztvevői 1000 főre          —       X: -0.49 | WX: -2.58**            —          —    X: -0.75* | WX: -3.71***     X: -0.44 | WX: -2.89***

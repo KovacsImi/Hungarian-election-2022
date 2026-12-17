@@ -1,0 +1,18 @@
+==============================================================================
+Fidesz–KDNP Település (Modellenkénti Backward) – Nyertes modellek diagnosztikái
+Generálva: 2026-12-15 13:35:58
+==============================================================================
+
+--- 2018 nyertes (SDM) diagnosztika ---
+                             Teszt  Statisztika      p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 311.18678580 0.000000e+00                FALSE
+        Moran's I a reziduálisokon  -0.03445945 9.993214e-01                 TRUE
+     Kolmogorov-Smirnov normalitás   0.03301262 1.966203e-03                FALSE
+           Shapiro-Wilk normalitás   0.98955294 1.573580e-14                FALSE
+
+--- 2022 nyertes (SEM) diagnosztika ---
+                             Teszt  Statisztika      p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 157.49663838 0.000000e+00                FALSE
+        Moran's I a reziduálisokon  -0.03602867 9.995983e-01                 TRUE
+     Kolmogorov-Smirnov normalitás   0.04943971 3.597571e-07                FALSE
+           Shapiro-Wilk normalitás   0.97145444 1.086777e-24                FALSE

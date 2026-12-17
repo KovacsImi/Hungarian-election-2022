@@ -1,0 +1,114 @@
+==============================================================================
+Fidesz–KDNP Település (Modellenkénti Backward) 2022 (2022) – Nyertes SEM modell diagnosztika
+Generálva: 2026-12-15 13:31:13
+==============================================================================
+
+Kiválasztott győztes modell (BIC): SEM 
+Kiválasztott változók (9 db): N65_XAR21, UNI_AR, SZJA_2020, KOZFOG21, N18_29AR21, N50_64AR21, N30_39AR21, N40_49AR21, KOZEP_AR
+
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + SZJA_2020 +     KOZFOG21 + N18_29AR21 + N50_64AR21 + N30_39AR21 + N40_49AR21 +     KOZEP_AR, data = data, listw = listw, method = "Matrix",     trs = trs)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-43.650885  -3.663871   0.096014   4.065510  31.391456 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+               Estimate  Std. Error  z value        Pr(>|z|)
+(Intercept) 114.4091253   3.5048708  32.6429       < 2.2e-16
+N65_XAR21    -0.4243196   0.0415526 -10.2116       < 2.2e-16
+UNI_AR       -0.5288530   0.0263689 -20.0559       < 2.2e-16
+SZJA_2020    -0.0024051   0.0006670  -3.6059       0.0003111
+KOZFOG21      0.0396908   0.0068604   5.7855 0.0000000072288
+N18_29AR21   -0.2042017   0.0718720  -2.8412       0.0044946
+N50_64AR21   -0.2498439   0.0465647  -5.3655 0.0000000807174
+N30_39AR21   -0.4151251   0.0799394  -5.1930 0.0000002069320
+N40_49AR21   -0.4270256   0.0698620  -6.1124 0.0000000009813
+KOZEP_AR     -0.2531520   0.0208487 -12.1424       < 2.2e-16
+
+Lambda: 0.57925, LR test value: 720.21, p-value: < 2.22e-16
+Approximate (numerical Hessian) standard error: 0.018816
+    z-value: 30.786, p-value: < 2.22e-16
+Wald statistic: 947.75, p-value: < 2.22e-16
+
+Log likelihood: -10763.07 for error model
+ML residual variance (sigma squared): 47.836, (sigma: 6.9164)
+Nagelkerke pseudo-R-squared: 0.58231 
+Number of observations: 3177 
+Number of parameters estimated: 12 
+AIC: 21550, (AIC for lm: 22268)
+
+
+--- Standardizált SEM modell (béta súlyok) ---
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + SZJA_2020 +     KOZFOG21 + N18_29AR21 + N50_64AR21 + N30_39AR21 + N40_49AR21 +     KOZEP_AR, data = data, listw = listw, method = "Matrix",     trs = trs)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-3.9380730 -0.3305451  0.0086621  0.3667801  2.8320583 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+               Estimate  Std. Error  z value        Pr(>|z|)
+(Intercept) -0.00052478  0.02635656  -0.0199       0.9841144
+N65_XAR21   -0.19338675  0.01893788 -10.2116       < 2.2e-16
+UNI_AR      -0.37329381  0.01861265 -20.0559       < 2.2e-16
+SZJA_2020   -0.08271749  0.02293964  -3.6059       0.0003111
+KOZFOG21     0.10992375  0.01899980   5.7855 0.0000000072288
+N18_29AR21  -0.05394108  0.01898540  -2.8412       0.0044946
+N50_64AR21  -0.07578119  0.01412374  -5.3655 0.0000000807174
+N30_39AR21  -0.07822873  0.01506427  -5.1930 0.0000002069318
+N40_49AR21  -0.09662714  0.01580833  -6.1124 0.0000000009813
+KOZEP_AR    -0.19424558  0.01599735 -12.1424       < 2.2e-16
+
+Lambda: 0.57925, LR test value: 720.21, p-value: < 2.22e-16
+Approximate (numerical Hessian) standard error: 0.018788
+    z-value: 30.831, p-value: < 2.22e-16
+Wald statistic: 950.53, p-value: < 2.22e-16
+
+Log likelihood: -3120.693 for error model
+ML residual variance (sigma squared): 0.38935, (sigma: 0.62398)
+Nagelkerke pseudo-R-squared: 0.58231 
+Number of observations: 3177 
+Number of parameters estimated: 12 
+AIC: 6265.4, (AIC for lm: 6983.6)
+
+
+--- Diagnosztikai próbák összesítő táblázata ---
+                             Teszt  Statisztika      p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 157.49663838 0.000000e+00                FALSE
+        Moran's I a reziduálisokon  -0.03602867 9.995983e-01                 TRUE
+     Kolmogorov-Smirnov normalitás   0.04943971 3.597571e-07                FALSE
+           Shapiro-Wilk normalitás   0.97145444 1.086777e-24                FALSE
+
+	studentized Breusch-Pagan test
+
+data:  
+BP = 157.5, df = 9, p-value < 2.2e-16
+
+
+	Moran I test under randomisation
+
+data:  res  
+weights: listw    
+
+Moran I statistic standard deviate = -3.3516, p-value = 0.9996
+alternative hypothesis: greater
+sample estimates:
+Moran I statistic       Expectation          Variance 
+    -0.0360286683     -0.0003148615      0.0001135443 
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  res
+D = 0.04944, p-value = 0.0000003598
+alternative hypothesis: two-sided
+
+
+	Shapiro-Wilk normality test
+
+data:  res
+W = 0.97145, p-value < 2.2e-16
+

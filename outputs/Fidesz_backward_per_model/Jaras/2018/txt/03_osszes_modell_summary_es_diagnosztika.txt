@@ -1,0 +1,452 @@
+==============================================================================
+Fidesz–KDNP (Modellenkénti Backward) 2018 (2018) – Mind a 6 modell összegzése, diagnosztikája és impacts
+Generálva: 2026-12-15 12:45:17
+==============================================================================
+
+
+====================================================================
+MODELL: OLS (k = 6 | df = 8 | AIC = 1216.0 | BIC = 1242.3)
+Változók: N65_XAR18, UNI_AR, GZDSZRV18, TERULET_KM, RESZVENYTA, PHARMACY 
+==================================================================== 
+
+Call:
+stats::lm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 + 
+    TERULET_KM + RESZVENYTA + PHARMACY, data = df_mod)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-11.6574  -3.3686   0.0221   3.1336  15.0112 
+
+Coefficients:
+             Estimate Std. Error t value     Pr(>|t|)    
+(Intercept) 60.835138   3.133162  19.417      < 2e-16 ***
+N65_XAR18   -0.593662   0.170736  -3.477     0.000628 ***
+UNI_AR      -0.356264   0.109252  -3.261     0.001316 ** 
+GZDSZRV18    0.021136   0.007669   2.756     0.006419 ** 
+TERULET_KM   0.009641   0.001699   5.673 0.0000000516 ***
+RESZVENYTA  -0.024920   0.009561  -2.606     0.009875 ** 
+PHARMACY    -0.237062   0.063844  -3.713     0.000269 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 5.18 on 190 degrees of freedom
+Multiple R-squared:  0.5398,	Adjusted R-squared:  0.5253 
+F-statistic: 37.14 on 6 and 190 DF,  p-value: < 2.2e-16
+
+
+--- Diagnosztikai próbák ---
+                             Teszt Statisztika      p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  4.26382444 6.410217e-01                 TRUE
+        Moran's I a reziduálisokon  0.31735872 6.607844e-14                FALSE
+     Kolmogorov-Smirnov normalitás  0.04904224 7.305472e-01                 TRUE
+           Shapiro-Wilk normalitás  0.99294033 4.645668e-01                 TRUE
+
+====================================================================
+MODELL: SLX (k = 10 | df = 22 | AIC = 1122.5 | BIC = 1194.8)
+Változók: N65_XAR18, UNI_AR, GZDSZRV18, KOZFOG18, UNI, JOV_ADO, LIBRARY, IPAR_ADO_A, FAC_INTEZ2, VAROS2 
+==================================================================== 
+
+Call:
+lmSLX(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 + 
+    KOZFOG18 + UNI + JOV_ADO + LIBRARY + IPAR_ADO_A + FAC_INTEZ2 + 
+    VAROS2, data = as.data.frame(x), weights = weights)
+
+Coefficients:
+                Estimate    Std. Error  t value     Pr(>|t|)  
+(Intercept)      6.877e+01   5.794e+00   1.187e+01   2.998e-24
+N65_XAR18       -1.033e+00   2.220e-01  -4.653e+00   6.419e-06
+UNI_AR          -3.183e-01   1.001e-01  -3.179e+00   1.746e-03
+GZDSZRV18        4.526e-02   9.410e-03   4.809e+00   3.240e-06
+KOZFOG18         3.503e-02   2.683e-02   1.306e+00   1.933e-01
+UNI             -1.279e-04   3.977e-05  -3.216e+00   1.546e-03
+JOV_ADO         -9.536e-06   2.845e-06  -3.352e+00   9.816e-04
+LIBRARY          3.327e-02   3.158e-02   1.054e+00   2.935e-01
+IPAR_ADO_A      -4.857e-05   1.478e-05  -3.287e+00   1.222e-03
+FAC_INTEZ2       6.260e-01   3.103e-01   2.017e+00   4.519e-02
+VAROS2          -1.983e-03   2.404e-01  -8.249e-03   9.934e-01
+lag.N65_XAR18   -1.187e-01   3.267e-01  -3.634e-01   7.167e-01
+lag.UNI_AR      -6.799e-01   2.107e-01  -3.227e+00   1.494e-03
+lag.GZDSZRV18    3.738e-02   1.448e-02   2.582e+00   1.063e-02
+lag.KOZFOG18    -1.689e-01   3.660e-02  -4.616e+00   7.533e-06
+lag.UNI         -2.118e-04   7.458e-05  -2.840e+00   5.041e-03
+lag.JOV_ADO     -2.288e-05   5.204e-06  -4.396e+00   1.901e-05
+lag.LIBRARY      1.883e-01   3.794e-02   4.964e+00   1.625e-06
+lag.IPAR_ADO_A   6.376e-05   2.925e-05   2.180e+00   3.059e-02
+lag.FAC_INTEZ2   1.627e+00   6.271e-01   2.595e+00   1.026e-02
+lag.VAROS2       1.328e+00   4.996e-01   2.659e+00   8.564e-03
+
+
+--- Diagnosztikai próbák ---
+                             Teszt Statisztika       p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 27.52221649 0.12120069294                 TRUE
+        Moran's I a reziduálisokon  0.18308584 0.00000771131                FALSE
+     Kolmogorov-Smirnov normalitás  0.05767249 0.52881128086                 TRUE
+           Shapiro-Wilk normalitás  0.98729893 0.07505213524                 TRUE
+
+--- Spillover hatások (impacts) ---
+Impact measures (SlX, glht, n-k):
+                         Direct       Indirect          Total
+N65_XAR18 dy/dx  -1.03280177193 -0.11874117505 -1.15154294699
+UNI_AR dy/dx     -0.31825221028 -0.67990631263 -0.99815852291
+GZDSZRV18 dy/dx   0.04525667921  0.03738044614  0.08263712535
+KOZFOG18 dy/dx    0.03502987755 -0.16893741249 -0.13390753494
+UNI dy/dx        -0.00012792039 -0.00021182006 -0.00033974045
+JOV_ADO dy/dx    -0.00000953642 -0.00002287625 -0.00003241268
+LIBRARY dy/dx     0.03326948499  0.18831322435  0.22158270934
+IPAR_ADO_A dy/dx -0.00004857432  0.00006375679  0.00001518247
+FAC_INTEZ2 dy/dx  0.62600687161  1.62706933566  2.25307620727
+VAROS2 dy/dx     -0.00198340145  1.32834618874  1.32636278729
+========================================================
+Standard errors:
+                         Direct      Indirect          Total
+N65_XAR18 dy/dx  0.221978907409 0.32674716211 0.232144400498
+UNI_AR dy/dx     0.100106800080 0.21072340104 0.206441396405
+GZDSZRV18 dy/dx  0.009410448088 0.01447655571 0.011321862605
+KOZFOG18 dy/dx   0.026827150036 0.03660172382 0.029059686595
+UNI dy/dx        0.000039772636 0.00007458141 0.000078201913
+JOV_ADO dy/dx    0.000002844889 0.00000520365 0.000004854916
+LIBRARY dy/dx    0.031577922458 0.03793843594 0.033441676841
+IPAR_ADO_A dy/dx 0.000014777456 0.00002924668 0.000031752523
+FAC_INTEZ2 dy/dx 0.310322212907 0.62705854356 0.683405553221
+VAROS2 dy/dx     0.240427816610 0.49959457289 0.530031164958
+========================================================
+Z-values:
+                       Direct   Indirect     Total
+N65_XAR18 dy/dx  -4.652702295 -0.3634038 -4.960460
+UNI_AR dy/dx     -3.179126793 -3.2265344 -4.835070
+GZDSZRV18 dy/dx   4.809194927  2.5821367  7.298898
+KOZFOG18 dy/dx    1.305762167 -4.6155589 -4.608017
+UNI dy/dx        -3.216291409 -2.8401186 -4.344401
+JOV_ADO dy/dx    -3.352124193 -4.3961938 -6.676259
+LIBRARY dy/dx     1.053567885  4.9636528  6.625945
+IPAR_ADO_A dy/dx -3.287055881  2.1799668  0.478150
+FAC_INTEZ2 dy/dx  2.017280251  2.5947646  3.296836
+VAROS2 dy/dx     -0.008249467  2.6588483  2.502424
+
+p-values:
+                 Direct       Indirect     Total     
+N65_XAR18 dy/dx  0.0000032761 0.7163032    7.0327e-07
+UNI_AR dy/dx     0.00147719   0.0012530    1.3310e-06
+GZDSZRV18 dy/dx  0.0000015154 0.0098191    2.9021e-13
+KOZFOG18 dy/dx   0.19163345   0.0000039204 4.0653e-06
+UNI dy/dx        0.00129859   0.0045097    1.3966e-05
+JOV_ADO dy/dx    0.00080194   0.0000110166 2.4512e-11
+LIBRARY dy/dx    0.29208080   0.0000006918 3.4503e-11
+IPAR_ADO_A dy/dx 0.00101241   0.0292599    0.6325434 
+FAC_INTEZ2 dy/dx 0.04366628   0.0094656    0.0009778 
+VAROS2 dy/dx     0.99341795   0.0078408    0.0123346 
+
+
+====================================================================
+MODELL: SAR (k = 5 | df = 8 | AIC = 1143.5 | BIC = 1169.8)
+Változók: N65_XAR18, DOCTOR1000, TERULET_KM, PHARMACY, IPAR_ADO_A 
+==================================================================== 
+
+Call:lagsarlm(formula = FIDESZ18_A ~ N65_XAR18 + DOCTOR1000 + TERULET_KM +     PHARMACY + IPAR_ADO_A, data = data, listw = listw)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-11.73000  -2.38283  -0.18134   2.89532   9.35753 
+
+Type: lag 
+Coefficients: (asymptotic standard errors) 
+                Estimate   Std. Error z value         Pr(>|z|)
+(Intercept) 25.876385010  3.866521179  6.6924 0.00000000002195
+N65_XAR18   -0.502779373  0.133134616 -3.7765        0.0001591
+DOCTOR1000   7.923488710  3.837424926  2.0648        0.0389426
+TERULET_KM   0.005196149  0.001226867  4.2353 0.00002282474019
+PHARMACY    -0.288199326  0.029661151 -9.7164        < 2.2e-16
+IPAR_ADO_A  -0.000036591  0.000011668 -3.1360        0.0017124
+
+Rho: 0.6391, LR test value: 84.375, p-value: < 2.22e-16
+Asymptotic standard error: 0.053492
+    z-value: 11.948, p-value: < 2.22e-16
+Wald statistic: 142.75, p-value: < 2.22e-16
+
+Log likelihood: -563.7714 for lag model
+ML residual variance (sigma squared): 16.272, (sigma: 4.0339)
+Nagelkerke pseudo-R-squared: 0.6814 
+Number of observations: 197 
+Number of parameters estimated: 8 
+AIC: 1143.5, (AIC for lm: 1225.9)
+LM test for residual autocorrelation
+test value: 0.39266, p-value: 0.53091
+
+
+--- Diagnosztikai próbák ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  4.93985727 0.4232641                 TRUE
+        Moran's I a reziduálisokon  0.01887707 0.2909911                 TRUE
+     Kolmogorov-Smirnov normalitás  0.04237467 0.8711481                 TRUE
+           Shapiro-Wilk normalitás  0.99374223 0.5746702                 TRUE
+
+--- Spillover hatások (impacts) ---
+Impact measures (lag, exact):
+                         Direct       Indirect         Total
+N65_XAR18 dy/dx  -0.56181880764 -0.83132458806 -1.3931433957
+DOCTOR1000 dy/dx  8.85391329720 13.10115596772 21.9550692649
+TERULET_KM dy/dx  0.00580631259  0.00859161415  0.0143979267
+PHARMACY dy/dx   -0.32204145651 -0.47652548746 -0.7985669440
+IPAR_ADO_A dy/dx -0.00004088793 -0.00006050196 -0.0001013899
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                        Direct      Indirect          Total
+N65_XAR18 dy/dx  0.15016881744 0.27472898936  0.39981832236
+DOCTOR1000 dy/dx 4.43636946638 7.54128663080 11.69070219497
+TERULET_KM dy/dx 0.00136411206 0.00229481871  0.00331454240
+PHARMACY dy/dx   0.03273788121 0.11835985290  0.13636449773
+IPAR_ADO_A dy/dx 0.00001252747 0.00002533245  0.00003619152
+
+Simulated z-values:
+                    Direct  Indirect     Total
+N65_XAR18 dy/dx  -3.772425 -3.102105 -3.548459
+DOCTOR1000 dy/dx  1.962084  1.748992  1.872786
+TERULET_KM dy/dx  4.234622  3.752611  4.340889
+PHARMACY dy/dx   -9.807013 -4.118010 -5.928727
+IPAR_ADO_A dy/dx -3.328818 -2.508768 -2.908276
+
+Simulated p-values:
+                 Direct      Indirect    Total          
+N65_XAR18 dy/dx  0.00016167  0.0019215   0.00038749     
+DOCTOR1000 dy/dx 0.04975270  0.0802924   0.06109800     
+TERULET_KM dy/dx 0.000022894 0.0001750   0.0000141907561
+PHARMACY dy/dx   < 2.22e-16  0.000038216 0.0000000030529
+IPAR_ADO_A dy/dx 0.00087215  0.0121153   0.00363428     
+
+====================================================================
+MODELL: SEM (k = 7 | df = 10 | AIC = 1129.9 | BIC = 1162.7)
+Változók: N65_XAR18, SZJA_2018, GZDSZRV18, DOCTOR1000, N50_64AR18, CULT_PROG, IPAR_ADO_A 
+==================================================================== 
+
+Call:errorsarlm(formula = FIDESZ18_A ~ N65_XAR18 + SZJA_2018 + GZDSZRV18 +     DOCTOR1000 + N50_64AR18 + CULT_PROG + IPAR_ADO_A, data = data,     listw = listw)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-11.50338  -2.09825  -0.26441   2.24002  10.82356 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                Estimate   Std. Error z value    Pr(>|z|)
+(Intercept) 82.010601176  6.634703679 12.3609   < 2.2e-16
+N65_XAR18   -0.768378545  0.187745645 -4.0927 0.000042646
+SZJA_2018   -0.010496019  0.002640075 -3.9757 0.000070187
+GZDSZRV18    0.019837883  0.006628164  2.9930    0.002763
+DOCTOR1000  13.286107830  4.142779433  3.2071    0.001341
+N50_64AR18  -0.744788107  0.307872226 -2.4191    0.015557
+CULT_PROG   -0.001074493  0.000226538 -4.7431 0.000002105
+IPAR_ADO_A  -0.000050905  0.000012308 -4.1360 0.000035348
+
+Lambda: 0.87841, LR test value: 149.44, p-value: < 2.22e-16
+Asymptotic standard error: 0.034543
+    z-value: 25.43, p-value: < 2.22e-16
+Wald statistic: 646.67, p-value: < 2.22e-16
+
+Log likelihood: -554.9565 for error model
+ML residual variance (sigma squared): 13.014, (sigma: 3.6075)
+Nagelkerke pseudo-R-squared: 0.70867 
+Number of observations: 197 
+Number of parameters estimated: 10 
+AIC: 1129.9, (AIC for lm: 1277.4)
+
+
+--- Diagnosztikai próbák ---
+                             Teszt Statisztika    p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 12.70524700 0.07962406                 TRUE
+        Moran's I a reziduálisokon -0.04810349 0.83848812                 TRUE
+     Kolmogorov-Smirnov normalitás  0.03999821 0.91091077                 TRUE
+           Shapiro-Wilk normalitás  0.99514414 0.77976848                 TRUE
+
+====================================================================
+MODELL: SDEM (k = 8 | df = 19 | AIC = 1112.4 | BIC = 1174.7)
+Változók: N65_XAR18, UNI_AR, GZDSZRV18, KOZFOG18, JOV_ADO, LIBRARY, PHARMACY, IPAR_ADO_A 
+==================================================================== 
+
+Call:errorsarlm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 +     KOZFOG18 + JOV_ADO + LIBRARY + PHARMACY + IPAR_ADO_A, data = data,     listw = listw, etype = "emixed")
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-11.122343  -1.865609   0.032251   2.368540   9.037976 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                    Estimate    Std. Error z value      Pr(>|z|)
+(Intercept)    71.3491841917  8.2653532300  8.6323     < 2.2e-16
+N65_XAR18      -1.0063519776  0.1887602074 -5.3314 0.00000009747
+UNI_AR         -0.3026818384  0.0905621390 -3.3423     0.0008310
+GZDSZRV18       0.0414589135  0.0080764013  5.1333 0.00000028465
+KOZFOG18        0.0375468061  0.0231473038  1.6221     0.1047860
+JOV_ADO        -0.0000092535  0.0000025434 -3.6383     0.0002744
+LIBRARY         0.0491378822  0.0282137121  1.7416     0.0815730
+PHARMACY       -0.1741599985  0.0388623646 -4.4815 0.00000741353
+IPAR_ADO_A     -0.0000270877  0.0000133717 -2.0257     0.0427906
+lag.N65_XAR18  -0.1562803115  0.3643929893 -0.4289     0.6680117
+lag.UNI_AR     -0.7361834939  0.2131672262 -3.4535     0.0005533
+lag.GZDSZRV18   0.0299194027  0.0161119792  1.8570     0.0633159
+lag.KOZFOG18   -0.1309119149  0.0390649223 -3.3511     0.0008048
+lag.JOV_ADO    -0.0000234370  0.0000056335 -4.1603 0.00003178194
+lag.LIBRARY     0.1631967879  0.0434389964  3.7569     0.0001720
+lag.PHARMACY   -0.1081473909  0.0885029938 -1.2220     0.2217216
+lag.IPAR_ADO_A  0.0000914147  0.0000314691  2.9049     0.0036737
+
+Lambda: 0.5567, LR test value: 26.017, p-value: 0.00000033851
+Asymptotic standard error: 0.077882
+    z-value: 7.148, p-value: 8.8041e-13
+Wald statistic: 51.094, p-value: 8.8041e-13
+
+Log likelihood: -537.1788 for error model
+ML residual variance (sigma squared): 12.761, (sigma: 3.5722)
+Nagelkerke pseudo-R-squared: 0.75678 
+Number of observations: 197 
+Number of parameters estimated: 19 
+AIC: 1112.4, (AIC for lm: 1136.4)
+
+
+--- Diagnosztikai próbák ---
+                             Teszt  Statisztika    p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 27.030512852 0.04114525                FALSE
+        Moran's I a reziduálisokon -0.008970153 0.53540965                 TRUE
+     Kolmogorov-Smirnov normalitás  0.059004134 0.49907458                 TRUE
+           Shapiro-Wilk normalitás  0.991381186 0.29194327                 TRUE
+
+--- Spillover hatások (impacts) ---
+Impact measures (SDEM, glht, n):
+                          Direct       Indirect          Total
+N65_XAR18 dy/dx  -1.006351977611 -0.15628031147 -1.16263228908
+UNI_AR dy/dx     -0.302681838353 -0.73618349386 -1.03886533221
+GZDSZRV18 dy/dx   0.041458913483  0.02991940268  0.07137831616
+KOZFOG18 dy/dx    0.037546806074 -0.13091191489 -0.09336510881
+JOV_ADO dy/dx    -0.000009253545 -0.00002343704 -0.00003269058
+LIBRARY dy/dx     0.049137882227  0.16319678792  0.21233467014
+PHARMACY dy/dx   -0.174159998504 -0.10814739090 -0.28230738941
+IPAR_ADO_A dy/dx -0.000027087705  0.00009141473  0.00006432703
+========================================================
+Standard errors:
+                         Direct       Indirect          Total
+N65_XAR18 dy/dx  0.188760207396 0.364392989304 0.367541893975
+UNI_AR dy/dx     0.090562138968 0.213167226199 0.244098211529
+GZDSZRV18 dy/dx  0.008076401257 0.016111979160 0.017127390230
+KOZFOG18 dy/dx   0.023147303760 0.039064922346 0.043042344256
+JOV_ADO dy/dx    0.000002543358 0.000005633487 0.000006468511
+LIBRARY dy/dx    0.028213712122 0.043438996431 0.051039511486
+PHARMACY dy/dx   0.038862364584 0.088502993820 0.109139844309
+IPAR_ADO_A dy/dx 0.000013371706 0.000031469135 0.000037952912
+========================================================
+Z-values:
+                    Direct   Indirect     Total
+N65_XAR18 dy/dx  -5.331378 -0.4288785 -3.163265
+UNI_AR dy/dx     -3.342256 -3.4535492 -4.255932
+GZDSZRV18 dy/dx   5.133340  1.8569663  4.167495
+KOZFOG18 dy/dx    1.622081 -3.3511372 -2.169146
+JOV_ADO dy/dx    -3.638318 -4.1603075 -5.053804
+LIBRARY dy/dx     1.741631  3.7569189  4.160202
+PHARMACY dy/dx   -4.481457 -1.2219631 -2.586657
+IPAR_ADO_A dy/dx -2.025748  2.9049013  1.694917
+
+p-values:
+                 Direct        Indirect    Total       
+N65_XAR18 dy/dx  0.00000009747 0.66801166  0.0015601   
+UNI_AR dy/dx     0.00083100    0.00055326  0.0000208180
+GZDSZRV18 dy/dx  0.00000028465 0.06331595  0.0000307965
+KOZFOG18 dy/dx   0.10478596    0.00080480  0.0300716   
+JOV_ADO dy/dx    0.00027442    0.000031782 0.0000004331
+LIBRARY dy/dx    0.08157299    0.00017202  0.0000317966
+PHARMACY dy/dx   0.00000741353 0.22172159  0.0096912   
+IPAR_ADO_A dy/dx 0.04279063    0.00367369  0.0900912   
+
+
+====================================================================
+MODELL: SDM (k = 7 | df = 17 | AIC = 1112.6 | BIC = 1168.4)
+Változók: N65_XAR18, UNI_AR, GZDSZRV18, DOCTOR1000, RESZVENYTA, PHARMACY, IPAR_ADO_A 
+==================================================================== 
+
+Call:lagsarlm(formula = FIDESZ18_A ~ N65_XAR18 + UNI_AR + GZDSZRV18 +     DOCTOR1000 + RESZVENYTA + PHARMACY + IPAR_ADO_A, data = data,     listw = listw, type = "mixed")
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-9.917453 -2.091173 -0.060766  2.364949  9.424104 
+
+Type: mixed 
+Coefficients: (asymptotic standard errors) 
+                    Estimate    Std. Error z value      Pr(>|z|)
+(Intercept)     20.416066126   5.347272040  3.8180     0.0001345
+N65_XAR18       -0.986540133   0.184639536 -5.3431 0.00000009139
+UNI_AR          -0.191914768   0.092175460 -2.0821     0.0373371
+GZDSZRV18        0.024959359   0.007223198  3.4554     0.0005494
+DOCTOR1000      10.175109575   4.225673093  2.4079     0.0160434
+RESZVENYTA       0.002237447   0.007268816  0.3078     0.7582235
+PHARMACY        -0.163870064   0.040117939 -4.0847 0.00004413229
+IPAR_ADO_A      -0.000047468   0.000012561 -3.7790     0.0001574
+lag.N65_XAR18    1.043400069   0.273352670  3.8170     0.0001351
+lag.UNI_AR      -0.143997326   0.167687063 -0.8587     0.3904914
+lag.GZDSZRV18    0.005926656   0.012102520  0.4897     0.6243432
+lag.DOCTOR1000 -19.107856304   7.235137043 -2.6410     0.0082666
+lag.RESZVENYTA  -0.036402859   0.010899190 -3.3400     0.0008379
+lag.PHARMACY     0.091399994   0.077420853  1.1806     0.2377774
+lag.IPAR_ADO_A   0.000102943   0.000021826  4.7167 0.00000239758
+
+Rho: 0.63026, LR test value: 59.063, p-value: 1.5321e-14
+Asymptotic standard error: 0.066708
+    z-value: 9.448, p-value: < 2.22e-16
+Wald statistic: 89.264, p-value: < 2.22e-16
+
+Log likelihood: -539.3015 for mixed model
+ML residual variance (sigma squared): 12.733, (sigma: 3.5684)
+Nagelkerke pseudo-R-squared: 0.75148 
+Number of observations: 197 
+Number of parameters estimated: 17 
+AIC: 1112.6, (AIC for lm: 1169.7)
+LM test for residual autocorrelation
+test value: 2.6905, p-value: 0.10095
+
+
+--- Diagnosztikai próbák ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  18.0845215 0.2029584                 TRUE
+        Moran's I a reziduálisokon  -0.0313894 0.7268700                 TRUE
+     Kolmogorov-Smirnov normalitás   0.0324376 0.9856785                 TRUE
+           Shapiro-Wilk normalitás   0.9958085 0.8664289                 TRUE
+
+--- Spillover hatások (impacts) ---
+Impact measures (mixed, exact):
+                         Direct       Indirect          Total
+N65_XAR18 dy/dx  -0.91106216255   1.0648441177   0.1537819552
+UNI_AR dy/dx     -0.23934553879  -0.6691538843  -0.9084994231
+GZDSZRV18 dy/dx   0.02883638683   0.0546971551   0.0835335419
+DOCTOR1000 dy/dx  7.90251460091 -32.0617972998 -24.1592826989
+RESZVENYTA dy/dx -0.00402680270  -0.0883761134  -0.0924029161
+PHARMACY dy/dx   -0.16599679415  -0.0300039382  -0.1960007323
+IPAR_ADO_A dy/dx -0.00003439548   0.0001844322   0.0001500367
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                        Direct       Indirect          Total
+N65_XAR18 dy/dx  0.17751421330  0.53156429919  0.51530113300
+UNI_AR dy/dx     0.09899664610  0.36300077660  0.39405220014
+GZDSZRV18 dy/dx  0.00710548300  0.02704078189  0.02888663736
+DOCTOR1000 dy/dx 4.21831491934 17.92321752082 19.51172042862
+RESZVENYTA dy/dx 0.00731172995  0.02325450464  0.02554920891
+PHARMACY dy/dx   0.04734435453  0.22589708059  0.25625987255
+IPAR_ADO_A dy/dx 0.00001355421  0.00005375633  0.00005866551
+
+Simulated z-values:
+                     Direct   Indirect      Total
+N65_XAR18 dy/dx  -5.1102730  2.0226093  0.3260245
+UNI_AR dy/dx     -2.4219492 -1.7963634 -2.2632691
+GZDSZRV18 dy/dx   4.0070407  2.0513675  2.9059298
+DOCTOR1000 dy/dx  1.8757437 -1.7761513 -1.2260256
+RESZVENYTA dy/dx -0.6027801 -3.7613172 -3.5959991
+PHARMACY dy/dx   -3.5249068 -0.2412672 -0.8639121
+IPAR_ADO_A dy/dx -2.4568904  3.5087594  2.6474979
+
+Simulated p-values:
+                 Direct        Indirect   Total     
+N65_XAR18 dy/dx  0.00000032169 0.04311344 0.74440580
+UNI_AR dy/dx     0.01543751    0.07243674 0.02361911
+GZDSZRV18 dy/dx  0.00006148426 0.04023117 0.00366164
+DOCTOR1000 dy/dx 0.06069048    0.07570799 0.22018906
+RESZVENYTA dy/dx 0.54665495    0.00016902 0.00032315
+PHARMACY dy/dx   0.00042363    0.80934802 0.38763620
+IPAR_ADO_A dy/dx 0.01401454    0.00045020 0.00810899

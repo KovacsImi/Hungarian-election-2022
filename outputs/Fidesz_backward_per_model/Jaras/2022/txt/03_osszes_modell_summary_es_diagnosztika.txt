@@ -1,0 +1,485 @@
+==============================================================================
+Fidesz–KDNP (Modellenkénti Backward) 2022 (2022) – Mind a 6 modell összegzése, diagnosztikája és impacts
+Generálva: 2026-12-15 12:43:04
+==============================================================================
+
+
+====================================================================
+MODELL: OLS (k = 10 | df = 12 | AIC = 1105.7 | BIC = 1145.1)
+Változók: N65_XAR21, UNI_AR, POP21, SZJA_2020, GZDSZRV21, MUNKA180, N30_39AR21, N40_49AR21, STADIONYN, CIVIL 
+==================================================================== 
+
+Call:
+stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + 
+    SZJA_2020 + GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 + 
+    STADIONYN + CIVIL, data = df_mod)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-10.7683  -2.3778  -0.3527   2.5593  11.7845 
+
+Coefficients:
+                Estimate   Std. Error t value     Pr(>|t|)    
+(Intercept) 146.04655781   8.95545837  16.308      < 2e-16 ***
+N65_XAR21    -1.61835758   0.14625370 -11.065      < 2e-16 ***
+UNI_AR       -0.65024527   0.11170482  -5.821 0.0000000252 ***
+POP21        -0.00002596   0.00001076  -2.413     0.016789 *  
+SZJA_2020    -0.00498782   0.00155975  -3.198     0.001628 ** 
+GZDSZRV21     0.01582426   0.00528151   2.996     0.003107 ** 
+MUNKA180     -0.14014700   0.03578506  -3.916     0.000126 ***
+N30_39AR21   -1.92330948   0.36922347  -5.209 0.0000005006 ***
+N40_49AR21   -1.41411993   0.43700957  -3.236     0.001435 ** 
+STADIONYN     0.19501587   0.06566298   2.970     0.003371 ** 
+CIVIL         1.05630039   0.20885859   5.057 0.0000010136 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 3.877 on 186 degrees of freedom
+Multiple R-squared:  0.8118,	Adjusted R-squared:  0.8017 
+F-statistic: 80.25 on 10 and 186 DF,  p-value: < 2.2e-16
+
+
+--- Diagnosztikai próbák ---
+                             Teszt Statisztika             p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  8.27037292 0.60244575233515385                 TRUE
+        Moran's I a reziduálisokon  0.29949305 0.00000000000133954                FALSE
+     Kolmogorov-Smirnov normalitás  0.06047968 0.46703401191246185                 TRUE
+           Shapiro-Wilk normalitás  0.99430330 0.65698450908489303                 TRUE
+
+====================================================================
+MODELL: SLX (k = 10 | df = 22 | AIC = 1060.0 | BIC = 1132.2)
+Változók: N65_XAR21, UNI_AR, SZJA_2020, GZDSZRV21, MUNKA180, N30_39AR21, N40_49AR21, STADIONYN, ISMRESZ100, CIVIL 
+==================================================================== 
+
+Call:
+lmSLX(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + SZJA_2020 + 
+    GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 + STADIONYN + 
+    ISMRESZ100 + CIVIL, data = as.data.frame(x), weights = weights)
+
+Coefficients:
+                Estimate    Std. Error  t value     Pr(>|t|)  
+(Intercept)      1.672e+02   1.674e+01   9.993e+00   6.605e-19
+N65_XAR21       -1.258e+00   1.821e-01  -6.910e+00   8.526e-11
+UNI_AR          -5.492e-01   9.543e-02  -5.754e+00   3.785e-08
+SZJA_2020       -9.826e-03   2.021e-03  -4.862e+00   2.562e-06
+GZDSZRV21        2.054e-02   6.832e-03   3.006e+00   3.032e-03
+MUNKA180        -6.359e-02   4.499e-02  -1.413e+00   1.593e-01
+N30_39AR21      -1.661e+00   4.355e-01  -3.814e+00   1.892e-04
+N40_49AR21      -1.940e+00   4.555e-01  -4.260e+00   3.325e-05
+STADIONYN        7.014e-02   5.554e-02   1.263e+00   2.083e-01
+ISMRESZ100      -4.895e-01   3.977e-01  -1.231e+00   2.200e-01
+CIVIL            1.292e+00   2.892e-01   4.468e+00   1.409e-05
+lag.N65_XAR21   -7.052e-01   2.673e-01  -2.638e+00   9.079e-03
+lag.UNI_AR      -4.573e-01   2.044e-01  -2.237e+00   2.655e-02
+lag.SZJA_2020    9.144e-03   3.012e-03   3.035e+00   2.768e-03
+lag.GZDSZRV21    1.314e-03   1.029e-02   1.277e-01   8.985e-01
+lag.MUNKA180    -1.754e-01   7.006e-02  -2.504e+00   1.319e-02
+lag.N30_39AR21  -9.554e-01   8.670e-01  -1.102e+00   2.720e-01
+lag.N40_49AR21  -3.172e-02   8.698e-01  -3.647e-02   9.710e-01
+lag.STADIONYN    4.156e-01   9.495e-02   4.377e+00   2.061e-05
+lag.ISMRESZ100  -2.576e+00   9.531e-01  -2.703e+00   7.544e-03
+lag.CIVIL       -3.614e-01   4.472e-01  -8.082e-01   4.200e-01
+
+
+--- Diagnosztikai próbák ---
+                             Teszt Statisztika      p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 21.58165549 3.636356e-01                 TRUE
+        Moran's I a reziduálisokon  0.30724515 3.779966e-13                FALSE
+     Kolmogorov-Smirnov normalitás  0.02889901 9.965771e-01                 TRUE
+           Shapiro-Wilk normalitás  0.99492856 7.490625e-01                 TRUE
+
+--- Spillover hatások (impacts) ---
+Impact measures (SlX, glht, n-k):
+                       Direct     Indirect         Total
+N65_XAR21 dy/dx  -1.258260686 -0.705227343 -1.9634880293
+UNI_AR dy/dx     -0.549154464 -0.457288402 -1.0064428664
+SZJA_2020 dy/dx  -0.009825558  0.009143728 -0.0006818305
+GZDSZRV21 dy/dx   0.020537426  0.001313781  0.0218512071
+MUNKA180 dy/dx   -0.063589463 -0.175439734 -0.2390291968
+N30_39AR21 dy/dx -1.660777168 -0.955391886 -2.6161690540
+N40_49AR21 dy/dx -1.940207979 -0.031716237 -1.9719242159
+STADIONYN dy/dx   0.070140574  0.415581280  0.4857218537
+ISMRESZ100 dy/dx -0.489504151 -2.576206816 -3.0657109669
+CIVIL dy/dx       1.292303769 -0.361444093  0.9308596760
+========================================================
+Standard errors:
+                      Direct    Indirect       Total
+N65_XAR21 dy/dx  0.182082354 0.267305113 0.204600134
+UNI_AR dy/dx     0.095431281 0.204434355 0.211660141
+SZJA_2020 dy/dx  0.002020855 0.003012486 0.002187562
+GZDSZRV21 dy/dx  0.006831620 0.010286611 0.007982005
+MUNKA180 dy/dx   0.044990398 0.070061184 0.051661277
+N30_39AR21 dy/dx 0.435468403 0.866987046 0.720926057
+N40_49AR21 dy/dx 0.455460829 0.869751448 0.787559526
+STADIONYN dy/dx  0.055536860 0.094953398 0.105829969
+ISMRESZ100 dy/dx 0.397671821 0.953077707 1.024477019
+CIVIL dy/dx      0.289237136 0.447196931 0.366563531
+========================================================
+Z-values:
+                    Direct    Indirect      Total
+N65_XAR21 dy/dx  -6.910393 -2.63828602 -9.5967094
+UNI_AR dy/dx     -5.754449 -2.23684714 -4.7549948
+SZJA_2020 dy/dx  -4.862079  3.03527631 -0.3116851
+GZDSZRV21 dy/dx   3.006231  0.12771755  2.7375588
+MUNKA180 dy/dx   -1.413401 -2.50409318 -4.6268542
+N30_39AR21 dy/dx -3.813772 -1.10196789 -3.6289007
+N40_49AR21 dy/dx -4.259879 -0.03646586 -2.5038415
+STADIONYN dy/dx   1.262955  4.37668677  4.5896437
+ISMRESZ100 dy/dx -1.230925 -2.70303963 -2.9924644
+CIVIL dy/dx       4.467973 -0.80824368  2.5394225
+
+p-values:
+                 Direct            Indirect   Total       
+N65_XAR21 dy/dx  0.000000000004833 0.0083326  < 2.22e-16  
+UNI_AR dy/dx     0.000000008692470 0.0252963  0.0000019845
+SZJA_2020 dy/dx  0.000001161593177 0.0024032  0.75527983  
+GZDSZRV21 dy/dx  0.00264508        0.8983725  0.00618971  
+MUNKA180 dy/dx   0.15753792        0.0122766  0.0000037126
+N30_39AR21 dy/dx 0.00013686        0.2704756  0.00028463  
+N40_49AR21 dy/dx 0.000020453768407 0.9709109  0.01228531  
+STADIONYN dy/dx  0.20660523        0.00001205 0.0000044400
+ISMRESZ100 dy/dx 0.21835095        0.0068709  0.00276735  
+CIVIL dy/dx      0.000007896420088 0.4189503  0.01110356  
+
+
+====================================================================
+MODELL: SAR (k = 8 | df = 11 | AIC = 1081.3 | BIC = 1117.4)
+Változók: N65_XAR21, UNI_AR, POP21, GZDSZRV21, MUNKA180, N30_39AR21, N40_49AR21, CIVIL 
+==================================================================== 
+
+Call:lagsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + GZDSZRV21 +     MUNKA180 + N30_39AR21 + N40_49AR21 + CIVIL, data = data,     listw = listw)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-9.75404 -2.48969  0.21832  2.41480  8.29739 
+
+Type: lag 
+Coefficients: (asymptotic standard errors) 
+                  Estimate     Std. Error  z value        Pr(>|z|)
+(Intercept) 111.3318065763  10.3781032928  10.7276       < 2.2e-16
+N65_XAR21    -1.3932054278   0.1387933705 -10.0380       < 2.2e-16
+UNI_AR       -0.6140123931   0.0986348715  -6.2251 0.0000000004812
+POP21        -0.0000303820   0.0000089277  -3.4031       0.0006663
+GZDSZRV21     0.0158115061   0.0047701054   3.3147       0.0009174
+MUNKA180     -0.1005222577   0.0314451560  -3.1967       0.0013899
+N30_39AR21   -1.8750687674   0.3299028809  -5.6837 0.0000000131812
+N40_49AR21   -1.2935637377   0.3900955239  -3.3160       0.0009131
+CIVIL         0.8232076336   0.1864022086   4.4163 0.0000100405809
+
+Rho: 0.39231, LR test value: 41.601, p-value: 0.00000000011196
+Asymptotic standard error: 0.059767
+    z-value: 6.564, p-value: 0.00000000005238
+Wald statistic: 43.086, p-value: 0.00000000005238
+
+Log likelihood: -529.6551 for lag model
+ML residual variance (sigma squared): 12.275, (sigma: 3.5036)
+Nagelkerke pseudo-R-squared: 0.83202 
+Number of observations: 197 
+Number of parameters estimated: 11 
+AIC: 1081.3, (AIC for lm: 1120.9)
+LM test for residual autocorrelation
+test value: 8.4432, p-value: 0.0036642
+
+
+--- Diagnosztikai próbák ---
+                             Teszt Statisztika     p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 10.07642653 0.259702713                 TRUE
+        Moran's I a reziduálisokon  0.09911205 0.008388772                FALSE
+     Kolmogorov-Smirnov normalitás  0.04559772 0.807331020                 TRUE
+           Shapiro-Wilk normalitás  0.99406674 0.621987539                 TRUE
+
+--- Spillover hatások (impacts) ---
+Impact measures (lag, exact):
+                         Direct       Indirect         Total
+N65_XAR21 dy/dx  -1.44110466548 -0.85153253851 -2.2926372040
+UNI_AR dy/dx     -0.63512250724 -0.37528674621 -1.0104092534
+POP21 dy/dx      -0.00003142652 -0.00001856958 -0.0000499961
+GZDSZRV21 dy/dx   0.01635511513  0.00966405358  0.0260191687
+MUNKA180 dy/dx   -0.10397827314 -0.06143959214 -0.1654178653
+N30_39AR21 dy/dx -1.93953475560 -1.14604927285 -3.0855840284
+N40_49AR21 dy/dx -1.33803723441 -0.79063115271 -2.1286683871
+CIVIL dy/dx       0.85151000552  0.50314768521  1.3546576907
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                         Direct       Indirect         Total
+N65_XAR21 dy/dx  0.139939425138 0.200589293979 0.26187057929
+UNI_AR dy/dx     0.100595441945 0.101278991045 0.17232795330
+POP21 dy/dx      0.000009768039 0.000008831501 0.00001794047
+GZDSZRV21 dy/dx  0.004820722180 0.003793443665 0.00812663398
+MUNKA180 dy/dx   0.031295221386 0.024878529283 0.05307089828
+N30_39AR21 dy/dx 0.338128188622 0.343611790535 0.60387107195
+N40_49AR21 dy/dx 0.393019431034 0.261906337750 0.60493278074
+CIVIL dy/dx      0.197605343812 0.119669581664 0.27790786116
+
+Simulated z-values:
+                     Direct  Indirect     Total
+N65_XAR21 dy/dx  -10.339113 -4.299002 -8.818033
+UNI_AR dy/dx      -6.286528 -3.720654 -5.856393
+POP21 dy/dx       -3.267832 -2.226096 -2.875068
+GZDSZRV21 dy/dx    3.453367  2.633396  3.277785
+MUNKA180 dy/dx    -3.299267 -2.493198 -3.114294
+N30_39AR21 dy/dx  -5.763003 -3.396121 -5.159348
+N40_49AR21 dy/dx  -3.433437 -3.024720 -3.540229
+CIVIL dy/dx        4.271837  4.107728  4.806298
+
+Simulated p-values:
+                 Direct           Indirect    Total          
+N65_XAR21 dy/dx  < 2.22e-16       0.000017157 < 2.22e-16     
+UNI_AR dy/dx     0.00000000032464 0.00019871  0.0000000047303
+POP21 dy/dx      0.00108375       0.02600777  0.00403940     
+GZDSZRV21 dy/dx  0.00055364       0.00845358  0.00104625     
+MUNKA180 dy/dx   0.00096938       0.01265983  0.00184386     
+N30_39AR21 dy/dx 0.00000000826305 0.00068348  0.0000002478116
+N40_49AR21 dy/dx 0.00059598       0.00248863  0.00039978     
+CIVIL dy/dx      0.00001938691028 0.000039957 0.0000015375065
+
+====================================================================
+MODELL: SEM (k = 8 | df = 11 | AIC = 1038.3 | BIC = 1074.4)
+Változók: N65_XAR21, UNI_AR, POP21, SZJA_2020, GZDSZRV21, N30_39AR21, N40_49AR21, CIVIL 
+==================================================================== 
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +     SZJA_2020 + GZDSZRV21 + N30_39AR21 + N40_49AR21 + CIVIL,     data = data, listw = listw)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-8.7426570 -1.8968542 -0.0069271  1.9027745  7.4211059 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                 Estimate    Std. Error z value    Pr(>|z|)
+(Intercept) 135.481764721   7.485018958 18.1004   < 2.2e-16
+N65_XAR21    -1.239994003   0.144662855 -8.5716   < 2.2e-16
+UNI_AR       -0.401595316   0.088433677 -4.5412 0.000005593
+POP21        -0.000016216   0.000006940 -2.3367   0.0194562
+SZJA_2020    -0.007778822   0.001627729 -4.7789 0.000001762
+GZDSZRV21     0.017773645   0.005280265  3.3661   0.0007625
+N30_39AR21   -1.457573788   0.331697875 -4.3943 0.000011114
+N40_49AR21   -1.673798898   0.366466437 -4.5674 0.000004938
+CIVIL         0.992349933   0.221900992  4.4720 0.000007748
+
+Lambda: 0.77662, LR test value: 89.466, p-value: < 2.22e-16
+Asymptotic standard error: 0.051284
+    z-value: 15.143, p-value: < 2.22e-16
+Wald statistic: 229.32, p-value: < 2.22e-16
+
+Log likelihood: -508.1399 for error model
+ML residual variance (sigma squared): 8.6864, (sigma: 2.9473)
+Nagelkerke pseudo-R-squared: 0.86498 
+Number of observations: 197 
+Number of parameters estimated: 11 
+AIC: 1038.3, (AIC for lm: 1125.7)
+
+
+--- Diagnosztikai próbák ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  6.87081111 0.5506333                 TRUE
+        Moran's I a reziduálisokon -0.01693192 0.6069882                 TRUE
+     Kolmogorov-Smirnov normalitás  0.03846289 0.9326407                 TRUE
+           Shapiro-Wilk normalitás  0.99669049 0.9508195                 TRUE
+
+====================================================================
+MODELL: SDEM (k = 9 | df = 21 | AIC = 1017.9 | BIC = 1086.8)
+Változók: N65_XAR21, UNI_AR, SZJA_2020, GZDSZRV21, N30_39AR21, N40_49AR21, STADIONYN, ISMRESZ100, CIVIL 
+==================================================================== 
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + SZJA_2020 +     GZDSZRV21 + N30_39AR21 + N40_49AR21 + STADIONYN + ISMRESZ100 +     CIVIL, data = data, listw = listw, etype = "emixed")
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-7.435297 -1.712898  0.076724  1.754034  6.989521 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                  Estimate  Std. Error z value  Pr(>|z|)
+(Intercept)    131.4712484  17.9700965  7.3161 2.554e-13
+N65_XAR21       -1.2044504   0.1387949 -8.6779 < 2.2e-16
+UNI_AR          -0.4675160   0.0825395 -5.6642 1.478e-08
+SZJA_2020       -0.0080648   0.0015320 -5.2644 1.407e-07
+GZDSZRV21        0.0190098   0.0053150  3.5766 0.0003480
+N30_39AR21      -1.5652418   0.3466934 -4.5148 6.338e-06
+N40_49AR21      -2.0105879   0.3621869 -5.5512 2.836e-08
+STADIONYN        0.0638279   0.0508853  1.2543 0.2097153
+ISMRESZ100      -0.7503666   0.3518970 -2.1323 0.0329783
+CIVIL            1.3697666   0.2199581  6.2274 4.742e-10
+lag.N65_XAR21   -0.2346957   0.2963093 -0.7921 0.4283238
+lag.UNI_AR      -0.1021333   0.2001703 -0.5102 0.6098891
+lag.SZJA_2020    0.0125176   0.0031329  3.9955 6.456e-05
+lag.GZDSZRV21    0.0040394   0.0114185  0.3538 0.7235186
+lag.N30_39AR21  -0.0334841   0.8148502 -0.0411 0.9672222
+lag.N40_49AR21  -0.3244709   0.8665329 -0.3744 0.7080716
+lag.STADIONYN    0.3817245   0.1158559  3.2948 0.0009848
+lag.ISMRESZ100  -3.7126478   0.9950408 -3.7312 0.0001906
+lag.CIVIL       -0.2404098   0.4266195 -0.5635 0.5730789
+
+Lambda: 0.68441, LR test value: 65.32, p-value: 6.6613e-16
+Asymptotic standard error: 0.063637
+    z-value: 10.755, p-value: < 2.22e-16
+Wald statistic: 115.67, p-value: < 2.22e-16
+
+Log likelihood: -487.9441 for error model
+ML residual variance (sigma squared): 7.4024, (sigma: 2.7207)
+Nagelkerke pseudo-R-squared: 0.89001 
+Number of observations: 197 
+Number of parameters estimated: 21 
+AIC: 1017.9, (AIC for lm: 1081.2)
+
+
+--- Diagnosztikai próbák ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 15.14937847 0.6516859                 TRUE
+        Moran's I a reziduálisokon -0.02123488 0.6445099                 TRUE
+     Kolmogorov-Smirnov normalitás  0.05132333 0.6771338                 TRUE
+           Shapiro-Wilk normalitás  0.99346780 0.5356977                 TRUE
+
+--- Spillover hatások (impacts) ---
+Impact measures (SDEM, glht, n):
+                       Direct    Indirect        Total
+N65_XAR21 dy/dx  -1.204450444 -0.23469573 -1.439146176
+UNI_AR dy/dx     -0.467516000 -0.10213327 -0.569649266
+SZJA_2020 dy/dx  -0.008064753  0.01251758  0.004452824
+GZDSZRV21 dy/dx   0.019009756  0.00403941  0.023049166
+N30_39AR21 dy/dx -1.565241808 -0.03348415 -1.598725955
+N40_49AR21 dy/dx -2.010587919 -0.32447089 -2.335058807
+STADIONYN dy/dx   0.063827916  0.38172446  0.445552374
+ISMRESZ100 dy/dx -0.750366570 -3.71264784 -4.463014412
+CIVIL dy/dx       1.369766595 -0.24040981  1.129356786
+========================================================
+Standard errors:
+                      Direct    Indirect       Total
+N65_XAR21 dy/dx  0.138794939 0.296309325 0.327366148
+UNI_AR dy/dx     0.082539468 0.200170328 0.245257674
+SZJA_2020 dy/dx  0.001531954 0.003132922 0.003336032
+GZDSZRV21 dy/dx  0.005314972 0.011418496 0.012334723
+N30_39AR21 dy/dx 0.346693446 0.814850187 0.879723228
+N40_49AR21 dy/dx 0.362186902 0.866532916 0.994290628
+STADIONYN dy/dx  0.050885301 0.115855939 0.150305561
+ISMRESZ100 dy/dx 0.351896956 0.995040800 1.203031430
+CIVIL dy/dx      0.219958115 0.426619454 0.476724525
+========================================================
+Z-values:
+                    Direct   Indirect     Total
+N65_XAR21 dy/dx  -8.677913 -0.7920633 -4.396136
+UNI_AR dy/dx     -5.664151 -0.5102318 -2.322656
+SZJA_2020 dy/dx  -5.264356  3.9954958  1.334767
+GZDSZRV21 dy/dx   3.576643  0.3537602  1.868641
+N30_39AR21 dy/dx -4.514772 -0.0410924 -1.817306
+N40_49AR21 dy/dx -5.551244 -0.3744473 -2.348467
+STADIONYN dy/dx   1.254349  3.2948199  2.964311
+ISMRESZ100 dy/dx -2.132347 -3.7311514 -3.709807
+CIVIL dy/dx       6.227397 -0.5635228  2.368992
+
+p-values:
+                 Direct           Indirect    Total      
+N65_XAR21 dy/dx  < 2.22e-16       0.42832379  0.000011019
+UNI_AR dy/dx     0.00000001477544 0.60988908  0.02019763 
+SZJA_2020 dy/dx  0.00000014068142 0.000064559 0.18195272 
+GZDSZRV21 dy/dx  0.00034804       0.72351859  0.06167281 
+N30_39AR21 dy/dx 0.00000633849690 0.96722224  0.06917033 
+N40_49AR21 dy/dx 0.00000002836436 0.70807158  0.01885087 
+STADIONYN dy/dx  0.20971526       0.00098485  0.00303362 
+ISMRESZ100 dy/dx 0.03297830       0.00019061  0.00020742 
+CIVIL dy/dx      0.00000000047425 0.57307891  0.01783662 
+
+
+====================================================================
+MODELL: SDM (k = 8 | df = 19 | AIC = 1025.5 | BIC = 1087.8)
+Változók: N65_XAR21, UNI_AR, SZJA_2020, GZDSZRV21, N30_39AR21, N40_49AR21, ISMRESZ100, CIVIL 
+==================================================================== 
+
+Call:lagsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + SZJA_2020 +     GZDSZRV21 + N30_39AR21 + N40_49AR21 + ISMRESZ100 + CIVIL,     data = data, listw = listw, type = "mixed")
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-8.426473 -1.587058  0.043041  1.859984  7.121525 
+
+Type: mixed 
+Coefficients: (asymptotic standard errors) 
+                 Estimate Std. Error z value        Pr(>|z|)
+(Intercept)    43.7569416 13.3295706  3.2827       0.0010282
+N65_XAR21      -1.2186954  0.1462286 -8.3342       < 2.2e-16
+UNI_AR         -0.4972826  0.0782961 -6.3513 0.0000000002135
+SZJA_2020      -0.0097126  0.0016503 -5.8854 0.0000000039702
+GZDSZRV21       0.0196883  0.0056792  3.4667       0.0005268
+N30_39AR21     -1.5450321  0.3601067 -4.2905 0.0000178284376
+N40_49AR21     -1.8928056  0.3689780 -5.1299 0.0000002899580
+ISMRESZ100     -0.4438214  0.3322837 -1.3357       0.1816570
+CIVIL           1.3519284  0.2412557  5.6037 0.0000000209804
+lag.N65_XAR21   0.5157281  0.2373910  2.1725       0.0298191
+lag.UNI_AR     -0.0079019  0.1656261 -0.0477       0.9619480
+lag.SZJA_2020   0.0136727  0.0024286  5.6299 0.0000000180359
+lag.GZDSZRV21  -0.0077080  0.0086505 -0.8910       0.3729046
+lag.N30_39AR21  0.5440653  0.7200779  0.7556       0.4499104
+lag.N40_49AR21  1.6895178  0.6258596  2.6995       0.0069441
+lag.ISMRESZ100 -2.8867733  0.7931891 -3.6395       0.0002732
+lag.CIVIL      -0.4170592  0.3239877 -1.2873       0.1980007
+
+Rho: 0.65928, LR test value: 67.254, p-value: 2.2204e-16
+Asymptotic standard error: 0.06447
+    z-value: 10.226, p-value: < 2.22e-16
+Wald statistic: 104.57, p-value: < 2.22e-16
+
+Log likelihood: -493.7297 for mixed model
+ML residual variance (sigma squared): 7.9306, (sigma: 2.8161)
+Nagelkerke pseudo-R-squared: 0.88336 
+Number of observations: 197 
+Number of parameters estimated: 19 
+AIC: 1025.5, (AIC for lm: 1090.7)
+LM test for residual autocorrelation
+test value: 0.30236, p-value: 0.5824
+
+
+--- Diagnosztikai próbák ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 16.42876635 0.4234574                 TRUE
+        Moran's I a reziduálisokon -0.01021681 0.5467653                 TRUE
+     Kolmogorov-Smirnov normalitás  0.04581606 0.8026782                 TRUE
+           Shapiro-Wilk normalitás  0.99405553 0.6203368                 TRUE
+
+--- Spillover hatások (impacts) ---
+Impact measures (mixed, exact):
+                       Direct    Indirect       Total
+N65_XAR21 dy/dx  -1.274820732 -0.78834338 -2.06316411
+UNI_AR dy/dx     -0.562774698 -0.91990965 -1.48268435
+SZJA_2020 dy/dx  -0.008294627  0.01991729  0.01162267
+GZDSZRV21 dy/dx   0.020716641  0.01444470  0.03516134
+N30_39AR21 dy/dx -1.637596946 -1.30017695 -2.93777389
+N40_49AR21 dy/dx -1.806659209  1.21002239 -0.59663682
+ISMRESZ100 dy/dx -1.063998881 -8.71108479 -9.77508367
+CIVIL dy/dx       1.444434170  1.29934737  2.74378154
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                      Direct    Indirect       Total
+N65_XAR21 dy/dx  0.144495439 0.495780959 0.514466006
+UNI_AR dy/dx     0.084950701 0.475564378 0.521807893
+SZJA_2020 dy/dx  0.001578137 0.005619175 0.005577498
+GZDSZRV21 dy/dx  0.005588126 0.019696499 0.020712959
+N30_39AR21 dy/dx 0.342163602 1.768888833 1.811363982
+N40_49AR21 dy/dx 0.360527267 1.449262633 1.538211737
+ISMRESZ100 dy/dx 0.388217112 2.801716659 3.018916611
+CIVIL dy/dx      0.226015267 0.666885344 0.689358034
+
+Simulated z-values:
+                    Direct   Indirect      Total
+N65_XAR21 dy/dx  -8.859606 -1.6223186 -4.0517494
+UNI_AR dy/dx     -6.599822 -1.9863879 -2.8848066
+SZJA_2020 dy/dx  -5.196428  3.5568680  2.1131327
+GZDSZRV21 dy/dx   3.730548  0.8336437  1.7991941
+N30_39AR21 dy/dx -4.872939 -0.7343613 -1.6376311
+N40_49AR21 dy/dx -5.087747  0.9058956 -0.3389592
+ISMRESZ100 dy/dx -2.789300 -3.2592790 -3.3834755
+CIVIL dy/dx       6.445846  2.0246223  4.0719778
+
+Simulated p-values:
+                 Direct            Indirect  Total      
+N65_XAR21 dy/dx  < 2.22e-16        0.1047352 0.000050836
+UNI_AR dy/dx     0.000000000041165 0.0469903 0.00391654 
+SZJA_2020 dy/dx  0.000000203154414 0.0003753 0.03458941 
+GZDSZRV21 dy/dx  0.00019106        0.4044818 0.07198798 
+N30_39AR21 dy/dx 0.000001099500888 0.4627286 0.10149867 
+N40_49AR21 dy/dx 0.000000362341406 0.3649911 0.73464046 
+ISMRESZ100 dy/dx 0.00528221        0.0011170 0.00071575 
+CIVIL dy/dx      0.000000000114957 0.0429062 0.000046616

@@ -1,0 +1,24 @@
+==============================================================================
+Fidesz–KDNP Település (Modellenkénti Backward) 2022 – Adatbetöltés és Queen súlymátrix
+Generálva: 2026-12-15 13:27:46
+==============================================================================
+
+Betöltött shapefile: C:/Users/hp/Antigravity/Spatial Regression/shape_file_telepules/2022/telepules.shp 
+Települések száma (N): 3177 | Változók száma: 104 
+Endogén változó: FIDESZ_LA | Jelölt exogén változók száma: 52 
+Ritkamátrixos (Matrix + trW) gyorsítás aktiválva (N > 500).
+Neighbour list object:
+Number of regions: 3177 
+Number of nonzero links: 18546 
+Percentage nonzero weights: 0.1837451 
+Average number of links: 5.837583 
+Link number distribution:
+
+  1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  20 
+  6  40 229 509 720 668 463 272 144  60  28  20   7   2   4   1   1   2   1 
+6 least connected regions:
+891 1024 1072 1283 1667 1934 with 1 link
+1 most connected region:
+698 with 20 links
+
+Queen szomszédság / GAL egyezés: TRUE 

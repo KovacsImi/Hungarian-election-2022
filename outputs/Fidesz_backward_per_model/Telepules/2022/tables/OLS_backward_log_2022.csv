@@ -1,0 +1,53 @@
+Stage,Action,Variable,Metric,Reason
+2_alias,dropped,POPULATION,,Tökéletes lineáris függőség (stats::alias)
+3_korrelacio,dropped,N19_X,0.9999,Extrém páronkénti korreláció N15_X változóval (|r| = 0.9999 >= 0.98)
+3_korrelacio,dropped,N15_X,0.9999,Extrém páronkénti korreláció ALT8 változóval (|r| = 0.9999 >= 0.98)
+3_korrelacio,dropped,ALLNEP19,0.9998,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9998 >= 0.98)
+3_korrelacio,dropped,N30_X,0.9993,Extrém páronkénti korreláció ALT8 változóval (|r| = 0.9993 >= 0.98)
+3_korrelacio,dropped,ALT8,0.9989,Extrém páronkénti korreláció KOZEP változóval (|r| = 0.9989 >= 0.98)
+3_korrelacio,dropped,N40_49,0.9985,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9985 >= 0.98)
+3_korrelacio,dropped,N50_64,0.9973,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9973 >= 0.98)
+3_korrelacio,dropped,VAROS2020,0.9969,Extrém páronkénti korreláció VAROSYN változóval (|r| = 0.9969 >= 0.98)
+3_korrelacio,dropped,N65_X,0.9961,Extrém páronkénti korreláció KOZEP változóval (|r| = 0.9961 >= 0.98)
+3_korrelacio,dropped,KOZEP,0.9952,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9952 >= 0.98)
+3_korrelacio,dropped,N0_17,0.9947,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9947 >= 0.98)
+3_korrelacio,dropped,N30_39,0.9946,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9946 >= 0.98)
+3_korrelacio,dropped,N18_29,0.9943,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9943 >= 0.98)
+3_korrelacio,dropped,SZJA,0.9897,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9897 >= 0.98)
+3_korrelacio,dropped,GZDSZRV10,0.988,Extrém páronkénti korreláció GZDSZRV21 változóval (|r| = 0.9880 >= 0.98)
+3_korrelacio,dropped,GAZD_SZERV,0.9831,Extrém páronkénti korreláció UNI változóval (|r| = 0.9831 >= 0.98)
+3_korrelacio,dropped,GAZFUTES,0.9823,Extrém páronkénti korreláció GAZFOGY változóval (|r| = 0.9823 >= 0.98)
+3_korrelacio,dropped,GAZFOGY,0.9822,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9822 >= 0.98)
+3_korrelacio,dropped,DOCTOR,0.9813,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9813 >= 0.98)
+4_kvazi_alias,dropped,N0_17AR21,4254725378.361,Numerikus kvázi-alias a teljes modellben (VIF = 4254725378.4 > 10000)
+4b_start_cap,dropped,STADIONYN,0.9202,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.9202)"
+4b_start_cap,dropped,MUNKA365,0.6903,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.6903)"
+4b_start_cap,dropped,JARHIVYN,0.6729,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.6729)"
+5_backward_p_bic,dropped,KULTREND10,0.6419,OLS p = 0.6419 | BIC: 22382.95 -> 22375.11 (Delta = -7.85)
+5_backward_p_bic,dropped,ISMRESZ100,0.6657,OLS p = 0.6657 | BIC: 22375.11 -> 22367.23 (Delta = -7.88)
+5_backward_p_bic,dropped,KOZMUNKA,0.384,OLS p = 0.3840 | BIC: 22367.23 -> 22359.93 (Delta = -7.30)
+5_backward_p_bic,dropped,VAROSYN,0.3261,OLS p = 0.3261 | BIC: 22359.93 -> 22352.84 (Delta = -7.09)
+5_backward_p_bic,dropped,KORMABYN,0.3916,OLS p = 0.3916 | BIC: 22352.84 -> 22345.52 (Delta = -7.32)
+5_backward_p_bic,dropped,USZODAYN,0.3574,OLS p = 0.3574 | BIC: 22345.52 -> 22338.31 (Delta = -7.21)
+5_backward_p_bic,dropped,ALT_YN,0.2566,OLS p = 0.2566 | BIC: 22338.31 -> 22331.54 (Delta = -6.77)
+5_backward_p_bic,dropped,GAZYN,0.1954,OLS p = 0.1954 | BIC: 22331.54 -> 22325.16 (Delta = -6.38)
+5_backward_p_bic,dropped,CIVIL,0.2271,OLS p = 0.2271 | BIC: 22325.16 -> 22318.57 (Delta = -6.59)
+5_backward_p_bic,dropped,MUNKNEL21,0.1747,OLS p = 0.1747 | BIC: 22318.57 -> 22312.36 (Delta = -6.21)
+5_backward_p_bic,dropped,SZJA1000,0.0943,OLS p = 0.0943 | BIC: 22312.36 -> 22307.11 (Delta = -5.25)
+5_backward_p_bic,dropped,N18_29AR21,0.0564,OLS p = 0.0564 | BIC: 22307.11 -> 22302.71 (Delta = -4.40)
+5_backward_p_bic,dropped,GZDSZRV21,0.0356,OLS p = 0.0356 | BIC: 22302.71 -> 22299.09 (Delta = -3.62)
+5_backward_p_bic,dropped,ALT8_AR,0.0083,OLS p = 0.0083 | BIC: 22299.09 -> 22298.02 (Delta = -1.07)
+5_backward_p_bic,dropped,SZJA_2020,0.0068,OLS p = 0.0068 | BIC: 22298.02 -> 22297.32 (Delta = -0.70)
+6_vif_szures,dropped,UNI,10.3807,Iteratív VIF-szűrés (VIF = 10.38 >= 5.0)
+8_vegleges,selected,N65_XAR21,0,"Bent maradt OLS modellben (VIF = 1.67, p_eff = 0.0000)"
+8_vegleges,selected,UNI_AR,0,"Bent maradt OLS modellben (VIF = 1.89, p_eff = 0.0000)"
+8_vegleges,selected,POP21,0.0087,"Bent maradt OLS modellben (VIF = 1.38, p_eff = 0.0087)"
+8_vegleges,selected,KOZFOG21,0,"Bent maradt OLS modellben (VIF = 1.97, p_eff = 0.0000)"
+8_vegleges,selected,DOCTOR1000,0.0004,"Bent maradt OLS modellben (VIF = 1.72, p_eff = 0.0004)"
+8_vegleges,selected,MUNKA180,0.0001,"Bent maradt OLS modellben (VIF = 1.59, p_eff = 0.0001)"
+8_vegleges,selected,N50_64AR21,0,"Bent maradt OLS modellben (VIF = 1.35, p_eff = 0.0000)"
+8_vegleges,selected,N30_39AR21,0.0001,"Bent maradt OLS modellben (VIF = 1.35, p_eff = 0.0001)"
+8_vegleges,selected,N40_49AR21,0,"Bent maradt OLS modellben (VIF = 1.50, p_eff = 0.0000)"
+8_vegleges,selected,KOZEP_AR,0,"Bent maradt OLS modellben (VIF = 1.71, p_eff = 0.0000)"
+8_vegleges,selected,DOCTORYN,0,"Bent maradt OLS modellben (VIF = 2.17, p_eff = 0.0000)"
+8_vegleges,selected,NONPROFIT,0.0021,"Bent maradt OLS modellben (VIF = 1.17, p_eff = 0.0021)"

@@ -374,14 +374,20 @@ run_spatial_dependence_tests <- function(ols_model, listw) {
 #' @param listw `listw` súlymátrix.
 #' @param extra_args További névvel ellátott argumentumok listája.
 #' @param tol_fallback Szingularitási hiba esetén alkalmazott `tol.solve` küszöb.
+#' @param trs Opcionális `spatialreg::trW()` nyomelem-vektor (`N > 500` ritkamátrixos gyorsításhoz).
 #' @return Becsült modellobjektum (`$call` mezőkkel `stargazer`-re normalizálva).
 run_spatial_fit_call <- function(fn_name,
                                  reg_formula,
                                  data,
                                  listw,
                                  extra_args = list(),
-                                 tol_fallback = 1e-25) {
+                                 tol_fallback = 1e-25,
+                                 trs = NULL) {
   fn_obj <- getExportedValue("spatialreg", fn_name)
+  if (length(listw$neighbours) > 500L && !identical(fn_name, "lmSLX")) {
+    if (!"method" %in% names(extra_args)) extra_args$method <- "Matrix"
+    if (!is.null(trs) && !"trs" %in% names(extra_args)) extra_args$trs <- quote(trs)
+  }
   base_args <- c(list(formula = reg_formula, data = quote(data), listw = quote(listw)), extra_args)
 
   mod <- tryCatch(
@@ -721,10 +727,11 @@ run_model_diagnostics <- function(model,
 
       # Közös színskála a külön PNG-be mentett megfigyelt és illesztett térképhez
       val_range <- range(c(map_sf$observed_val, map_sf$fitted_val), na.rm = TRUE)
+      border_lw <- if (nrow(map_sf) > 500L) 0.04 else 0.18
 
       build_value_map <- function(col_name, map_title) {
         ggplot2::ggplot(map_sf) +
-          ggplot2::geom_sf(ggplot2::aes(fill = .data[[col_name]]), color = "grey35", linewidth = 0.18) +
+          ggplot2::geom_sf(ggplot2::aes(fill = .data[[col_name]]), color = "grey35", linewidth = border_lw) +
           ggplot2::scale_fill_distiller(palette = "YlOrRd", direction = 1, limits = val_range, name = "%") +
           ggplot2::labs(title = map_title) +
           ggplot2::theme_void(base_size = 12) +
@@ -743,7 +750,7 @@ run_model_diagnostics <- function(model,
       # Reziduális térkép szimmetrikus divergens színskálával
       max_abs_res <- max(abs(map_sf$residual_val), na.rm = TRUE)
       p_res_map <- ggplot2::ggplot(map_sf) +
-        ggplot2::geom_sf(ggplot2::aes(fill = residual_val), color = "grey35", linewidth = 0.18) +
+        ggplot2::geom_sf(ggplot2::aes(fill = residual_val), color = "grey35", linewidth = border_lw) +
         ggplot2::scale_fill_gradient2(
           low = "#2166AC", mid = "#F7F7F7", high = "#B2182B",
           midpoint = 0, limits = c(-max_abs_res, max_abs_res),

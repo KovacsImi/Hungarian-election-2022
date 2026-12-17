@@ -1,0 +1,23 @@
+==============================================================================
+Fidesz–KDNP 2018 – Modellenkénti változó-szelekciós mátrix (*p<0.05; **p<0.01; ***p<0.001)
+Generálva: 2026-12-15 12:45:27
+==============================================================================
+
+   Variable                                 Valtozo       OLS                                SLX         SAR          SEM                               SDEM                             SDM
+  N65_XAR18                  65 év felettiek aránya  -0.59***            X: -1.03*** | WX: -0.12    -0.50***     -0.77***            X: -1.01*** | WX: -0.16       X: -0.99*** | WX: 1.04***
+     UNI_AR          Felsőfokú végzettségűek aránya   -0.36**           X: -0.32** | WX: -0.68**           —            —         X: -0.30*** | WX: -0.74***           X: -0.19* | WX: -0.14
+  GZDSZRV18   Gazdasági szervezetek száma 1000 főre    0.02**             X: 0.05*** | WX: 0.04*           —       0.02**              X: 0.04*** | WX: 0.03         X: 0.02*** | WX: 0.0059
+ TERULET_KM                    Járás területe (km²) 0.0096***                                  —   0.0052***            —                                  —                               —
+ RESZVENYTA           Részvénytársaságok száma (db)   -0.02**                                  —           —            —                                  —        X: 0.0022 | WX: -0.04***
+   PHARMACY   Közforgalmú gyógyszertárak száma (db)  -0.24***                                  —    -0.29***            —            X: -0.17*** | WX: -0.11          X: -0.16*** | WX: 0.09
+   KOZFOG18    Közfoglalkoztatottak száma 1000 főre         —             X: 0.04 | WX: -0.17***           —            —             X: 0.04 | WX: -0.13***                               —
+        UNI          Egyetemet végzettek száma (fő)         —       X: -0.0001** | WX: -0.0002**           —            —                                  —                               —
+    JOV_ADO                                 JOV_ADO         — X: -0.000010*** | WX: -0.000023***           —            — X: -0.000009*** | WX: -0.000023***                               —
+    LIBRARY        Települési könyvtárak száma (db)         —              X: 0.03 | WX: 0.19***           —            —              X: 0.05 | WX: 0.16***                               —
+ IPAR_ADO_A               Iparűzési adóbevétel / fő         —     X: -0.000049** | WX: 0.000064* -0.000037** -0.000051***     X: -0.000027* | WX: 0.000091** X: -0.000047*** | WX: 0.0001***
+ FAC_INTEZ2  Közigazgatási ügyfélszolgálat faktor 2         —               X: 0.63* | WX: 1.63*           —            —                                  —                               —
+     VAROS2           Városok száma a járásban (db)         —            X: -0.0020 | WX: 1.33**           —            —                                  —                               —
+ DOCTOR1000             Háziorvosok száma 1000 főre         —                                  —       7.92*      13.29**                                  —        X: 10.18* | WX: -19.11**
+  SZJA_2018 1 főre jutó SZJA adóalap 1000 forintban         —                                  —           —     -0.01***                                  —                               —
+ N50_64AR18                     50–64 évesek aránya         —                                  —           —       -0.74*                                  —                               —
+  CULT_PROG      Kulturális rendezvények száma (db)         —                                  —           —   -0.0011***                                  —                               —

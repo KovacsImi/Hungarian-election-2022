@@ -1,0 +1,233 @@
+==============================================================================
+Fidesz–KDNP Település (Modellenkénti Backward) – 2018 (SDM) vs. 2022 (SEM) összegzés
+Generálva: 2026-12-15 13:35:58
+==============================================================================
+
+=== 2018-AS NYERTES ÉS OLS PÁRJA (FIDESZ18_A, modell: SDM) ===
+--- OLS18 (nyers) ---
+
+Call:
+stats::lm(formula = FIDESZ18_A ~ UNI_AR + GZDSZRV21 + MUNKNEL21 + 
+    KOZFOG21 + DOCTOR1000 + N0_17AR21 + N30_39AR21 + KOZEP_AR + 
+    ALT8_AR + DOCTORYN, data = prep18_raw$data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-40.122  -5.664   0.111   5.684  42.388 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 61.011922   2.141070  28.496  < 2e-16 ***
+UNI_AR      -0.536906   0.041597 -12.907  < 2e-16 ***
+GZDSZRV21    0.008320   0.001338   6.218 5.69e-10 ***
+MUNKNEL21   -0.053986   0.007174  -7.525 6.84e-14 ***
+KOZFOG21    -0.019433   0.005167  -3.761 0.000172 ***
+DOCTOR1000   2.629364   0.408923   6.430 1.47e-10 ***
+N0_17AR21    0.280572   0.041348   6.786 1.37e-11 ***
+N30_39AR21   0.290001   0.076927   3.770 0.000166 ***
+KOZEP_AR    -0.222955   0.021604 -10.320  < 2e-16 ***
+ALT8_AR      0.184963   0.022301   8.294  < 2e-16 ***
+DOCTORYN    -5.293626   0.499113 -10.606  < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 8.824 on 3166 degrees of freedom
+Multiple R-squared:  0.3331,	Adjusted R-squared:  0.331 
+F-statistic: 158.1 on 10 and 3166 DF,  p-value: < 2.2e-16
+
+
+--- SDM18 (nyers) ---
+
+Call:lagsarlm(formula = FIDESZ18_A ~ UNI_AR + GZDSZRV21 + MUNKNEL21 +     KOZFOG21 + DOCTOR1000 + N0_17AR21 + N30_39AR21 + KOZEP_AR +     ALT8_AR + DOCTORYN, data = data, listw = listw, type = "mixed", 
+    method = "Matrix", trs = trs)
+
+Residuals:
+        Min          1Q      Median          3Q         Max 
+-39.0413395  -4.3144593   0.0032285   4.5693650  37.7419291 
+
+Type: mixed 
+Coefficients: (numerical Hessian approximate standard errors) 
+                 Estimate Std. Error  z value        Pr(>|z|)
+(Intercept)    33.9656340  4.0407266   8.4058       < 2.2e-16
+UNI_AR         -0.4046830  0.0390565 -10.3615       < 2.2e-16
+GZDSZRV21       0.0034589  0.0012105   2.8574       0.0042713
+MUNKNEL21       0.0074985  0.0076021   0.9864       0.3239463
+KOZFOG21        0.0191559  0.0058677   3.2647       0.0010960
+DOCTOR1000      1.1260125  0.3680937   3.0590       0.0022205
+N0_17AR21       0.2276312  0.0380767   5.9782 0.0000000022558
+N30_39AR21      0.2788368  0.0665220   4.1916 0.0000276939329
+KOZEP_AR       -0.1145447  0.0197198  -5.8086 0.0000000062993
+ALT8_AR         0.1813209  0.0202234   8.9659       < 2.2e-16
+DOCTORYN       -2.7782919  0.4685930  -5.9290 0.0000000030477
+lag.UNI_AR      0.1126845  0.0687198   1.6398       0.1010537
+lag.GZDSZRV21   0.0110882  0.0026717   4.1502 0.0000332190325
+lag.MUNKNEL21  -0.0652579  0.0116791  -5.5876 0.0000000230235
+lag.KOZFOG21   -0.0552404  0.0086993  -6.3500 0.0000000002154
+lag.DOCTOR1000  2.8744198  0.7910459   3.6337       0.0002794
+lag.N0_17AR21   0.0377820  0.0726916   0.5198       0.6032324
+lag.N30_39AR21  0.0582407  0.1408608   0.4135       0.6792678
+lag.KOZEP_AR   -0.1409768  0.0369744  -3.8128       0.0001374
+lag.ALT8_AR    -0.0735156  0.0372102  -1.9757       0.0481908
+lag.DOCTORYN   -3.5303393  0.7870685  -4.4854 0.0000072767704
+
+Rho: 0.50647, LR test value: 511.03, p-value: < 2.22e-16
+Approximate (numerical Hessian) standard error: 0.020451
+    z-value: 24.765, p-value: < 2.22e-16
+Wald statistic: 613.3, p-value: < 2.22e-16
+
+Log likelihood: -10966.51 for mixed model
+ML residual variance (sigma squared): 55.389, (sigma: 7.4424)
+Nagelkerke pseudo-R-squared: 0.49879 
+Number of observations: 3177 
+Number of parameters estimated: 23 
+AIC: 21979, (AIC for lm: 22488)
+
+
+--- SDM18 (standardizált) ---
+
+Call:lagsarlm(formula = FIDESZ18_A ~ UNI_AR + GZDSZRV21 + MUNKNEL21 +     KOZFOG21 + DOCTOR1000 + N0_17AR21 + N30_39AR21 + KOZEP_AR +     ALT8_AR + DOCTORYN, data = data, listw = listw, type = "mixed", 
+    method = "Matrix", trs = trs)
+
+Residuals:
+        Min          1Q      Median          3Q         Max 
+-3.61898552 -0.39993429  0.00029931  0.42356299  3.49853505 
+
+Type: mixed 
+Coefficients: (numerical Hessian approximate standard errors) 
+                Estimate Std. Error  z value        Pr(>|z|)
+(Intercept)     0.027487   0.012767   2.1530       0.0313182
+UNI_AR         -0.215155   0.020765 -10.3615       < 2.2e-16
+GZDSZRV21       0.039528   0.013834   2.8574       0.0042713
+MUNKNEL21       0.021091   0.021382   0.9864       0.3239449
+KOZFOG21        0.074943   0.022956   3.2647       0.0010959
+DOCTOR1000      0.057994   0.018958   3.0591       0.0022204
+N0_17AR21       0.102270   0.017107   5.9782 0.0000000022557
+N30_39AR21      0.056979   0.013593   4.1916 0.0000276935194
+KOZEP_AR       -0.101505   0.017475  -5.8086 0.0000000062981
+ALT8_AR         0.212521   0.023703   8.9659       < 2.2e-16
+DOCTORYN       -0.128789   0.021722  -5.9291 0.0000000030469
+lag.UNI_AR      0.059910   0.036534   1.6399       0.1010346
+lag.GZDSZRV21   0.126716   0.030532   4.1503 0.0000331983798
+lag.MUNKNEL21  -0.183547   0.032848  -5.5877 0.0000000230035
+lag.KOZFOG21   -0.216114   0.034033  -6.3501 0.0000000002152
+lag.DOCTOR1000  0.148044   0.040741   3.6338       0.0002793
+lag.N0_17AR21   0.016975   0.032658   0.5198       0.6032238
+lag.N30_39AR21  0.011901   0.028784   0.4135       0.6792654
+lag.KOZEP_AR   -0.124928   0.032763  -3.8130       0.0001373
+lag.ALT8_AR    -0.086166   0.043613  -1.9757       0.0481893
+lag.DOCTORYN   -0.163650   0.036482  -4.4857 0.0000072659340
+
+Rho: 0.50647, LR test value: 511.03, p-value: < 2.22e-16
+Approximate (numerical Hessian) standard error: 0.020425
+    z-value: 24.796, p-value: < 2.22e-16
+Wald statistic: 614.86, p-value: < 2.22e-16
+
+Log likelihood: -3410.245 for mixed model
+ML residual variance (sigma squared): 0.47594, (sigma: 0.68988)
+Nagelkerke pseudo-R-squared: 0.49879 
+Number of observations: 3177 
+Number of parameters estimated: 23 
+AIC: 6866.5, (AIC for lm: 7375.5)
+
+
+=== 2022-ES NYERTES ÉS OLS PÁRJA (FIDESZ_LA, modell: SEM) ===
+--- OLS22 (nyers) ---
+
+Call:
+stats::lm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + SZJA_2020 + 
+    KOZFOG21 + N18_29AR21 + N50_64AR21 + N30_39AR21 + N40_49AR21 + 
+    KOZEP_AR, data = prep_raw$data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-43.675  -4.618   0.201   4.873  38.072 
+
+Coefficients:
+               Estimate  Std. Error t value Pr(>|t|)    
+(Intercept) 113.9407217   3.9316694  28.980  < 2e-16 ***
+N65_XAR21    -0.3857035   0.0468586  -8.231 2.68e-16 ***
+UNI_AR       -0.6054530   0.0244792 -24.733  < 2e-16 ***
+SZJA_2020    -0.0005071   0.0006046  -0.839   0.4017    
+KOZFOG21      0.0348167   0.0065762   5.294 1.28e-07 ***
+N18_29AR21   -0.1943760   0.0829367  -2.344   0.0192 *  
+N50_64AR21   -0.2461805   0.0516675  -4.765 1.98e-06 ***
+N30_39AR21   -0.3620338   0.0904156  -4.004 6.37e-05 ***
+N40_49AR21   -0.3643044   0.0773794  -4.708 2.61e-06 ***
+KOZEP_AR     -0.3154452   0.0223132 -14.137  < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 8.035 on 3167 degrees of freedom
+Multiple R-squared:  0.476,	Adjusted R-squared:  0.4745 
+F-statistic: 319.7 on 9 and 3167 DF,  p-value: < 2.2e-16
+
+
+--- SEM22 (nyers) ---
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + SZJA_2020 +     KOZFOG21 + N18_29AR21 + N50_64AR21 + N30_39AR21 + N40_49AR21 +     KOZEP_AR, data = data, listw = listw, method = "Matrix",     trs = trs)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-43.650885  -3.663871   0.096014   4.065510  31.391456 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+               Estimate  Std. Error  z value        Pr(>|z|)
+(Intercept) 114.4091253   3.5048708  32.6429       < 2.2e-16
+N65_XAR21    -0.4243196   0.0415526 -10.2116       < 2.2e-16
+UNI_AR       -0.5288530   0.0263689 -20.0559       < 2.2e-16
+SZJA_2020    -0.0024051   0.0006670  -3.6059       0.0003111
+KOZFOG21      0.0396908   0.0068604   5.7855 0.0000000072288
+N18_29AR21   -0.2042017   0.0718720  -2.8412       0.0044946
+N50_64AR21   -0.2498439   0.0465647  -5.3655 0.0000000807174
+N30_39AR21   -0.4151251   0.0799394  -5.1930 0.0000002069320
+N40_49AR21   -0.4270256   0.0698620  -6.1124 0.0000000009813
+KOZEP_AR     -0.2531520   0.0208487 -12.1424       < 2.2e-16
+
+Lambda: 0.57925, LR test value: 720.21, p-value: < 2.22e-16
+Approximate (numerical Hessian) standard error: 0.018816
+    z-value: 30.786, p-value: < 2.22e-16
+Wald statistic: 947.75, p-value: < 2.22e-16
+
+Log likelihood: -10763.07 for error model
+ML residual variance (sigma squared): 47.836, (sigma: 6.9164)
+Nagelkerke pseudo-R-squared: 0.58231 
+Number of observations: 3177 
+Number of parameters estimated: 12 
+AIC: 21550, (AIC for lm: 22268)
+
+
+--- SEM22 (standardizált) ---
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + SZJA_2020 +     KOZFOG21 + N18_29AR21 + N50_64AR21 + N30_39AR21 + N40_49AR21 +     KOZEP_AR, data = data, listw = listw, method = "Matrix",     trs = trs)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-3.9380730 -0.3305451  0.0086621  0.3667801  2.8320583 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+               Estimate  Std. Error  z value        Pr(>|z|)
+(Intercept) -0.00052478  0.02635656  -0.0199       0.9841144
+N65_XAR21   -0.19338675  0.01893788 -10.2116       < 2.2e-16
+UNI_AR      -0.37329381  0.01861265 -20.0559       < 2.2e-16
+SZJA_2020   -0.08271749  0.02293964  -3.6059       0.0003111
+KOZFOG21     0.10992375  0.01899980   5.7855 0.0000000072288
+N18_29AR21  -0.05394108  0.01898540  -2.8412       0.0044946
+N50_64AR21  -0.07578119  0.01412374  -5.3655 0.0000000807174
+N30_39AR21  -0.07822873  0.01506427  -5.1930 0.0000002069318
+N40_49AR21  -0.09662714  0.01580833  -6.1124 0.0000000009813
+KOZEP_AR    -0.19424558  0.01599735 -12.1424       < 2.2e-16
+
+Lambda: 0.57925, LR test value: 720.21, p-value: < 2.22e-16
+Approximate (numerical Hessian) standard error: 0.018788
+    z-value: 30.831, p-value: < 2.22e-16
+Wald statistic: 950.53, p-value: < 2.22e-16
+
+Log likelihood: -3120.693 for error model
+ML residual variance (sigma squared): 0.38935, (sigma: 0.62398)
+Nagelkerke pseudo-R-squared: 0.58231 
+Number of observations: 3177 
+Number of parameters estimated: 12 
+AIC: 6265.4, (AIC for lm: 6983.6)
+

@@ -1,0 +1,15 @@
+==============================================================================
+Fidesz–KDNP (Modellenkénti Backward) 2018 (2018) – Modellenkénti szelekciós AIC / BIC összehasonlítás
+Generálva: 2026-12-15 12:45:18
+==============================================================================
+
+ Model  k df    LogLik      AIC      BIC Fit_R2_or_NK Spatial_Param                                                                                 Selected_Vars  Delta_AIC Delta_BIC        Best_AIC        Best_BIC
+   OLS  6  8 -599.9958 1215.992 1242.257    0.5397852             —                                N65_XAR18, UNI_AR, GZDSZRV18, TERULET_KM, RESZVENYTA, PHARMACY 103.633909 79.512015                                
+   SLX 10 22 -539.2639 1122.528 1194.758    0.7515787             — N65_XAR18, UNI_AR, GZDSZRV18, KOZFOG18, UNI, JOV_ADO, LIBRARY, IPAR_ADO_A, FAC_INTEZ2, VAROS2  10.170154 32.013112                                
+   SAR  5  8 -563.7714 1143.543 1169.808    0.6814010    Rho = 0.64                                       N65_XAR18, DOCTOR1000, TERULET_KM, PHARMACY, IPAR_ADO_A  31.185154  7.063260                                
+   SEM  7 10 -554.9565 1129.913 1162.745    0.7086741 Lambda = 0.88                N65_XAR18, SZJA_2018, GZDSZRV18, DOCTOR1000, N50_64AR18, CULT_PROG, IPAR_ADO_A  17.555486  0.000000                 <<< LEGJOBB BIC
+  SDEM  8 19 -537.1788 1112.358 1174.738    0.7567821 Lambda = 0.56                N65_XAR18, UNI_AR, GZDSZRV18, KOZFOG18, JOV_ADO, LIBRARY, PHARMACY, IPAR_ADO_A   0.000000 11.993347 <<< LEGJOBB AIC                
+   SDM  7 17 -539.3015 1112.603 1168.417    0.7514839    Rho = 0.63                    N65_XAR18, UNI_AR, GZDSZRV18, DOCTOR1000, RESZVENYTA, PHARMACY, IPAR_ADO_A   0.245321  5.672261                                
+
+Legjobb modell AIC alapján: SDEM 
+Legjobb modell BIC alapján: SEM 

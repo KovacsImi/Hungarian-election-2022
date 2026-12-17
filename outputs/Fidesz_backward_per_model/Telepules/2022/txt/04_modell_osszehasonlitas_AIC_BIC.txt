@@ -1,0 +1,22 @@
+==============================================================================
+Fidesz–KDNP Település (Modellenkénti Backward) 2022 (2022) – Modellenkénti szelekciós AIC / BIC összehasonlítás
+Generálva: 2026-12-15 13:31:00
+==============================================================================
+
+ Model  k df    LogLik      AIC      BIC Fit_R2_or_NK Spatial_Param                                                                                                               Selected_Vars  Delta_AIC Delta_BIC
+   OLS 12 14 -11094.22 22216.45 22301.34    0.4854891             — N65_XAR21, UNI_AR, POP21, KOZFOG21, DOCTOR1000, MUNKA180, N50_64AR21, N30_39AR21, N40_49AR21, KOZEP_AR, DOCTORYN, NONPROFIT 674.535304 678.43814
+   SLX 11 24 -11011.54 22071.07 22216.60    0.5115861             —                N65_XAR21, UNI_AR, POP21, GZDSZRV21, KOZFOG21, MUNKA180, N50_64AR21, KOZEP_AR, DOCTORYN, SZJA1000, NONPROFIT 529.160745 593.70050
+   SAR 10 13 -10833.04 21692.09 21770.92    0.5634957    Rho = 0.44                  N65_XAR21, UNI_AR, MUNKA180, N18_29AR21, N50_64AR21, N30_39AR21, N40_49AR21, KOZEP_AR, DOCTORYN, NONPROFIT 150.177143 148.01628
+   SEM  9 12 -10763.07 21550.14 21622.90    0.5823072 Lambda = 0.58                            N65_XAR21, UNI_AR, SZJA_2020, KOZFOG21, N18_29AR21, N50_64AR21, N30_39AR21, N40_49AR21, KOZEP_AR   8.224554   0.00000
+  SDEM  8 19 -10751.96 21541.91 21657.12    0.5852189 Lambda = 0.57                                         N65_XAR21, UNI_AR, KOZFOG21, N50_64AR21, N30_39AR21, N40_49AR21, KOZEP_AR, SZJA1000   0.000000  34.22129
+   SDM  6 15 -10762.37 21554.74 21645.69    0.5824911    Rho = 0.55                                                                  N65_XAR21, UNI_AR, GZDSZRV21, KOZFOG21, KOZEP_AR, SZJA1000  12.825369  22.79189
+        Best_AIC        Best_BIC
+                                
+                                
+                                
+                 <<< LEGJOBB BIC
+ <<< LEGJOBB AIC                
+                                
+
+Legjobb modell AIC alapján: SDEM 
+Legjobb modell BIC alapján: SEM 

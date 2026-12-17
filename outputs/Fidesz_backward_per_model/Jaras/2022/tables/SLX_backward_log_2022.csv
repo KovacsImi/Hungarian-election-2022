@@ -1,0 +1,43 @@
+Stage,Action,Variable,Metric,Reason
+2_alias,dropped,POPULATION,,Tökéletes lineáris függőség (stats::alias)
+2_alias,dropped,ALT8_AR,,Tökéletes lineáris függőség (stats::alias)
+3_korrelacio,dropped,ALLNEP19,0.9993,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9993 >= 0.98)
+3_korrelacio,dropped,GZDSZRV100,0.9978,Extrém páronkénti korreláció GZDSZRV21 változóval (|r| = 0.9978 >= 0.98)
+3_korrelacio,dropped,KOZMUNKA,0.9969,Extrém páronkénti korreláció KOZFOG21 változóval (|r| = 0.9969 >= 0.98)
+3_korrelacio,dropped,N40_49,0.9962,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9962 >= 0.98)
+3_korrelacio,dropped,N50_64,0.9948,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9948 >= 0.98)
+3_korrelacio,dropped,NONPROFIT,0.9947,Extrém páronkénti korreláció CIVIL változóval (|r| = 0.9947 >= 0.98)
+3_korrelacio,dropped,N30_39,0.9925,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9925 >= 0.98)
+3_korrelacio,dropped,KOZEP,0.99,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9900 >= 0.98)
+3_korrelacio,dropped,SZJA1000,0.9897,Extrém páronkénti korreláció SZJA_2020 változóval (|r| = 0.9897 >= 0.98)
+3_korrelacio,dropped,N18_29,0.9885,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9885 >= 0.98)
+3_korrelacio,dropped,N0_17,0.9876,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9876 >= 0.98)
+3_korrelacio,dropped,MUNKA365,0.9872,Extrém páronkénti korreláció MUNKA180 változóval (|r| = 0.9872 >= 0.98)
+3_korrelacio,dropped,N65_X,0.983,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9830 >= 0.98)
+4_kvazi_alias,dropped,N0_17AR21,117069.5742,Numerikus kvázi-alias a teljes modellben (VIF = 117069.6 > 10000)
+4b_start_cap,dropped,KOZFOG21,0.9956,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.9956)"
+4b_start_cap,dropped,UNI,0.9787,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.9787)"
+4b_start_cap,dropped,KULTREND10,0.9299,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.9299)"
+4b_start_cap,dropped,MUNKNEL21,0.7678,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.7678)"
+4b_start_cap,dropped,N50_64AR21,0.7601,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.7601)"
+4b_start_cap,dropped,GAZFUTES,0.603,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6030)"
+4b_start_cap,dropped,DOCTOR,0.678,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6780)"
+4b_start_cap,dropped,GAZFOGY,0.6239,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6239)"
+5_backward_p_bic,dropped,KOZEP_AR,0.3084,SLX p = 0.3084 | BIC: 1154.10 -> 1144.82 (Delta = -9.28)
+5_backward_p_bic,dropped,DOCTOR1000,0.3763,SLX p = 0.3763 | BIC: 1144.82 -> 1135.24 (Delta = -9.58)
+5_backward_p_bic,dropped,N18_29AR21,0.207,SLX p = 0.2070 | BIC: 1135.24 -> 1126.60 (Delta = -8.63)
+5_backward_p_bic,dropped,KORMABYN,0.1691,SLX p = 0.1691 | BIC: 1126.60 -> 1119.50 (Delta = -7.11)
+5_backward_p_bic,dropped,SZJA,0.0299,SLX p = 0.0299 | BIC: 1119.50 -> 1118.79 (Delta = -0.71)
+6_vif_szures,dropped,POP21,28.1245,Iteratív VIF-szűrés (VIF = 28.12 >= 5.0)
+7_p_ertek_tisztitas,dropped,ALT8,0.1595,Nem szignifikáns SLX együttható (p_eff = 0.1595 >= 0.05)
+7_p_ertek_tisztitas,dropped,USZODAYN,0.1475,Nem szignifikáns SLX együttható (p_eff = 0.1475 >= 0.05)
+8_vegleges,selected,N65_XAR21,0,"Bent maradt SLX modellben (VIF = 1.99, p_eff = 0.0000)"
+8_vegleges,selected,UNI_AR,0,"Bent maradt SLX modellben (VIF = 2.60, p_eff = 0.0000)"
+8_vegleges,selected,SZJA_2020,0,"Bent maradt SLX modellben (VIF = 3.67, p_eff = 0.0000)"
+8_vegleges,selected,GZDSZRV21,0.003,"Bent maradt SLX modellben (VIF = 1.83, p_eff = 0.0030)"
+8_vegleges,selected,MUNKA180,0.0132,"Bent maradt SLX modellben (VIF = 2.72, p_eff = 0.0132)"
+8_vegleges,selected,N30_39AR21,0.0002,"Bent maradt SLX modellben (VIF = 2.29, p_eff = 0.0002)"
+8_vegleges,selected,N40_49AR21,0,"Bent maradt SLX modellben (VIF = 4.69, p_eff = 0.0000)"
+8_vegleges,selected,STADIONYN,0,"Bent maradt SLX modellben (VIF = 1.31, p_eff = 0.0000)"
+8_vegleges,selected,ISMRESZ100,0.0075,"Bent maradt SLX modellben (VIF = 1.13, p_eff = 0.0075)"
+8_vegleges,selected,CIVIL,0,"Bent maradt SLX modellben (VIF = 2.09, p_eff = 0.0000)"

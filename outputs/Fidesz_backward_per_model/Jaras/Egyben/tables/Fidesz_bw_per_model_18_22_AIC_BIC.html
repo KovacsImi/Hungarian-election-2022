@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Fidesz–KDNP modellenkénti backward elimination – AIC / BIC összehasonlítás</title>
+<style>
+/*!
+ * lightable v0.0.1
+ * Copyright 2020 Hao Zhu
+ * Licensed under MIT (https://github.com/haozhu233/kableExtra/blob/master/LICENSE)
+ */
+
+.lightable-minimal {
+  border-collapse: separate;
+  border-spacing: 16px 1px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.lightable-minimal td {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.lightable-minimal th {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.lightable-minimal thead tr:last-child th {
+  border-bottom: 2px solid #00000050;
+  empty-cells: hide;
+
+}
+
+.lightable-minimal tbody tr:first-child td {
+  padding-top: 0.5em;
+}
+
+.lightable-minimal.lightable-hover tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.lightable-minimal.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-classic {
+  border-top: 0.16em solid #111111;
+  border-bottom: 0.16em solid #111111;
+  width: 100%;
+  margin-bottom: 10px;
+  margin: 10px 5px;
+}
+
+.lightable-classic tfoot tr td {
+  border: 0;
+}
+
+.lightable-classic tfoot tr:first-child td {
+  border-top: 0.14em solid #111111;
+}
+
+.lightable-classic caption {
+  color: #222222;
+}
+
+.lightable-classic td {
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #222222;
+}
+
+.lightable-classic th {
+  padding-left: 5px;
+  padding-right: 5px;
+  font-weight: normal;
+  color: #222222;
+}
+
+.lightable-classic thead tr:last-child th {
+  border-bottom: 0.10em solid #111111;
+}
+
+.lightable-classic.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-classic.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-classic-2 {
+  border-top: 3px double #111111;
+  border-bottom: 3px double #111111;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.lightable-classic-2 tfoot tr td {
+  border: 0;
+}
+
+.lightable-classic-2 tfoot tr:first-child td {
+  border-top: 3px double #111111;
+}
+
+.lightable-classic-2 caption {
+  color: #222222;
+}
+
+.lightable-classic-2 td {
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #222222;
+}
+
+.lightable-classic-2 th {
+  padding-left: 5px;
+  padding-right: 5px;
+  font-weight: normal;
+  color: #222222;
+}
+
+.lightable-classic-2 tbody tr:last-child td {
+  border-bottom: 3px double #111111;
+}
+
+.lightable-classic-2 thead tr:last-child th {
+  border-bottom: 1px solid #111111;
+}
+
+.lightable-classic-2.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-classic-2.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-material {
+  min-width: 100%;
+  white-space: nowrap;
+  table-layout: fixed;
+  font-family: Roboto, sans-serif;
+  border: 1px solid #EEE;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.lightable-material tfoot tr td {
+  border: 0;
+}
+
+.lightable-material tfoot tr:first-child td {
+  border-top: 1px solid #EEE;
+}
+
+.lightable-material th {
+  height: 56px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.lightable-material td {
+  height: 52px;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-top: 1px solid #eeeeee;
+}
+
+.lightable-material.lightable-hover tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.lightable-material.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-material.lightable-striped tbody td {
+  border: 0;
+}
+
+.lightable-material.lightable-striped thead tr:last-child th {
+  border-bottom: 1px solid #ddd;
+}
+
+.lightable-material-dark {
+  min-width: 100%;
+  white-space: nowrap;
+  table-layout: fixed;
+  font-family: Roboto, sans-serif;
+  border: 1px solid #FFFFFF12;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  background-color: #363640;
+}
+
+.lightable-material-dark tfoot tr td {
+  border: 0;
+}
+
+.lightable-material-dark tfoot tr:first-child td {
+  border-top: 1px solid #FFFFFF12;
+}
+
+.lightable-material-dark th {
+  height: 56px;
+  padding-left: 16px;
+  padding-right: 16px;
+  color: #FFFFFF60;
+}
+
+.lightable-material-dark td {
+  height: 52px;
+  padding-left: 16px;
+  padding-right: 16px;
+  color: #FFFFFF;
+  border-top: 1px solid #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-hover tbody tr:hover {
+  background-color: #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-striped tbody tr:nth-child(even) {
+  background-color: #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-striped tbody td {
+  border: 0;
+}
+
+.lightable-material-dark.lightable-striped thead tr:last-child th {
+  border-bottom: 1px solid #FFFFFF12;
+}
+
+.lightable-paper {
+  width: 100%;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.lightable-paper tfoot tr td {
+  border: 0;
+}
+
+.lightable-paper tfoot tr:first-child td {
+  border-top: 1px solid #00000020;
+}
+
+.lightable-paper thead tr:last-child th {
+  color: #666;
+  vertical-align: bottom;
+  border-bottom: 1px solid #00000020;
+  line-height: 1.15em;
+  padding: 10px 5px;
+}
+
+.lightable-paper td {
+  vertical-align: middle;
+  border-bottom: 1px solid #00000010;
+  line-height: 1.15em;
+  padding: 7px 5px;
+}
+
+.lightable-paper.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-paper.lightable-striped tbody tr:nth-child(even) {
+  background-color: #00000008;
+}
+
+.lightable-paper.lightable-striped tbody td {
+  border: 0;
+}
+
+body { margin: 24px; }
+</style>
+</head>
+<body>
+<table class=" lightable-classic" style="font-family: Cambria; width: auto !important; margin-left: auto; margin-right: auto;border-bottom: 0;">
+<caption>Fidesz–KDNP modellenkénti backward elimination – AIC / BIC összehasonlítás</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Models </th>
+   <th style="text-align:right;"> k 2018 </th>
+   <th style="text-align:right;"> df 2018 </th>
+   <th style="text-align:right;"> AIC 2018 </th>
+   <th style="text-align:right;"> BIC 2018 </th>
+   <th style="text-align:right;"> R2/NK 18 </th>
+   <th style="text-align:right;"> k 2022 </th>
+   <th style="text-align:right;"> df 2022 </th>
+   <th style="text-align:right;"> AIC 2022 </th>
+   <th style="text-align:right;"> BIC 2022 </th>
+   <th style="text-align:right;"> R2/NK 22 </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> OLS </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 1,216 </td>
+   <td style="text-align:right;"> 1,242 </td>
+   <td style="text-align:right;"> 0.54 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 12 </td>
+   <td style="text-align:right;"> 1,106 </td>
+   <td style="text-align:right;"> 1,145 </td>
+   <td style="text-align:right;"> 0.81 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SLX </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 22 </td>
+   <td style="text-align:right;"> 1,123 </td>
+   <td style="text-align:right;"> 1,195 </td>
+   <td style="text-align:right;"> 0.75 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 22 </td>
+   <td style="text-align:right;"> 1,060 </td>
+   <td style="text-align:right;"> 1,132 </td>
+   <td style="text-align:right;"> 0.87 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SAR </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 1,144 </td>
+   <td style="text-align:right;"> 1,170 </td>
+   <td style="text-align:right;"> 0.68 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 11 </td>
+   <td style="text-align:right;"> 1,081 </td>
+   <td style="text-align:right;"> 1,117 </td>
+   <td style="text-align:right;"> 0.83 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;font-weight: bold;color: rgba(11, 60, 93, 1) !important;background-color: rgba(232, 241, 250, 1) !important;"> SEM </td>
+   <td style="text-align:right;font-weight: bold;color: rgba(11, 60, 93, 1) !important;background-color: rgba(232, 241, 250, 1) !important;"> 7 </td>
+   <td style="text-align:right;font-weight: bold;color: rgba(11, 60, 93, 1) !important;background-color: rgba(232, 241, 250, 1) !important;"> 10 </td>
+   <td style="text-align:right;font-weight: bold;color: rgba(11, 60, 93, 1) !important;background-color: rgba(232, 241, 250, 1) !important;"> 1,130 </td>
+   <td style="text-align:right;font-weight: bold;color: rgba(11, 60, 93, 1) !important;background-color: rgba(232, 241, 250, 1) !important;"> 1,163 </td>
+   <td style="text-align:right;font-weight: bold;color: rgba(11, 60, 93, 1) !important;background-color: rgba(232, 241, 250, 1) !important;"> 0.71 </td>
+   <td style="text-align:right;font-weight: bold;color: rgba(11, 60, 93, 1) !important;background-color: rgba(232, 241, 250, 1) !important;"> 8 </td>
+   <td style="text-align:right;font-weight: bold;color: rgba(11, 60, 93, 1) !important;background-color: rgba(232, 241, 250, 1) !important;"> 11 </td>
+   <td style="text-align:right;font-weight: bold;color: rgba(11, 60, 93, 1) !important;background-color: rgba(232, 241, 250, 1) !important;"> 1,038 </td>
+   <td style="text-align:right;font-weight: bold;color: rgba(11, 60, 93, 1) !important;background-color: rgba(232, 241, 250, 1) !important;"> 1,074 </td>
+   <td style="text-align:right;font-weight: bold;color: rgba(11, 60, 93, 1) !important;background-color: rgba(232, 241, 250, 1) !important;"> 0.86 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SDEM </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 19 </td>
+   <td style="text-align:right;"> 1,112 </td>
+   <td style="text-align:right;"> 1,175 </td>
+   <td style="text-align:right;"> 0.76 </td>
+   <td style="text-align:right;"> 9 </td>
+   <td style="text-align:right;"> 21 </td>
+   <td style="text-align:right;"> 1,018 </td>
+   <td style="text-align:right;"> 1,087 </td>
+   <td style="text-align:right;"> 0.89 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SDM </td>
+   <td style="text-align:right;"> 7 </td>
+   <td style="text-align:right;"> 17 </td>
+   <td style="text-align:right;"> 1,113 </td>
+   <td style="text-align:right;"> 1,168 </td>
+   <td style="text-align:right;"> 0.75 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 19 </td>
+   <td style="text-align:right;"> 1,025 </td>
+   <td style="text-align:right;"> 1,088 </td>
+   <td style="text-align:right;"> 0.88 </td>
+  </tr>
+</tbody>
+<tfoot>
+<tr><td style="padding: 0; " colspan="100%"><span style="font-style: italic;">Megjegyzés: </span></td></tr>
+<tr><td style="padding: 0; " colspan="100%">
+<sup></sup> Minden modell saját BIC backward elimination szelekcióval (p-érték rangsor, VIF&lt;5, p&lt;0.05) épült, ezért a változószett (k) és a szabadságfok (df) modellenként eltér. Nyertes BIC modellek: 2018 -&gt; SEM; 2022 -&gt; SEM.</td></tr>
+</tfoot>
+</table>
+</body>
+</html>

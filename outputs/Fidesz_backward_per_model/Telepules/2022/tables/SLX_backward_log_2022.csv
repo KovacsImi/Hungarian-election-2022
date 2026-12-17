@@ -1,0 +1,53 @@
+Stage,Action,Variable,Metric,Reason
+2_alias,dropped,POPULATION,,Tökéletes lineáris függőség (stats::alias)
+3_korrelacio,dropped,N19_X,0.9999,Extrém páronkénti korreláció N15_X változóval (|r| = 0.9999 >= 0.98)
+3_korrelacio,dropped,N15_X,0.9999,Extrém páronkénti korreláció ALT8 változóval (|r| = 0.9999 >= 0.98)
+3_korrelacio,dropped,ALLNEP19,0.9998,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9998 >= 0.98)
+3_korrelacio,dropped,N30_X,0.9993,Extrém páronkénti korreláció ALT8 változóval (|r| = 0.9993 >= 0.98)
+3_korrelacio,dropped,ALT8,0.9989,Extrém páronkénti korreláció KOZEP változóval (|r| = 0.9989 >= 0.98)
+3_korrelacio,dropped,N40_49,0.9985,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9985 >= 0.98)
+3_korrelacio,dropped,N50_64,0.9973,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9973 >= 0.98)
+3_korrelacio,dropped,VAROS2020,0.9969,Extrém páronkénti korreláció VAROSYN változóval (|r| = 0.9969 >= 0.98)
+3_korrelacio,dropped,N65_X,0.9961,Extrém páronkénti korreláció KOZEP változóval (|r| = 0.9961 >= 0.98)
+3_korrelacio,dropped,KOZEP,0.9952,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9952 >= 0.98)
+3_korrelacio,dropped,N0_17,0.9947,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9947 >= 0.98)
+3_korrelacio,dropped,N30_39,0.9946,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9946 >= 0.98)
+3_korrelacio,dropped,N18_29,0.9943,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9943 >= 0.98)
+3_korrelacio,dropped,SZJA,0.9897,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9897 >= 0.98)
+3_korrelacio,dropped,GZDSZRV10,0.988,Extrém páronkénti korreláció GZDSZRV21 változóval (|r| = 0.9880 >= 0.98)
+3_korrelacio,dropped,GAZD_SZERV,0.9831,Extrém páronkénti korreláció UNI változóval (|r| = 0.9831 >= 0.98)
+3_korrelacio,dropped,GAZFUTES,0.9823,Extrém páronkénti korreláció GAZFOGY változóval (|r| = 0.9823 >= 0.98)
+3_korrelacio,dropped,GAZFOGY,0.9822,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9822 >= 0.98)
+3_korrelacio,dropped,DOCTOR,0.9813,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9813 >= 0.98)
+4_kvazi_alias,dropped,N0_17AR21,4254725378.361,Numerikus kvázi-alias a teljes modellben (VIF = 4254725378.4 > 10000)
+4b_start_cap,dropped,STADIONYN,0.9202,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.9202)"
+4b_start_cap,dropped,MUNKA365,0.6903,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6903)"
+4b_start_cap,dropped,JARHIVYN,0.6729,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6729)"
+4b_start_cap,dropped,KULTREND10,0.6419,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6419)"
+4b_start_cap,dropped,ISMRESZ100,0.6657,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6657)"
+4b_start_cap,dropped,KOZMUNKA,0.384,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.3840)"
+4b_start_cap,dropped,VAROSYN,0.3261,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.3261)"
+4b_start_cap,dropped,KORMABYN,0.3916,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.3916)"
+4b_start_cap,dropped,USZODAYN,0.3574,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.3574)"
+4b_start_cap,dropped,ALT_YN,0.2566,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.2566)"
+4b_start_cap,dropped,GAZYN,0.1954,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.1954)"
+4b_start_cap,dropped,CIVIL,0.2271,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.2271)"
+4b_start_cap,dropped,MUNKNEL21,0.1747,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.1747)"
+5_backward_p_bic,dropped,SZJA_2020,0.0684,SLX p = 0.0684 | BIC: 22262.12 -> 22252.27 (Delta = -9.85)
+5_backward_p_bic,dropped,DOCTOR1000,0.0218,SLX p = 0.0218 | BIC: 22252.27 -> 22244.38 (Delta = -7.88)
+5_backward_p_bic,dropped,N18_29AR21,0.0135,SLX p = 0.0135 | BIC: 22244.38 -> 22236.76 (Delta = -7.63)
+5_backward_p_bic,dropped,ALT8_AR,0.005,SLX p = 0.0050 | BIC: 22236.76 -> 22231.28 (Delta = -5.47)
+5_backward_p_bic,dropped,UNI,0.0028,SLX p = 0.0028 | BIC: 22231.28 -> 22229.56 (Delta = -1.73)
+5_backward_p_bic,dropped,N30_39AR21,0.0043,SLX p = 0.0043 | BIC: 22229.56 -> 22221.74 (Delta = -7.82)
+5_backward_p_bic,dropped,N40_49AR21,0.0021,SLX p = 0.0021 | BIC: 22221.74 -> 22216.60 (Delta = -5.14)
+8_vegleges,selected,N65_XAR21,0,"Bent maradt SLX modellben (VIF = 1.45, p_eff = 0.0000)"
+8_vegleges,selected,UNI_AR,0,"Bent maradt SLX modellben (VIF = 2.21, p_eff = 0.0000)"
+8_vegleges,selected,POP21,0.0005,"Bent maradt SLX modellben (VIF = 1.37, p_eff = 0.0005)"
+8_vegleges,selected,GZDSZRV21,0,"Bent maradt SLX modellben (VIF = 1.14, p_eff = 0.0000)"
+8_vegleges,selected,KOZFOG21,0,"Bent maradt SLX modellben (VIF = 2.01, p_eff = 0.0000)"
+8_vegleges,selected,MUNKA180,0.0001,"Bent maradt SLX modellben (VIF = 1.71, p_eff = 0.0001)"
+8_vegleges,selected,N50_64AR21,0.0012,"Bent maradt SLX modellben (VIF = 1.30, p_eff = 0.0012)"
+8_vegleges,selected,KOZEP_AR,0,"Bent maradt SLX modellben (VIF = 1.80, p_eff = 0.0000)"
+8_vegleges,selected,DOCTORYN,0,"Bent maradt SLX modellben (VIF = 1.29, p_eff = 0.0000)"
+8_vegleges,selected,SZJA1000,0,"Bent maradt SLX modellben (VIF = 2.55, p_eff = 0.0000)"
+8_vegleges,selected,NONPROFIT,0.0004,"Bent maradt SLX modellben (VIF = 1.20, p_eff = 0.0004)"

@@ -1,0 +1,538 @@
+==============================================================================
+Fidesz–KDNP Település (Modellenkénti Backward) 2018 (2018) – Mind a 6 modell összegzése, diagnosztikája és impacts
+Generálva: 2026-12-15 13:35:40
+==============================================================================
+
+
+====================================================================
+MODELL: OLS (k = 12 | df = 14 | AIC = 22818.2 | BIC = 22903.1)
+Változók: UNI_AR, GZDSZRV18, MUNKNEL18, KOZFOG18, DOCTOR1000, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, UNI, DOCTORYN, H_ZTART_S2 
+==================================================================== 
+
+Call:
+stats::lm(formula = FIDESZ18_A ~ UNI_AR + GZDSZRV18 + MUNKNEL18 + 
+    KOZFOG18 + DOCTOR1000 + N0_17AR18 + N30_39AR18 + KOZEP_AR + 
+    ALT8_AR + UNI + DOCTORYN + H_ZTART_S2, data = df_mod)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-42.304  -5.562   0.173   5.607  41.088 
+
+Coefficients:
+               Estimate  Std. Error t value Pr(>|t|)    
+(Intercept) 63.95859566  2.19424330  29.148  < 2e-16 ***
+UNI_AR      -0.46518002  0.04401874 -10.568  < 2e-16 ***
+GZDSZRV18    0.00823973  0.00132807   6.204 6.21e-10 ***
+MUNKNEL18   -0.05582193  0.00714093  -7.817 7.30e-15 ***
+KOZFOG18    -0.02444519  0.00520656  -4.695 2.78e-06 ***
+DOCTOR1000   2.01880131  0.41481666   4.867 1.19e-06 ***
+N0_17AR18    0.28296885  0.04109828   6.885 6.93e-12 ***
+N30_39AR18   0.30581977  0.07640203   4.003 6.40e-05 ***
+KOZEP_AR    -0.22135977  0.02145739 -10.316  < 2e-16 ***
+ALT8_AR      0.16171850  0.02246639   7.198 7.58e-13 ***
+UNI         -0.00021955  0.00007426  -2.957  0.00313 ** 
+DOCTORYN    -4.22214237  0.51803366  -8.150 5.17e-16 ***
+H_ZTART_S2  -0.05240484  0.00777241  -6.742 1.84e-11 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 8.757 on 3164 degrees of freedom
+Multiple R-squared:  0.3436,	Adjusted R-squared:  0.3411 
+F-statistic:   138 on 12 and 3164 DF,  p-value: < 2.2e-16
+
+
+--- Diagnosztikai próbák ---
+                             Teszt  Statisztika       p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 294.23597720  7.612508e-56                FALSE
+        Moran's I a reziduálisokon   0.29425736 2.105263e-168                FALSE
+     Kolmogorov-Smirnov normalitás   0.02121649  1.144948e-01                 TRUE
+           Shapiro-Wilk normalitás   0.99554481  3.550922e-08                FALSE
+
+====================================================================
+MODELL: SLX (k = 13 | df = 28 | AIC = 22448.4 | BIC = 22618.1)
+Változók: UNI_AR, GZDSZRV18, MUNKNEL18, KOZFOG18, DOCTOR1000, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, DOCTORYN, IPAR_ADO_A, ONALLO_VAL, H_ZTART_S2 
+==================================================================== 
+
+Call:
+lmSLX(formula = FIDESZ18_A ~ UNI_AR + GZDSZRV18 + MUNKNEL18 + 
+    KOZFOG18 + DOCTOR1000 + N0_17AR18 + N30_39AR18 + KOZEP_AR + 
+    ALT8_AR + DOCTORYN + IPAR_ADO_A + ONALLO_VAL + H_ZTART_S2, 
+    data = as.data.frame(x), weights = weights)
+
+Coefficients:
+                Estimate    Std. Error  t value     Pr(>|t|)  
+(Intercept)      7.177e+01   4.365e+00   1.644e+01   2.382e-58
+UNI_AR          -3.779e-01   4.631e-02  -8.161e+00   4.769e-16
+GZDSZRV18        4.430e-03   1.341e-03   3.303e+00   9.658e-04
+MUNKNEL18       -3.573e-03   8.467e-03  -4.220e-01   6.730e-01
+KOZFOG18         9.748e-03   6.564e-03   1.485e+00   1.377e-01
+DOCTOR1000       1.313e+00   4.124e-01   3.185e+00   1.462e-03
+N0_17AR18        2.543e-01   4.219e-02   6.026e+00   1.876e-09
+N30_39AR18       3.236e-01   7.372e-02   4.389e+00   1.176e-05
+KOZEP_AR        -1.376e-01   2.191e-02  -6.283e+00   3.789e-10
+ALT8_AR          1.575e-01   2.278e-02   6.914e+00   5.674e-12
+DOCTORYN        -2.867e+00   5.306e-01  -5.403e+00   7.028e-08
+IPAR_ADO_A      -9.653e-06   3.877e-06  -2.490e+00   1.283e-02
+ONALLO_VAL      -3.791e-04   1.341e-04  -2.827e+00   4.733e-03
+H_ZTART_S2      -3.259e-02   1.007e-02  -3.238e+00   1.217e-03
+lag.UNI_AR      -2.161e-01   7.972e-02  -2.710e+00   6.761e-03
+lag.GZDSZRV18    2.331e-02   2.966e-03   7.858e+00   5.329e-15
+lag.MUNKNEL18   -1.048e-01   1.288e-02  -8.134e+00   5.890e-16
+lag.KOZFOG18    -7.746e-02   9.755e-03  -7.940e+00   2.777e-15
+lag.DOCTOR1000   4.446e+00   9.046e-01   4.914e+00   9.362e-07
+lag.N0_17AR18    2.653e-01   7.999e-02   3.316e+00   9.232e-04
+lag.N30_39AR18   3.600e-01   1.562e-01   2.305e+00   2.125e-02
+lag.KOZEP_AR    -3.185e-01   4.048e-02  -7.868e+00   4.908e-15
+lag.ALT8_AR     -3.084e-02   4.188e-02  -7.363e-01   4.616e-01
+lag.DOCTORYN    -5.811e+00   9.617e-01  -6.043e+00   1.695e-09
+lag.IPAR_ADO_A  -2.317e-05   8.430e-06  -2.749e+00   6.016e-03
+lag.ONALLO_VAL  -5.368e-04   1.838e-04  -2.921e+00   3.513e-03
+lag.H_ZTART_S2  -6.229e-03   1.445e-02  -4.310e-01   6.665e-01
+
+
+--- Diagnosztikai próbák ---
+                             Teszt  Statisztika       p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 275.03335621  1.979347e-43                FALSE
+        Moran's I a reziduálisokon   0.25365318 8.827092e-126                FALSE
+     Kolmogorov-Smirnov normalitás   0.02217828  8.783299e-02                 TRUE
+           Shapiro-Wilk normalitás   0.99390190  2.819501e-10                FALSE
+
+--- Spillover hatások (impacts) ---
+Impact measures (SlX, glht, n-k):
+                          Direct       Indirect          Total
+UNI_AR dy/dx     -0.377894769523 -0.21606176158 -0.59395653111
+GZDSZRV18 dy/dx   0.004429806456  0.02330816819  0.02773797464
+MUNKNEL18 dy/dx  -0.003573055488 -0.10479773195 -0.10837078744
+KOZFOG18 dy/dx    0.009747837790 -0.07745990387 -0.06771206608
+DOCTOR1000 dy/dx  1.313448236510  4.44554304957  5.75899128608
+N0_17AR18 dy/dx   0.254262635456  0.26526457164  0.51952720709
+N30_39AR18 dy/dx  0.323555651912  0.36000651244  0.68356216435
+KOZEP_AR dy/dx   -0.137623236259 -0.31849406842 -0.45611730468
+ALT8_AR dy/dx     0.157524923723 -0.03083631594  0.12668860778
+DOCTORYN dy/dx   -2.866964498822 -5.81132712010 -8.67829161892
+IPAR_ADO_A dy/dx -0.000009652707 -0.00002317251 -0.00003282521
+ONALLO_VAL dy/dx -0.000379058664 -0.00053675613 -0.00091581479
+H_ZTART_S2 dy/dx -0.032592141712 -0.00622912763 -0.03882126935
+========================================================
+Standard errors:
+                         Direct       Indirect          Total
+UNI_AR dy/dx     0.046307622681 0.079722123221 0.074332316640
+GZDSZRV18 dy/dx  0.001340970451 0.002966316794 0.002847321305
+MUNKNEL18 dy/dx  0.008466654773 0.012883197365 0.010809403774
+KOZFOG18 dy/dx   0.006564320197 0.009755094694 0.008122637944
+DOCTOR1000 dy/dx 0.412389354428 0.904599862230 0.997731728088
+N0_17AR18 dy/dx  0.042194968157 0.079992895924 0.078818659958
+N30_39AR18 dy/dx 0.073719310080 0.156209649112 0.162101675322
+KOZEP_AR dy/dx   0.021905769169 0.040479088171 0.039433661658
+ALT8_AR dy/dx    0.022782913483 0.041877957071 0.041824361522
+DOCTORYN dy/dx   0.530591590091 0.961740555854 0.968613211472
+IPAR_ADO_A dy/dx 0.000003876614 0.000008430074 0.000008813958
+ONALLO_VAL dy/dx 0.000134100928 0.000183753216 0.000203386863
+H_ZTART_S2 dy/dx 0.010066421440 0.014454340254 0.011121173852
+========================================================
+Z-values:
+                    Direct   Indirect      Total
+UNI_AR dy/dx     -8.160531 -2.7101857  -7.990556
+GZDSZRV18 dy/dx   3.303433  7.8576126   9.741779
+MUNKNEL18 dy/dx  -0.422015 -8.1344506 -10.025603
+KOZFOG18 dy/dx    1.484973 -7.9404564  -8.336216
+DOCTOR1000 dy/dx  3.184971  4.9143751   5.772084
+N0_17AR18 dy/dx   6.025899  3.3161016   6.591424
+N30_39AR18 dy/dx  4.389022  2.3046368   4.216873
+KOZEP_AR dy/dx   -6.282511 -7.8681137 -11.566699
+ALT8_AR dy/dx     6.914169 -0.7363376   3.029063
+DOCTORYN dy/dx   -5.403336 -6.0425102  -8.959502
+IPAR_ADO_A dy/dx -2.489984 -2.7487903  -3.724231
+ONALLO_VAL dy/dx -2.826667 -2.9210707  -4.502822
+H_ZTART_S2 dy/dx -3.237709 -0.4309521  -3.490753
+
+p-values:
+                 Direct     Indirect   Total     
+UNI_AR dy/dx     4.4409e-16 0.00672455 1.3323e-15
+GZDSZRV18 dy/dx  0.00095509 3.9968e-15 < 2.22e-16
+MUNKNEL18 dy/dx  0.67301405 4.4409e-16 < 2.22e-16
+KOZFOG18 dy/dx   0.13755100 1.9984e-15 < 2.22e-16
+DOCTOR1000 dy/dx 0.00144768 8.9066e-07 7.8297e-09
+N0_17AR18 dy/dx  1.6817e-09 0.00091283 4.3563e-11
+N30_39AR18 dy/dx 1.1386e-05 0.02118692 2.4771e-05
+KOZEP_AR dy/dx   3.3315e-10 3.5527e-15 < 2.22e-16
+ALT8_AR dy/dx    4.7062e-12 0.46152525 0.00245314
+DOCTORYN dy/dx   6.5413e-08 1.5173e-09 < 2.22e-16
+IPAR_ADO_A dy/dx 0.01277488 0.00598156 0.00019591
+ONALLO_VAL dy/dx 0.00470352 0.00348831 6.7057e-06
+H_ZTART_S2 dy/dx 0.00120494 0.66650323 0.00048166
+
+
+====================================================================
+MODELL: SAR (k = 11 | df = 14 | AIC = 22222.6 | BIC = 22307.5)
+Változók: UNI_AR, GZDSZRV18, MUNKNEL18, KOZFOG18, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, UNI, DOCTORYN, H_ZTART_S2 
+==================================================================== 
+
+Call:lagsarlm(formula = FIDESZ18_A ~ UNI_AR + GZDSZRV18 + MUNKNEL18 +     KOZFOG18 + N0_17AR18 + N30_39AR18 + KOZEP_AR + ALT8_AR +     UNI + DOCTORYN + H_ZTART_S2, data = data, listw = listw, 
+    method = "Matrix", trs = trs)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-39.212764  -4.638641   0.057568   4.858392  37.320243 
+
+Type: lag 
+Coefficients: (numerical Hessian approximate standard errors) 
+                Estimate   Std. Error z value  Pr(>|z|)
+(Intercept) 29.607361726  2.331815693 12.6971 < 2.2e-16
+UNI_AR      -0.341025051  0.039301170 -8.6772 < 2.2e-16
+GZDSZRV18    0.005363877  0.001183073  4.5339 5.792e-06
+MUNKNEL18   -0.039394874  0.006365477 -6.1888 6.061e-10
+KOZFOG18    -0.021983668  0.004616256 -4.7622 1.915e-06
+N0_17AR18    0.295829818  0.036338297  8.1410 4.441e-16
+N30_39AR18   0.248871211  0.067762772  3.6727   0.00024
+KOZEP_AR    -0.144244450  0.019229369 -7.5013 6.328e-14
+ALT8_AR      0.154318100  0.019936978  7.7403 9.992e-15
+UNI         -0.000143632  0.000065757 -2.1843   0.02894
+DOCTORYN    -2.260422751  0.317643351 -7.1162 1.109e-12
+H_ZTART_S2  -0.030610054  0.006848720 -4.4695 7.842e-06
+
+Rho: 0.48818, LR test value: 619.3, p-value: < 2.22e-16
+Approximate (numerical Hessian) standard error: 0.017933
+    z-value: 27.222, p-value: < 2.22e-16
+Wald statistic: 741.05, p-value: < 2.22e-16
+
+Log likelihood: -11097.29 for lag model
+ML residual variance (sigma squared): 60.388, (sigma: 7.771)
+Nagelkerke pseudo-R-squared: 0.45578 
+Number of observations: 3177 
+Number of parameters estimated: 14 
+AIC: 22223, (AIC for lm: 22840)
+
+
+--- Diagnosztikai próbák ---
+                             Teszt   Statisztika      p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 318.907020705 0.000000e+00                FALSE
+        Moran's I a reziduálisokon  -0.001541782 5.458204e-01                 TRUE
+     Kolmogorov-Smirnov normalitás   0.029440708 8.113582e-03                FALSE
+           Shapiro-Wilk normalitás   0.991930076 2.186205e-12                FALSE
+
+--- Spillover hatások (impacts) ---
+Impact measures (lag, trace):
+                        Direct      Indirect         Total
+UNI_AR dy/dx     -0.3588195935 -0.3074807298 -0.6663003233
+GZDSZRV18 dy/dx   0.0056437619  0.0048362689  0.0104800308
+MUNKNEL18 dy/dx  -0.0414504817 -0.0355198673 -0.0769703490
+KOZFOG18 dy/dx   -0.0231307661 -0.0198212833 -0.0429520494
+N0_17AR18 dy/dx   0.3112660924  0.2667310453  0.5779971377
+N30_39AR18 dy/dx  0.2618572044  0.2243914373  0.4862486418
+KOZEP_AR dy/dx   -0.1517710639 -0.1300561015 -0.2818271654
+ALT8_AR dy/dx     0.1623703528  0.1391388750  0.3015092278
+UNI dy/dx        -0.0001511271 -0.0001295043 -0.0002806314
+DOCTORYN dy/dx   -2.3783706481 -2.0380802937 -4.4164509418
+H_ZTART_S2 dy/dx -0.0322072732 -0.0275991503 -0.0598064235
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                        Direct      Indirect        Total
+UNI_AR dy/dx     0.04015540706 0.03943719539 0.0766094313
+GZDSZRV18 dy/dx  0.00123216561 0.00108028888 0.0022827183
+MUNKNEL18 dy/dx  0.00664558838 0.00616900352 0.0125546214
+KOZFOG18 dy/dx   0.00487132195 0.00444050510 0.0091999697
+N0_17AR18 dy/dx  0.03672320069 0.03739074320 0.0717552508
+N30_39AR18 dy/dx 0.07228796720 0.06409787948 0.1353202287
+KOZEP_AR dy/dx   0.02002950876 0.01860218599 0.0374466590
+ALT8_AR dy/dx    0.02030110491 0.02023701153 0.0393267724
+UNI dy/dx        0.00006667207 0.00005712162 0.0001233432
+DOCTORYN dy/dx   0.34111005144 0.33143916566 0.6567787258
+H_ZTART_S2 dy/dx 0.00677641867 0.00594110852 0.0125489136
+
+Simulated z-values:
+                    Direct  Indirect     Total
+UNI_AR dy/dx     -8.944201 -7.806118 -8.706623
+GZDSZRV18 dy/dx   4.646267  4.537441  4.655291
+MUNKNEL18 dy/dx  -6.154771 -5.684578 -6.051178
+KOZFOG18 dy/dx   -4.711353 -4.434416 -4.634968
+N0_17AR18 dy/dx   8.490391  7.153371  8.072778
+N30_39AR18 dy/dx  3.642183  3.521839  3.613861
+KOZEP_AR dy/dx   -7.578409 -6.990966 -7.526414
+ALT8_AR dy/dx     7.966523  6.854894  7.639879
+UNI dy/dx        -2.362175 -2.356441 -2.368146
+DOCTORYN dy/dx   -6.909532 -6.101410 -6.667629
+H_ZTART_S2 dy/dx -4.788547 -4.677676 -4.800398
+
+Simulated p-values:
+                 Direct     Indirect   Total     
+UNI_AR dy/dx     < 2.22e-16 5.9952e-15 < 2.22e-16
+GZDSZRV18 dy/dx  3.3800e-06 5.6941e-06 3.2352e-06
+MUNKNEL18 dy/dx  7.5186e-10 1.3114e-08 1.4379e-09
+KOZFOG18 dy/dx   2.4608e-06 9.2322e-06 3.5699e-06
+N0_17AR18 dy/dx  < 2.22e-16 8.4666e-13 6.6613e-16
+N30_39AR18 dy/dx 0.00027034 0.00042856 0.00030167
+KOZEP_AR dy/dx   3.5083e-14 2.7300e-12 5.2180e-14
+ALT8_AR dy/dx    1.5543e-15 7.1365e-12 2.1760e-14
+UNI dy/dx        0.01816809 0.01845101 0.01787747
+DOCTORYN dy/dx   4.8626e-12 1.0514e-09 2.5997e-11
+H_ZTART_S2 dy/dx 1.6799e-06 2.9014e-06 1.5835e-06
+
+====================================================================
+MODELL: SEM (k = 8 | df = 11 | AIC = 22131.5 | BIC = 22198.2)
+Változók: UNI_AR, GZDSZRV18, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, DOCTORYN, H_ZTART_S2 
+==================================================================== 
+
+Call:errorsarlm(formula = FIDESZ18_A ~ UNI_AR + GZDSZRV18 + N0_17AR18 +     N30_39AR18 + KOZEP_AR + ALT8_AR + DOCTORYN + H_ZTART_S2,     data = data, listw = listw, method = "Matrix", trs = trs)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-38.59904  -4.34762  -0.15961   4.60072  35.23866 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+              Estimate Std. Error  z value       Pr(>|z|)
+(Intercept) 55.6632110  1.9436624  28.6383      < 2.2e-16
+UNI_AR      -0.4003369  0.0389040 -10.2904      < 2.2e-16
+GZDSZRV18    0.0038986  0.0012157   3.2070      0.0013414
+N0_17AR18    0.2214813  0.0362652   6.1073 0.000000001014
+N30_39AR18   0.2310952  0.0665014   3.4750      0.0005108
+KOZEP_AR    -0.1139035  0.0193749  -5.8789 0.000000004130
+ALT8_AR      0.1736834  0.0196169   8.8538      < 2.2e-16
+DOCTORYN    -1.5442422  0.3081023  -5.0121 0.000000538368
+H_ZTART_S2  -0.0411524  0.0084203  -4.8873 0.000001022510
+
+Lambda: 0.60899, LR test value: 821.88, p-value: < 2.22e-16
+Approximate (numerical Hessian) standard error: 0.017759
+    z-value: 34.292, p-value: < 2.22e-16
+Wald statistic: 1175.9, p-value: < 2.22e-16
+
+Log likelihood: -11054.77 for error model
+ML residual variance (sigma squared): 56.977, (sigma: 7.5483)
+Nagelkerke pseudo-R-squared: 0.47015 
+Number of observations: 3177 
+Number of parameters estimated: 11 
+AIC: 22132, (AIC for lm: 22951)
+
+
+--- Diagnosztikai próbák ---
+                             Teszt  Statisztika      p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 215.35764005 0.000000e+00                FALSE
+        Moran's I a reziduálisokon  -0.04559980 9.999893e-01                 TRUE
+     Kolmogorov-Smirnov normalitás   0.03297075 2.001023e-03                FALSE
+           Shapiro-Wilk normalitás   0.99068437 1.485064e-13                FALSE
+
+====================================================================
+MODELL: SDEM (k = 10 | df = 23 | AIC = 22018.9 | BIC = 22158.3)
+Változók: UNI_AR, GZDSZRV18, MUNKNEL18, KOZFOG18, DOCTOR1000, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, DOCTORYN 
+==================================================================== 
+
+Call:errorsarlm(formula = FIDESZ18_A ~ UNI_AR + GZDSZRV18 + MUNKNEL18 +     KOZFOG18 + DOCTOR1000 + N0_17AR18 + N30_39AR18 + KOZEP_AR +     ALT8_AR + DOCTORYN, data = data, listw = listw, etype = "emixed", 
+    method = "Matrix", trs = trs)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-38.805646  -4.407730  -0.010517   4.573088  37.412208 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                 Estimate Std. Error  z value  Pr(>|z|)
+(Intercept)    66.2228642  5.8539098  11.3126 < 2.2e-16
+UNI_AR         -0.4257164  0.0397268 -10.7161 < 2.2e-16
+GZDSZRV18       0.0050894  0.0012333   4.1269 3.678e-05
+MUNKNEL18      -0.0036850  0.0073602  -0.5007   0.61661
+KOZFOG18        0.0116015  0.0056454   2.0550   0.03988
+DOCTOR1000      1.5461760  0.3923284   3.9410 8.113e-05
+N0_17AR18       0.2404811  0.0390652   6.1559 7.466e-10
+N30_39AR18      0.2994051  0.0706311   4.2390 2.245e-05
+KOZEP_AR       -0.1437767  0.0200877  -7.1575 8.218e-13
+ALT8_AR         0.1833304  0.0208752   8.7822 < 2.2e-16
+DOCTORYN       -3.5132098  0.4730962  -7.4260 1.119e-13
+lag.UNI_AR     -0.1112277  0.0873491  -1.2734   0.20289
+lag.GZDSZRV18   0.0154866  0.0034834   4.4458 8.755e-06
+lag.MUNKNEL18  -0.0956037  0.0151233  -6.3216 2.589e-10
+lag.KOZFOG18   -0.0623191  0.0110999  -5.6144 1.973e-08
+lag.DOCTOR1000  4.0732816  0.9783647   4.1634 3.136e-05
+lag.N0_17AR18   0.1798187  0.0940815   1.9113   0.05597
+lag.N30_39AR18  0.2223745  0.1862886   1.1937   0.23259
+lag.KOZEP_AR   -0.2603096  0.0480848  -5.4135 6.179e-08
+lag.ALT8_AR     0.0283776  0.0500359   0.5671   0.57062
+lag.DOCTORYN   -6.4154799  1.0540319  -6.0866 1.153e-09
+
+Lambda: 0.50932, LR test value: 471.18, p-value: < 2.22e-16
+Approximate (numerical Hessian) standard error: 0.020758
+    z-value: 24.536, p-value: < 2.22e-16
+Wald statistic: 602.03, p-value: < 2.22e-16
+
+Log likelihood: -10986.43 for error model
+ML residual variance (sigma squared): 56.052, (sigma: 7.4868)
+Nagelkerke pseudo-R-squared: 0.49246 
+Number of observations: 3177 
+Number of parameters estimated: 23 
+AIC: 22019, (AIC for lm: 22488)
+
+
+--- Diagnosztikai próbák ---
+                             Teszt  Statisztika      p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 293.36219267 0.000000e+00                FALSE
+        Moran's I a reziduálisokon  -0.02628700 9.925909e-01                 TRUE
+     Kolmogorov-Smirnov normalitás   0.03202995 2.951234e-03                FALSE
+           Shapiro-Wilk normalitás   0.99004065 4.055469e-14                FALSE
+
+--- Spillover hatások (impacts) ---
+Impact measures (SDEM, glht, n):
+                       Direct    Indirect       Total
+UNI_AR dy/dx     -0.425716422 -0.11122771 -0.53694413
+GZDSZRV18 dy/dx   0.005089449  0.01548664  0.02057608
+MUNKNEL18 dy/dx  -0.003685009 -0.09560365 -0.09928866
+KOZFOG18 dy/dx    0.011601489 -0.06231908 -0.05071759
+DOCTOR1000 dy/dx  1.546175992  4.07328157  5.61945757
+N0_17AR18 dy/dx   0.240481125  0.17981868  0.42029980
+N30_39AR18 dy/dx  0.299405096  0.22237451  0.52177960
+KOZEP_AR dy/dx   -0.143776723 -0.26030964 -0.40408637
+ALT8_AR dy/dx     0.183330425  0.02837761  0.21170804
+DOCTORYN dy/dx   -3.513209838 -6.41547995 -9.92868979
+========================================================
+Standard errors:
+                      Direct    Indirect       Total
+UNI_AR dy/dx     0.039726757 0.087349094 0.101792120
+GZDSZRV18 dy/dx  0.001233250 0.003483399 0.003903539
+MUNKNEL18 dy/dx  0.007360204 0.015123329 0.016391811
+KOZFOG18 dy/dx   0.005645399 0.011099920 0.011949084
+DOCTOR1000 dy/dx 0.392328360 0.978364745 1.188995675
+N0_17AR18 dy/dx  0.039065213 0.094081546 0.109153415
+N30_39AR18 dy/dx 0.070631125 0.186288607 0.219907087
+KOZEP_AR dy/dx   0.020087677 0.048084839 0.055434023
+ALT8_AR dy/dx    0.020875221 0.050035943 0.058413465
+DOCTORYN dy/dx   0.473096248 1.054031887 1.220913870
+========================================================
+Z-values:
+                      Direct   Indirect     Total
+UNI_AR dy/dx     -10.7161132 -1.2733699 -5.274909
+GZDSZRV18 dy/dx    4.1268581  4.4458403  5.271136
+MUNKNEL18 dy/dx   -0.5006667 -6.3216012 -6.057211
+KOZFOG18 dy/dx     2.0550344 -5.6143725 -4.244476
+DOCTOR1000 dy/dx   3.9410253  4.1633569  4.726222
+N0_17AR18 dy/dx    6.1558892  1.9113066  3.850542
+N30_39AR18 dy/dx   4.2389966  1.1937096  2.372728
+KOZEP_AR dy/dx    -7.1574589 -5.4135492 -7.289501
+ALT8_AR dy/dx      8.7822027  0.5671446  3.624302
+DOCTORYN dy/dx    -7.4259939 -6.0866090 -8.132179
+
+p-values:
+                 Direct     Indirect         Total     
+UNI_AR dy/dx     < 2.22e-16 0.202887         1.3282e-07
+GZDSZRV18 dy/dx  3.6775e-05 0.00000875489716 1.3558e-07
+MUNKNEL18 dy/dx  0.616606   0.00000000025887 1.3850e-09
+KOZFOG18 dy/dx   0.039876   0.00000001972769 2.1911e-05
+DOCTOR1000 dy/dx 8.1134e-05 0.00003136026479 2.2874e-06
+N0_17AR18 dy/dx  7.4657e-10 0.055965         0.00011786
+N30_39AR18 dy/dx 2.2452e-05 0.232592         0.01765728
+KOZEP_AR dy/dx   8.2179e-13 0.00000006178760 3.1108e-13
+ALT8_AR dy/dx    < 2.22e-16 0.570616         0.00028974
+DOCTORYN dy/dx   1.1191e-13 0.00000000115327 4.4409e-16
+
+
+====================================================================
+MODELL: SDM (k = 10 | df = 23 | AIC = 21979.0 | BIC = 22118.5)
+Változók: UNI_AR, GZDSZRV18, MUNKNEL18, KOZFOG18, DOCTOR1000, N0_17AR18, N30_39AR18, KOZEP_AR, ALT8_AR, DOCTORYN 
+==================================================================== 
+
+Call:lagsarlm(formula = FIDESZ18_A ~ UNI_AR + GZDSZRV18 + MUNKNEL18 +     KOZFOG18 + DOCTOR1000 + N0_17AR18 + N30_39AR18 + KOZEP_AR +     ALT8_AR + DOCTORYN, data = data, listw = listw, type = "mixed", 
+    method = "Matrix", trs = trs)
+
+Residuals:
+        Min          1Q      Median          3Q         Max 
+-39.0413395  -4.3144593   0.0032285   4.5693650  37.7419291 
+
+Type: mixed 
+Coefficients: (numerical Hessian approximate standard errors) 
+                 Estimate Std. Error  z value        Pr(>|z|)
+(Intercept)    33.9656340  4.0407266   8.4058       < 2.2e-16
+UNI_AR         -0.4046830  0.0390565 -10.3615       < 2.2e-16
+GZDSZRV18       0.0034589  0.0012105   2.8574       0.0042713
+MUNKNEL18       0.0074985  0.0076021   0.9864       0.3239463
+KOZFOG18        0.0191559  0.0058677   3.2647       0.0010960
+DOCTOR1000      1.1260125  0.3680937   3.0590       0.0022205
+N0_17AR18       0.2276312  0.0380767   5.9782 0.0000000022558
+N30_39AR18      0.2788368  0.0665220   4.1916 0.0000276939329
+KOZEP_AR       -0.1145447  0.0197198  -5.8086 0.0000000062993
+ALT8_AR         0.1813209  0.0202234   8.9659       < 2.2e-16
+DOCTORYN       -2.7782919  0.4685930  -5.9290 0.0000000030477
+lag.UNI_AR      0.1126845  0.0687198   1.6398       0.1010537
+lag.GZDSZRV18   0.0110882  0.0026717   4.1502 0.0000332190325
+lag.MUNKNEL18  -0.0652579  0.0116791  -5.5876 0.0000000230235
+lag.KOZFOG18   -0.0552404  0.0086993  -6.3500 0.0000000002154
+lag.DOCTOR1000  2.8744198  0.7910459   3.6337       0.0002794
+lag.N0_17AR18   0.0377820  0.0726916   0.5198       0.6032324
+lag.N30_39AR18  0.0582407  0.1408608   0.4135       0.6792678
+lag.KOZEP_AR   -0.1409768  0.0369744  -3.8128       0.0001374
+lag.ALT8_AR    -0.0735156  0.0372102  -1.9757       0.0481908
+lag.DOCTORYN   -3.5303393  0.7870685  -4.4854 0.0000072767704
+
+Rho: 0.50647, LR test value: 511.03, p-value: < 2.22e-16
+Approximate (numerical Hessian) standard error: 0.020451
+    z-value: 24.765, p-value: < 2.22e-16
+Wald statistic: 613.3, p-value: < 2.22e-16
+
+Log likelihood: -10966.51 for mixed model
+ML residual variance (sigma squared): 55.389, (sigma: 7.4424)
+Nagelkerke pseudo-R-squared: 0.49879 
+Number of observations: 3177 
+Number of parameters estimated: 23 
+AIC: 21979, (AIC for lm: 22488)
+
+
+--- Diagnosztikai próbák ---
+                             Teszt  Statisztika      p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 311.18678580 0.000000e+00                FALSE
+        Moran's I a reziduálisokon  -0.03445945 9.993214e-01                 TRUE
+     Kolmogorov-Smirnov normalitás   0.03301262 1.966203e-03                FALSE
+           Shapiro-Wilk normalitás   0.98955294 1.573580e-14                FALSE
+
+--- Spillover hatások (impacts) ---
+Impact measures (mixed, trace):
+                        Direct    Indirect        Total
+UNI_AR dy/dx     -0.4150800197 -0.17657107  -0.59165109
+GZDSZRV18 dy/dx   0.0049056395  0.02456988   0.02947552
+MUNKNEL18 dy/dx   0.0005735105 -0.11760639  -0.11703288
+KOZFOG18 dy/dx    0.0140249001 -0.08713969  -0.07311479
+DOCTOR1000 dy/dx  1.5141447906  6.59158305   8.10572784
+N0_17AR18 dy/dx   0.2448783886  0.29290539   0.53778378
+N30_39AR18 dy/dx  0.3013112288  0.38167945   0.68299068
+KOZEP_AR dy/dx   -0.1369659017 -0.38077518  -0.51774108
+ALT8_AR dy/dx     0.1833848471  0.03505171   0.21843656
+DOCTORYN dy/dx   -3.3346192443 -9.44801090 -12.78263015
+========================================================
+Simulation results ( variance matrix):
+========================================================
+Simulated standard errors
+                      Direct    Indirect       Total
+UNI_AR dy/dx     0.039567544 0.122454126 0.135550076
+GZDSZRV18 dy/dx  0.001227547 0.004807435 0.005054938
+MUNKNEL18 dy/dx  0.007681709 0.019036255 0.019547249
+KOZFOG18 dy/dx   0.005627285 0.013793594 0.014256658
+DOCTOR1000 dy/dx 0.391476698 1.507643461 1.716955559
+N0_17AR18 dy/dx  0.038312177 0.125260472 0.136911111
+N30_39AR18 dy/dx 0.065638502 0.271407910 0.301991224
+KOZEP_AR dy/dx   0.020493278 0.063515047 0.070084187
+ALT8_AR dy/dx    0.020338959 0.070633435 0.077809096
+DOCTORYN dy/dx   0.459532251 1.334561460 1.458293389
+
+Simulated z-values:
+                       Direct   Indirect     Total
+UNI_AR dy/dx     -10.41795622 -1.4438414 -4.345385
+GZDSZRV18 dy/dx    3.97369096  5.1296217  5.843438
+MUNKNEL18 dy/dx    0.09289731 -6.1743348 -5.976422
+KOZFOG18 dy/dx     2.53921507 -6.2776322 -5.071471
+DOCTOR1000 dy/dx   3.85242361  4.3625194  4.709067
+N0_17AR18 dy/dx    6.26833442  2.2537023  3.816004
+N30_39AR18 dy/dx   4.52420072  1.4137302  2.253904
+KOZEP_AR dy/dx    -6.63787907 -5.9959577 -7.374922
+ALT8_AR dy/dx      9.06470008  0.5084938  2.831073
+DOCTORYN dy/dx    -7.27240153 -7.1032685 -8.792230
+
+Simulated p-values:
+                 Direct     Indirect   Total     
+UNI_AR dy/dx     < 2.22e-16 0.148784   1.3903e-05
+GZDSZRV18 dy/dx  7.0767e-05 2.9033e-07 5.1134e-09
+MUNKNEL18 dy/dx  0.92598514 6.6443e-10 2.2809e-09
+KOZFOG18 dy/dx   0.01111015 3.4377e-10 3.9475e-07
+DOCTOR1000 dy/dx 0.00011695 1.2857e-05 2.4885e-06
+N0_17AR18 dy/dx  3.6493e-10 0.024215   0.00013563
+N30_39AR18 dy/dx 6.0624e-06 0.157441   0.02420219
+KOZEP_AR dy/dx   3.1823e-11 2.0229e-09 1.6454e-13
+ALT8_AR dy/dx    < 2.22e-16 0.611107   0.00463921
+DOCTORYN dy/dx   3.5305e-13 1.2184e-12 < 2.22e-16

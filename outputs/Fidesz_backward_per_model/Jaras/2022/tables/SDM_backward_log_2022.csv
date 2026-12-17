@@ -1,0 +1,43 @@
+Stage,Action,Variable,Metric,Reason
+2_alias,dropped,POPULATION,,Tökéletes lineáris függőség (stats::alias)
+2_alias,dropped,ALT8_AR,,Tökéletes lineáris függőség (stats::alias)
+3_korrelacio,dropped,ALLNEP19,0.9993,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9993 >= 0.98)
+3_korrelacio,dropped,GZDSZRV100,0.9978,Extrém páronkénti korreláció GZDSZRV21 változóval (|r| = 0.9978 >= 0.98)
+3_korrelacio,dropped,KOZMUNKA,0.9969,Extrém páronkénti korreláció KOZFOG21 változóval (|r| = 0.9969 >= 0.98)
+3_korrelacio,dropped,N40_49,0.9962,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9962 >= 0.98)
+3_korrelacio,dropped,N50_64,0.9948,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9948 >= 0.98)
+3_korrelacio,dropped,NONPROFIT,0.9947,Extrém páronkénti korreláció CIVIL változóval (|r| = 0.9947 >= 0.98)
+3_korrelacio,dropped,N30_39,0.9925,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9925 >= 0.98)
+3_korrelacio,dropped,KOZEP,0.99,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9900 >= 0.98)
+3_korrelacio,dropped,SZJA1000,0.9897,Extrém páronkénti korreláció SZJA_2020 változóval (|r| = 0.9897 >= 0.98)
+3_korrelacio,dropped,N18_29,0.9885,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9885 >= 0.98)
+3_korrelacio,dropped,N0_17,0.9876,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9876 >= 0.98)
+3_korrelacio,dropped,MUNKA365,0.9872,Extrém páronkénti korreláció MUNKA180 változóval (|r| = 0.9872 >= 0.98)
+3_korrelacio,dropped,N65_X,0.983,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9830 >= 0.98)
+4_kvazi_alias,dropped,N0_17AR21,117069.5742,Numerikus kvázi-alias a teljes modellben (VIF = 117069.6 > 10000)
+4b_start_cap,dropped,KOZFOG21,0.9956,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.9956)"
+4b_start_cap,dropped,UNI,0.9787,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.9787)"
+4b_start_cap,dropped,KULTREND10,0.9299,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.9299)"
+4b_start_cap,dropped,MUNKNEL21,0.7678,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.7678)"
+4b_start_cap,dropped,N50_64AR21,0.7601,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.7601)"
+4b_start_cap,dropped,GAZFUTES,0.603,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6030)"
+4b_start_cap,dropped,DOCTOR,0.678,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6780)"
+4b_start_cap,dropped,GAZFOGY,0.6239,"Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6239)"
+4c_start_convergence,dropped,KORMABYN,0.5545,Kezdeti SDM illesztési hiba miatti visszalépés (OLS p = 0.5545)
+4c_start_convergence,dropped,N18_29AR21,0.4671,Kezdeti SDM illesztési hiba miatti visszalépés (OLS p = 0.4671)
+4c_start_convergence,dropped,USZODAYN,0.4633,Kezdeti SDM illesztési hiba miatti visszalépés (OLS p = 0.4633)
+4c_start_convergence,dropped,ALT8,0.4599,Kezdeti SDM illesztési hiba miatti visszalépés (OLS p = 0.4599)
+4c_start_convergence,dropped,KOZEP_AR,0.2189,Kezdeti SDM illesztési hiba miatti visszalépés (OLS p = 0.2189)
+4c_start_convergence,dropped,DOCTOR1000,0.1175,Kezdeti SDM illesztési hiba miatti visszalépés (OLS p = 0.1175)
+4c_start_convergence,dropped,SZJA,0.1291,Kezdeti SDM illesztési hiba miatti visszalépés (OLS p = 0.1291)
+5_backward_p_bic,dropped,MUNKA180,0.2375,SDM p = 0.2375 | BIC: 1102.07 -> 1099.00 (Delta = -3.07)
+5_backward_p_bic,dropped,POP21,0.0747,SDM p = 0.0747 | BIC: 1099.00 -> 1091.59 (Delta = -7.41)
+5_backward_p_bic,dropped,STADIONYN,0.0095,SDM p = 0.0095 | BIC: 1091.59 -> 1087.84 (Delta = -3.75)
+8_vegleges,selected,N65_XAR21,0,"Bent maradt SDM modellben (VIF = 1.90, p_eff = 0.0000)"
+8_vegleges,selected,UNI_AR,0,"Bent maradt SDM modellben (VIF = 2.59, p_eff = 0.0000)"
+8_vegleges,selected,SZJA_2020,0,"Bent maradt SDM modellben (VIF = 3.47, p_eff = 0.0000)"
+8_vegleges,selected,GZDSZRV21,0.0005,"Bent maradt SDM modellben (VIF = 1.83, p_eff = 0.0005)"
+8_vegleges,selected,N30_39AR21,0,"Bent maradt SDM modellben (VIF = 2.27, p_eff = 0.0000)"
+8_vegleges,selected,N40_49AR21,0,"Bent maradt SDM modellben (VIF = 3.98, p_eff = 0.0000)"
+8_vegleges,selected,ISMRESZ100,0.0003,"Bent maradt SDM modellben (VIF = 1.13, p_eff = 0.0003)"
+8_vegleges,selected,CIVIL,0,"Bent maradt SDM modellben (VIF = 1.82, p_eff = 0.0000)"

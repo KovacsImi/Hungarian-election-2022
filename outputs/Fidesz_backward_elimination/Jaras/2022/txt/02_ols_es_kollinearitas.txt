@@ -1,6 +1,6 @@
 ==============================================================================
 Fidesz–KDNP (Backward Elimination) 2022 (Járás) – OLS alapmodell és multikollinearitás
-Generálva: 2026-12-15 11:54:21
+Generálva: 2026-12-15 12:47:49
 ==============================================================================
 
 Modell egyenlet: FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 + SZJA_2020 + GZDSZRV21 +      MUNKA180 + N30_39AR21 + N40_49AR21 + STADIONYN + CIVIL 

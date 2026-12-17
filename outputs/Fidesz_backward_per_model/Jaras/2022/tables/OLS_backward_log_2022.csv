@@ -1,0 +1,43 @@
+Stage,Action,Variable,Metric,Reason
+2_alias,dropped,POPULATION,,Tökéletes lineáris függőség (stats::alias)
+2_alias,dropped,ALT8_AR,,Tökéletes lineáris függőség (stats::alias)
+3_korrelacio,dropped,ALLNEP19,0.9993,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9993 >= 0.98)
+3_korrelacio,dropped,GZDSZRV100,0.9978,Extrém páronkénti korreláció GZDSZRV21 változóval (|r| = 0.9978 >= 0.98)
+3_korrelacio,dropped,KOZMUNKA,0.9969,Extrém páronkénti korreláció KOZFOG21 változóval (|r| = 0.9969 >= 0.98)
+3_korrelacio,dropped,N40_49,0.9962,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9962 >= 0.98)
+3_korrelacio,dropped,N50_64,0.9948,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9948 >= 0.98)
+3_korrelacio,dropped,NONPROFIT,0.9947,Extrém páronkénti korreláció CIVIL változóval (|r| = 0.9947 >= 0.98)
+3_korrelacio,dropped,N30_39,0.9925,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9925 >= 0.98)
+3_korrelacio,dropped,KOZEP,0.99,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9900 >= 0.98)
+3_korrelacio,dropped,SZJA1000,0.9897,Extrém páronkénti korreláció SZJA_2020 változóval (|r| = 0.9897 >= 0.98)
+3_korrelacio,dropped,N18_29,0.9885,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9885 >= 0.98)
+3_korrelacio,dropped,N0_17,0.9876,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9876 >= 0.98)
+3_korrelacio,dropped,MUNKA365,0.9872,Extrém páronkénti korreláció MUNKA180 változóval (|r| = 0.9872 >= 0.98)
+3_korrelacio,dropped,N65_X,0.983,Extrém páronkénti korreláció POP21 változóval (|r| = 0.9830 >= 0.98)
+4_kvazi_alias,dropped,N0_17AR21,117069.5742,Numerikus kvázi-alias a teljes modellben (VIF = 117069.6 > 10000)
+5_backward_p_bic,dropped,KOZFOG21,0.9956,OLS p = 0.9956 | BIC: 1216.21 -> 1210.93 (Delta = -5.28)
+5_backward_p_bic,dropped,UNI,0.9787,OLS p = 0.9787 | BIC: 1210.93 -> 1205.64 (Delta = -5.28)
+5_backward_p_bic,dropped,KULTREND10,0.9299,OLS p = 0.9299 | BIC: 1205.64 -> 1200.37 (Delta = -5.27)
+5_backward_p_bic,dropped,MUNKNEL21,0.7678,OLS p = 0.7678 | BIC: 1200.37 -> 1195.19 (Delta = -5.18)
+5_backward_p_bic,dropped,N50_64AR21,0.7601,OLS p = 0.7601 | BIC: 1195.19 -> 1190.01 (Delta = -5.18)
+5_backward_p_bic,dropped,GAZFUTES,0.603,OLS p = 0.6030 | BIC: 1190.01 -> 1185.03 (Delta = -4.98)
+5_backward_p_bic,dropped,DOCTOR,0.678,OLS p = 0.6780 | BIC: 1185.03 -> 1179.94 (Delta = -5.09)
+5_backward_p_bic,dropped,GAZFOGY,0.6239,OLS p = 0.6239 | BIC: 1179.94 -> 1174.93 (Delta = -5.01)
+5_backward_p_bic,dropped,KORMABYN,0.5545,OLS p = 0.5545 | BIC: 1174.93 -> 1170.03 (Delta = -4.90)
+5_backward_p_bic,dropped,N18_29AR21,0.4671,OLS p = 0.4671 | BIC: 1170.03 -> 1165.33 (Delta = -4.70)
+5_backward_p_bic,dropped,USZODAYN,0.4633,OLS p = 0.4633 | BIC: 1165.33 -> 1160.64 (Delta = -4.69)
+5_backward_p_bic,dropped,ALT8,0.4599,OLS p = 0.4599 | BIC: 1160.64 -> 1155.95 (Delta = -4.69)
+5_backward_p_bic,dropped,KOZEP_AR,0.2189,OLS p = 0.2189 | BIC: 1155.95 -> 1152.31 (Delta = -3.64)
+5_backward_p_bic,dropped,DOCTOR1000,0.1175,OLS p = 0.1175 | BIC: 1152.31 -> 1149.67 (Delta = -2.64)
+5_backward_p_bic,dropped,SZJA,0.1291,OLS p = 0.1291 | BIC: 1149.67 -> 1146.86 (Delta = -2.81)
+5_backward_p_bic,dropped,ISMRESZ100,0.0714,OLS p = 0.0714 | BIC: 1146.86 -> 1145.05 (Delta = -1.81)
+8_vegleges,selected,N65_XAR21,0,"Bent maradt OLS modellben (VIF = 2.02, p_eff = 0.0000)"
+8_vegleges,selected,UNI_AR,0,"Bent maradt OLS modellben (VIF = 3.57, p_eff = 0.0000)"
+8_vegleges,selected,POP21,0.0168,"Bent maradt OLS modellben (VIF = 2.47, p_eff = 0.0168)"
+8_vegleges,selected,SZJA_2020,0.0016,"Bent maradt OLS modellben (VIF = 3.67, p_eff = 0.0016)"
+8_vegleges,selected,GZDSZRV21,0.0031,"Bent maradt OLS modellben (VIF = 1.85, p_eff = 0.0031)"
+8_vegleges,selected,MUNKA180,0.0001,"Bent maradt OLS modellben (VIF = 2.73, p_eff = 0.0001)"
+8_vegleges,selected,N30_39AR21,0,"Bent maradt OLS modellben (VIF = 2.28, p_eff = 0.0000)"
+8_vegleges,selected,N40_49AR21,0.0014,"Bent maradt OLS modellben (VIF = 4.68, p_eff = 0.0014)"
+8_vegleges,selected,STADIONYN,0.0034,"Bent maradt OLS modellben (VIF = 1.66, p_eff = 0.0034)"
+8_vegleges,selected,CIVIL,0,"Bent maradt OLS modellben (VIF = 2.40, p_eff = 0.0000)"

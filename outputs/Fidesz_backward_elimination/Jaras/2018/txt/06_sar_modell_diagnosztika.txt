@@ -1,6 +1,6 @@
 ==============================================================================
 Fidesz–KDNP (Backward Elimination) 2018 (Járás) – SAR modell diagnosztika
-Generálva: 2026-12-15 11:54:57
+Generálva: 2026-12-15 12:48:21
 ==============================================================================
 
 --- Végső kiválasztott SAR modell összefoglalója ---

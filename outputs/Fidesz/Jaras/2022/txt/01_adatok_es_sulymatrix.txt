@@ -1,6 +1,6 @@
 ==============================================================================
 Fidesz–KDNP 2022 (Járás) – Adatbetöltés és Queen súlymátrix
-Generálva: 2026-12-15 11:55:52
+Generálva: 2026-12-15 13:37:26
 ==============================================================================
 
 Betöltött shapefile: C:/Users/hp/Antigravity/Spatial Regression/shape_file_jaras/2022/jaras.shp 

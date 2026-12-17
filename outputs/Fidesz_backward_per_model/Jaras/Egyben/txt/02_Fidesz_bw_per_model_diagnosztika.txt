@@ -1,0 +1,18 @@
+==============================================================================
+Fidesz–KDNP (Modellenkénti Backward) – Nyertes modellek diagnosztikái
+Generálva: 2026-12-15 12:45:27
+==============================================================================
+
+--- 2018 nyertes (SEM) diagnosztika ---
+                             Teszt Statisztika    p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás 12.70524700 0.07962406                 TRUE
+        Moran's I a reziduálisokon -0.04810349 0.83848812                 TRUE
+     Kolmogorov-Smirnov normalitás  0.03999821 0.91091077                 TRUE
+           Shapiro-Wilk normalitás  0.99514414 0.77976848                 TRUE
+
+--- 2022 nyertes (SEM) diagnosztika ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  6.87081111 0.5506333                 TRUE
+        Moran's I a reziduálisokon -0.01693192 0.6069882                 TRUE
+     Kolmogorov-Smirnov normalitás  0.03846289 0.9326407                 TRUE
+           Shapiro-Wilk normalitás  0.99669049 0.9508195                 TRUE

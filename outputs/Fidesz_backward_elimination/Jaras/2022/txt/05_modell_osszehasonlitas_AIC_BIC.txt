@@ -1,6 +1,6 @@
 ==============================================================================
 Fidesz–KDNP (Backward Elimination) 2022 (Járás) – Modell szelekció (AIC / BIC)
-Generálva: 2026-12-15 11:54:28
+Generálva: 2026-12-15 12:47:55
 ==============================================================================
 
  Model df    LogLik      AIC      BIC  Delta_AIC Delta_BIC        Best_AIC        Best_BIC

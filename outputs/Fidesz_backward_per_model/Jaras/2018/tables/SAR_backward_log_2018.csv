@@ -1,0 +1,91 @@
+Stage,Action,Variable,Metric,Reason
+1_alap_tisztitas,dropped,THEATER,,Nem numerikus oszlop (character)
+1_alap_tisztitas,dropped,PSZICH_HOM,,Nem numerikus oszlop (character)
+1_alap_tisztitas,dropped,ADDICT_HOM,,Nem numerikus oszlop (character)
+1_alap_tisztitas,dropped,JAR_HIV_IN,,Konstans (zéró variancia)
+1_alap_tisztitas,dropped,OKMANY_IR_,,Nem numerikus oszlop (character)
+2_alias,dropped,VAROSARANY,,Tökéletes lineáris függőség (stats::alias)
+2_alias,dropped,N65_X,,Tökéletes lineáris függőség (stats::alias)
+2_alias,dropped,ALT8_AR,,Tökéletes lineáris függőség (stats::alias)
+3_korrelacio,dropped,SZJAMUNK,1,Extrém páronkénti korreláció SZJA_2018 változóval (|r| = 1.0000 >= 0.98)
+3_korrelacio,dropped,OSSZ_ADO_A,1,Extrém páronkénti korreláció OSSZ_ADO_2 változóval (|r| = 1.0000 >= 0.98)
+3_korrelacio,dropped,GAZD_SZERV,0.9994,Extrém páronkénti korreláció VALLALKOZA változóval (|r| = 0.9994 >= 0.98)
+3_korrelacio,dropped,KIADAS_ARA,0.9962,Extrém páronkénti korreláció OSSZ_ADO_2 változóval (|r| = 0.9962 >= 0.98)
+3_korrelacio,dropped,N40_49,0.9958,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9958 >= 0.98)
+3_korrelacio,dropped,N50_64,0.9948,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9948 >= 0.98)
+3_korrelacio,dropped,N30_39,0.9934,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9934 >= 0.98)
+3_korrelacio,dropped,SZJA_JOV_A,0.9933,Extrém páronkénti korreláció SZJA_2018 változóval (|r| = 0.9933 >= 0.98)
+3_korrelacio,dropped,IDEGFOR_AD,0.9918,Extrém páronkénti korreláció IDEGFOR_A2 változóval (|r| = 0.9918 >= 0.98)
+3_korrelacio,dropped,KOZEP,0.9915,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9915 >= 0.98)
+3_korrelacio,dropped,N18_29,0.9882,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9882 >= 0.98)
+3_korrelacio,dropped,N0_17,0.9878,Extrém páronkénti korreláció POP18 változóval (|r| = 0.9878 >= 0.98)
+3_korrelacio,dropped,KORLATORT_,0.9871,Extrém páronkénti korreláció FAC_GAZDSZ változóval (|r| = 0.9871 >= 0.98)
+3_korrelacio,dropped,KIADAS,0.9853,Extrém páronkénti korreláció OSSZ_ADO változóval (|r| = 0.9853 >= 0.98)
+3_korrelacio,dropped,IDEGFOR_A2,0.9846,Extrém páronkénti korreláció OSSZ_ADO_2 változóval (|r| = 0.9846 >= 0.98)
+3_korrelacio,dropped,KOLCSONTO2,0.9829,Extrém páronkénti korreláció SZOC_ADO_A változóval (|r| = 0.9829 >= 0.98)
+4_kvazi_alias,dropped,FAC_INTEZ1,159945617699.273,Numerikus kvázi-alias a teljes modellben (VIF = 159945617699.3 > 10000)
+4_kvazi_alias,dropped,FAC_KULT1,155017585361.111,Numerikus kvázi-alias a teljes modellben (VIF = 155017585361.1 > 10000)
+4_kvazi_alias,dropped,FAC_EGESZS,1634957087.1604,Numerikus kvázi-alias a teljes modellben (VIF = 1634957087.2 > 10000)
+4_kvazi_alias,dropped,FAC_OSTERM,180760.6546,Numerikus kvázi-alias a teljes modellben (VIF = 180760.7 > 10000)
+4_kvazi_alias,dropped,N0_17AR18,115918.1626,Numerikus kvázi-alias a teljes modellben (VIF = 115918.2 > 10000)
+4_kvazi_alias,dropped,VALLALKOZA,29375.4274,Numerikus kvázi-alias a teljes modellben (VIF = 29375.4 > 10000)
+4_kvazi_alias,dropped,FAC_ONKOR2,10387.0602,Numerikus kvázi-alias a teljes modellben (VIF = 10387.1 > 10000)
+4b_start_cap,dropped,KORMABYN,0.9159,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.9159)"
+4b_start_cap,dropped,FAMILY_CEN,0.894,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.8940)"
+4b_start_cap,dropped,ONK_FIZET2,0.8803,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.8803)"
+4b_start_cap,dropped,KOZSEG2,0.8624,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.8624)"
+4b_start_cap,dropped,SZOC_ADO_A,0.8627,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.8627)"
+4b_start_cap,dropped,FAC_ONKORM,0.7902,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7902)"
+4b_start_cap,dropped,ALLASKER,0.7578,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7578)"
+4b_start_cap,dropped,CINEMA,0.7726,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7726)"
+4b_start_cap,dropped,CULT_1000,0.7749,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7749)"
+4b_start_cap,dropped,BANK_IN,0.7589,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7589)"
+4b_start_cap,dropped,FAC_KULT2,0.7512,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7512)"
+4b_start_cap,dropped,N40_49AR18,0.7196,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7196)"
+4b_start_cap,dropped,JOV_ADO_AR,0.6981,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.6981)"
+4b_start_cap,dropped,MUSEUM,0.7421,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.7421)"
+4b_start_cap,dropped,OSSZ_ADO,0.6135,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.6135)"
+4b_start_cap,dropped,FAC_GAZDSZ,0.5238,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.5238)"
+4b_start_cap,dropped,OSTERMELOK,0.5727,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.5727)"
+4b_start_cap,dropped,HOSPITAL_B,0.5788,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.5788)"
+4b_start_cap,dropped,MENT__LL_I,0.489,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.4890)"
+4b_start_cap,dropped,ALT8,0.4736,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.4736)"
+4b_start_cap,dropped,KOLCSONTOR,0.5176,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.5176)"
+4b_start_cap,dropped,SZOC_ADO,0.5432,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.5432)"
+4b_start_cap,dropped,N30_39AR18,0.4353,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.4353)"
+4b_start_cap,dropped,FAC_EGESZ2,0.3252,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.3252)"
+4b_start_cap,dropped,POP18,0.3354,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.3354)"
+4b_start_cap,dropped,STADIONYN,0.3118,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.3118)"
+4b_start_cap,dropped,MUNKA180,0.2475,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.2475)"
+4b_start_cap,dropped,FIREFIGHTE,0.286,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.2860)"
+4b_start_cap,dropped,KOZEP_AR,0.184,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.1840)"
+4b_start_cap,dropped,GASARANY,0.1323,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.1323)"
+4b_start_cap,dropped,N18_29AR18,0.0924,"Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.0924)"
+5_backward_p_bic,dropped,ONALLO_VAL,0.4472,SAR p = 0.4472 | BIC: 1172.88 -> 1168.17 (Delta = -4.71)
+5_backward_p_bic,dropped,KOZSEGARAN,0.1324,SAR p = 0.1324 | BIC: 1168.17 -> 1165.11 (Delta = -3.06)
+5_backward_p_bic,dropped,MUNKNEL18,0.161,SAR p = 0.1610 | BIC: 1165.11 -> 1161.77 (Delta = -3.35)
+5_backward_p_bic,dropped,FAC_INTEZ2,0.0861,SAR p = 0.0861 | BIC: 1161.77 -> 1159.41 (Delta = -2.36)
+5_backward_p_bic,dropped,SZJA_2018,0.0253,SAR p = 0.0253 | BIC: 1159.41 -> 1159.08 (Delta = -0.32)
+5_backward_p_bic,dropped,LIBRARY,0.036,SAR p = 0.0360 | BIC: 1159.08 -> 1158.08 (Delta = -1.00)
+5_backward_p_bic,dropped,DOCTOR,0.034,SAR p = 0.0340 | BIC: 1158.08 -> 1157.24 (Delta = -0.85)
+5_backward_p_bic,dropped,ISM_PROG,0.0464,SAR p = 0.0464 | BIC: 1157.24 -> 1155.88 (Delta = -1.36)
+5_backward_p_bic,dropped,NURSING_HO,0.0525,SAR p = 0.0525 | BIC: 1155.88 -> 1154.29 (Delta = -1.58)
+5_backward_p_bic,dropped,CULT_PROG,0.0927,SAR p = 0.0927 | BIC: 1154.29 -> 1151.80 (Delta = -2.49)
+5_backward_p_bic,dropped,KOZFOG,0.0237,SAR p = 0.0237 | BIC: 1151.80 -> 1151.57 (Delta = -0.23)
+5_backward_p_bic,dropped,ONK_FIZETE,0.0471,SAR p = 0.0471 | BIC: 1151.57 -> 1150.17 (Delta = -1.40)
+5_backward_p_bic,dropped,IPAR_ADO,0.103,SAR p = 0.1030 | BIC: 1150.17 -> 1147.52 (Delta = -2.64)
+5_backward_p_bic,dropped,N50_64AR18,0.0311,SAR p = 0.0311 | BIC: 1147.52 -> 1146.87 (Delta = -0.65)
+6_vif_szures,dropped,VAROS2,73.3613,Iteratív VIF-szűrés (VIF = 73.36 >= 5.0)
+6_vif_szures,dropped,UNI,27.7226,Iteratív VIF-szűrés (VIF = 27.72 >= 5.0)
+6_vif_szures,dropped,JOV_ADO,6.8635,Iteratív VIF-szűrés (VIF = 6.86 >= 5.0)
+7_p_ertek_tisztitas,dropped,RESZVENYTA,0.5977,Nem szignifikáns SAR együttható (p_eff = 0.5977 >= 0.05)
+7_p_ertek_tisztitas,dropped,VAROS3,0.5908,Nem szignifikáns SAR együttható (p_eff = 0.5908 >= 0.05)
+7_p_ertek_tisztitas,dropped,OSSZ_ADO_2,0.4872,Nem szignifikáns SAR együttható (p_eff = 0.4872 >= 0.05)
+7_p_ertek_tisztitas,dropped,GZDSZRV18,0.2129,Nem szignifikáns SAR együttható (p_eff = 0.2129 >= 0.05)
+7_p_ertek_tisztitas,dropped,UNI_AR,0.1926,Nem szignifikáns SAR együttható (p_eff = 0.1926 >= 0.05)
+7_p_ertek_tisztitas,dropped,KOZFOG18,0.0799,Nem szignifikáns SAR együttható (p_eff = 0.0799 >= 0.05)
+8_vegleges,selected,N65_XAR18,0.0002,"Bent maradt SAR modellben (VIF = 1.18, p_eff = 0.0002)"
+8_vegleges,selected,DOCTOR1000,0.0389,"Bent maradt SAR modellben (VIF = 1.20, p_eff = 0.0389)"
+8_vegleges,selected,TERULET_KM,0,"Bent maradt SAR modellben (VIF = 1.13, p_eff = 0.0000)"
+8_vegleges,selected,PHARMACY,0,"Bent maradt SAR modellben (VIF = 1.12, p_eff = 0.0000)"
+8_vegleges,selected,IPAR_ADO_A,0.0017,"Bent maradt SAR modellben (VIF = 1.19, p_eff = 0.0017)"

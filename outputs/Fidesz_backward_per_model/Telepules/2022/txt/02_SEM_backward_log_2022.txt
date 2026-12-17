@@ -1,0 +1,136 @@
+==============================================================================
+Fidesz–KDNP Település (Modellenkénti Backward) 2022 (2022) – SEM backward elimination napló
+Generálva: 2026-12-15 13:30:58
+==============================================================================
+
+Modell típus: SEM | Endogén változó: FIDESZ_LA 
+Szelekciós kritérium: BIC (p-érték rangsor szerint)
+Szűrési lánc: Nyers (52) -> Tisztított (52) -> Alias (51) -> Korreláció (32) -> Kvázi-alias (31) -> Cap (28) -> Backward (12) -> VIF<5 (10) -> Végső (9)
+
+Kiválasztott végső változók (9 db):
+  N65_XAR21, UNI_AR, SZJA_2020, KOZFOG21, N18_29AR21, N50_64AR21, N30_39AR21, N40_49AR21, KOZEP_AR
+
+AIC = 21550.14 | BIC = 21622.90 | LogLik = -10763.07 | df = 12
+
+--- Végső becsült modell összegzése ---
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + SZJA_2020 +     KOZFOG21 + N18_29AR21 + N50_64AR21 + N30_39AR21 + N40_49AR21 +     KOZEP_AR, data = data, listw = listw, method = "Matrix",     trs = trs)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-43.650885  -3.663871   0.096014   4.065510  31.391456 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+               Estimate  Std. Error  z value        Pr(>|z|)
+(Intercept) 114.4091253   3.5048708  32.6429       < 2.2e-16
+N65_XAR21    -0.4243196   0.0415526 -10.2116       < 2.2e-16
+UNI_AR       -0.5288530   0.0263689 -20.0559       < 2.2e-16
+SZJA_2020    -0.0024051   0.0006670  -3.6059       0.0003111
+KOZFOG21      0.0396908   0.0068604   5.7855 0.0000000072288
+N18_29AR21   -0.2042017   0.0718720  -2.8412       0.0044946
+N50_64AR21   -0.2498439   0.0465647  -5.3655 0.0000000807174
+N30_39AR21   -0.4151251   0.0799394  -5.1930 0.0000002069320
+N40_49AR21   -0.4270256   0.0698620  -6.1124 0.0000000009813
+KOZEP_AR     -0.2531520   0.0208487 -12.1424       < 2.2e-16
+
+Lambda: 0.57925, LR test value: 720.21, p-value: < 2.22e-16
+Approximate (numerical Hessian) standard error: 0.018816
+    z-value: 30.786, p-value: < 2.22e-16
+Wald statistic: 947.75, p-value: < 2.22e-16
+
+Log likelihood: -10763.07 for error model
+ML residual variance (sigma squared): 47.836, (sigma: 6.9164)
+Nagelkerke pseudo-R-squared: 0.58231 
+Number of observations: 3177 
+Number of parameters estimated: 12 
+AIC: 21550, (AIC for lm: 22268)
+
+
+--- Végső VIF értékek ---
+ N65_XAR21     UNI_AR  SZJA_2020   KOZFOG21 N18_29AR21 N50_64AR21 N30_39AR21 N40_49AR21   KOZEP_AR 
+  2.756661   1.804530   2.613217   2.004879   2.901030   1.484424   1.754685   1.853018   1.771754 
+
+--- Végső Condition Index / kollinearitás ---
+Tolerance and Variance Inflation Factor
+---------------------------------------
+   Variables Tolerance      VIF
+1  N65_XAR21 0.3627577 2.756661
+2     UNI_AR 0.5541608 1.804530
+3  SZJA_2020 0.3826701 2.613217
+4   KOZFOG21 0.4987833 2.004879
+5 N18_29AR21 0.3447052 2.901030
+6 N50_64AR21 0.6736618 1.484424
+7 N30_39AR21 0.5699028 1.754685
+8 N40_49AR21 0.5396601 1.853018
+9   KOZEP_AR 0.5644124 1.771754
+
+
+Eigenvalue and Condition Index
+------------------------------
+    Eigenvalue Condition Index      intercept    N65_XAR21      UNI_AR    SZJA_2020     KOZFOG21   N18_29AR21     N50_64AR21    N30_39AR21    N40_49AR21       KOZEP_AR
+1  8.812620403        1.000000 0.000016830353 0.0002839576 0.001675106 0.0004029628 0.0014886120 0.0001751388 0.000220455938 0.00018003640 0.00017520688 0.000161102607
+2  0.770813441        3.381255 0.000001109034 0.0001491314 0.034206913 0.0019768874 0.3104306800 0.0003709258 0.000003083222 0.00000620464 0.00005165342 0.000089641971
+3  0.217213107        6.369561 0.000090236896 0.0059117069 0.571315742 0.0002968849 0.1947765771 0.0010082733 0.003460820654 0.00063115157 0.00028388181 0.001355535882
+4  0.084568608       10.208171 0.000002313004 0.1594269472 0.025705313 0.0213612516 0.0435574928 0.0331271398 0.013601042602 0.01153142588 0.00173684624 0.002067863470
+5  0.035318841       15.796079 0.000825288509 0.0067305200 0.247952568 0.4831785277 0.2746622789 0.1479499239 0.000641844892 0.00161248294 0.00153344928 0.001477670917
+6  0.027099357       18.033210 0.000031536913 0.0088931832 0.036225157 0.0571888429 0.0172420033 0.0312557363 0.035774797119 0.30109562104 0.13070326380 0.000001181489
+7  0.021913487       20.053805 0.000296850284 0.0053452149 0.004085066 0.1860951856 0.0008333882 0.0814653022 0.186287303081 0.08405571230 0.24086622350 0.002840693433
+8  0.018531028       21.807344 0.000004040392 0.2743781274 0.026031852 0.1602340646 0.0097228369 0.0433551773 0.432501623271 0.02737066941 0.10644696813 0.004260827281
+9  0.010826001       28.531099 0.001510451939 0.0018809843 0.013912001 0.0748301847 0.1030597645 0.0138718879 0.036810674089 0.04928719543 0.07354525282 0.979333763287
+10 0.001095727       89.681205 0.997221342676 0.5370002271 0.038890281 0.0144352079 0.0442263661 0.6474204945 0.290698355133 0.52422950038 0.44465725413 0.008411719662
+
+--- Részletes szelekciós napló ---
+               Stage   Action   Variable          Metric                                                                   Reason
+             2_alias  dropped POPULATION              NA                               Tökéletes lineáris függőség (stats::alias)
+        3_korrelacio  dropped      N19_X          0.9999     Extrém páronkénti korreláció N15_X változóval (|r| = 0.9999 >= 0.98)
+        3_korrelacio  dropped      N15_X          0.9999      Extrém páronkénti korreláció ALT8 változóval (|r| = 0.9999 >= 0.98)
+        3_korrelacio  dropped   ALLNEP19          0.9998     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9998 >= 0.98)
+        3_korrelacio  dropped      N30_X          0.9993      Extrém páronkénti korreláció ALT8 változóval (|r| = 0.9993 >= 0.98)
+        3_korrelacio  dropped       ALT8          0.9989     Extrém páronkénti korreláció KOZEP változóval (|r| = 0.9989 >= 0.98)
+        3_korrelacio  dropped     N40_49          0.9985     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9985 >= 0.98)
+        3_korrelacio  dropped     N50_64          0.9973     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9973 >= 0.98)
+        3_korrelacio  dropped  VAROS2020          0.9969   Extrém páronkénti korreláció VAROSYN változóval (|r| = 0.9969 >= 0.98)
+        3_korrelacio  dropped      N65_X          0.9961     Extrém páronkénti korreláció KOZEP változóval (|r| = 0.9961 >= 0.98)
+        3_korrelacio  dropped      KOZEP          0.9952     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9952 >= 0.98)
+        3_korrelacio  dropped      N0_17          0.9947     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9947 >= 0.98)
+        3_korrelacio  dropped     N30_39          0.9946     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9946 >= 0.98)
+        3_korrelacio  dropped     N18_29          0.9943     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9943 >= 0.98)
+        3_korrelacio  dropped       SZJA          0.9897     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9897 >= 0.98)
+        3_korrelacio  dropped  GZDSZRV10          0.9880 Extrém páronkénti korreláció GZDSZRV21 változóval (|r| = 0.9880 >= 0.98)
+        3_korrelacio  dropped GAZD_SZERV          0.9831       Extrém páronkénti korreláció UNI változóval (|r| = 0.9831 >= 0.98)
+        3_korrelacio  dropped   GAZFUTES          0.9823   Extrém páronkénti korreláció GAZFOGY változóval (|r| = 0.9823 >= 0.98)
+        3_korrelacio  dropped    GAZFOGY          0.9822     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9822 >= 0.98)
+        3_korrelacio  dropped     DOCTOR          0.9813     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9813 >= 0.98)
+       4_kvazi_alias  dropped  N0_17AR21 4254725378.3610    Numerikus kvázi-alias a teljes modellben (VIF = 4254725378.4 > 10000)
+        4b_start_cap  dropped  STADIONYN          0.9202          Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.9202)
+        4b_start_cap  dropped   MUNKA365          0.6903          Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.6903)
+        4b_start_cap  dropped   JARHIVYN          0.6729          Kezdeti változókorlát (max 28 változó, előzetes OLS p = 0.6729)
+    5_backward_p_bic  dropped      GAZYN          0.9196               SEM p = 0.9196 | BIC: 21725.45 -> 21717.39 (Delta = -8.05)
+    5_backward_p_bic  dropped   USZODAYN          0.8994               SEM p = 0.8994 | BIC: 21717.39 -> 21709.34 (Delta = -8.05)
+    5_backward_p_bic  dropped   KORMABYN          0.8747               SEM p = 0.8747 | BIC: 21709.34 -> 21701.31 (Delta = -8.04)
+    5_backward_p_bic  dropped KULTREND10          0.8215               SEM p = 0.8215 | BIC: 21701.31 -> 21693.29 (Delta = -8.01)
+    5_backward_p_bic  dropped  GZDSZRV21          0.8198               SEM p = 0.8198 | BIC: 21693.29 -> 21685.28 (Delta = -8.01)
+    5_backward_p_bic  dropped   SZJA1000          0.7550               SEM p = 0.7550 | BIC: 21685.28 -> 21677.31 (Delta = -7.97)
+    5_backward_p_bic  dropped     ALT_YN          0.6922               SEM p = 0.6922 | BIC: 21677.31 -> 21669.41 (Delta = -7.91)
+    5_backward_p_bic  dropped      CIVIL          0.6678               SEM p = 0.6678 | BIC: 21669.41 -> 21661.53 (Delta = -7.88)
+    5_backward_p_bic  dropped ISMRESZ100          0.6213               SEM p = 0.6213 | BIC: 21661.53 -> 21653.71 (Delta = -7.82)
+    5_backward_p_bic  dropped    VAROSYN          0.3300               SEM p = 0.3300 | BIC: 21653.71 -> 21646.59 (Delta = -7.12)
+    5_backward_p_bic  dropped   KOZMUNKA          0.1471               SEM p = 0.1471 | BIC: 21646.59 -> 21640.63 (Delta = -5.96)
+    5_backward_p_bic  dropped DOCTOR1000          0.0844               SEM p = 0.0844 | BIC: 21640.63 -> 21635.54 (Delta = -5.09)
+    5_backward_p_bic  dropped   DOCTORYN          0.3131               SEM p = 0.3131 | BIC: 21635.54 -> 21628.49 (Delta = -7.05)
+    5_backward_p_bic  dropped   MUNKA180          0.0297               SEM p = 0.0297 | BIC: 21628.49 -> 21625.14 (Delta = -3.35)
+    5_backward_p_bic  dropped  MUNKNEL21          0.2771               SEM p = 0.2771 | BIC: 21625.14 -> 21618.24 (Delta = -6.90)
+    5_backward_p_bic  dropped  NONPROFIT          0.0052               SEM p = 0.0052 | BIC: 21618.24 -> 21617.98 (Delta = -0.26)
+        6_vif_szures  dropped        UNI          9.7633                                  Iteratív VIF-szűrés (VIF = 9.76 >= 5.0)
+        6_vif_szures  dropped    ALT8_AR          5.7156                                  Iteratív VIF-szűrés (VIF = 5.72 >= 5.0)
+ 7_p_ertek_tisztitas  dropped      POP21          0.6005                 Nem szignifikáns SEM együttható (p_eff = 0.6005 >= 0.05)
+          8_vegleges selected  N65_XAR21          0.0000                   Bent maradt SEM modellben (VIF = 2.76, p_eff = 0.0000)
+          8_vegleges selected     UNI_AR          0.0000                   Bent maradt SEM modellben (VIF = 1.80, p_eff = 0.0000)
+          8_vegleges selected  SZJA_2020          0.0003                   Bent maradt SEM modellben (VIF = 2.61, p_eff = 0.0003)
+          8_vegleges selected   KOZFOG21          0.0000                   Bent maradt SEM modellben (VIF = 2.00, p_eff = 0.0000)
+          8_vegleges selected N18_29AR21          0.0045                   Bent maradt SEM modellben (VIF = 2.90, p_eff = 0.0045)
+          8_vegleges selected N50_64AR21          0.0000                   Bent maradt SEM modellben (VIF = 1.48, p_eff = 0.0000)
+          8_vegleges selected N30_39AR21          0.0000                   Bent maradt SEM modellben (VIF = 1.75, p_eff = 0.0000)
+          8_vegleges selected N40_49AR21          0.0000                   Bent maradt SEM modellben (VIF = 1.85, p_eff = 0.0000)
+          8_vegleges selected   KOZEP_AR          0.0000                   Bent maradt SEM modellben (VIF = 1.77, p_eff = 0.0000)

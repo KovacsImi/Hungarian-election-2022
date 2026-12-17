@@ -1,0 +1,125 @@
+==============================================================================
+Fidesz–KDNP (Modellenkénti Backward) 2022 (2022) – SLX backward elimination napló
+Generálva: 2026-12-15 12:43:03
+==============================================================================
+
+Modell típus: SLX | Endogén változó: FIDESZ_LA 
+Szelekciós kritérium: BIC (p-érték rangsor szerint)
+Szűrési lánc: Nyers (42) -> Tisztított (42) -> Alias (40) -> Korreláció (27) -> Kvázi-alias (26) -> Cap (18) -> Backward (13) -> VIF<5 (12) -> Végső (10)
+
+Kiválasztott végső változók (10 db):
+  N65_XAR21, UNI_AR, SZJA_2020, GZDSZRV21, MUNKA180, N30_39AR21, N40_49AR21, STADIONYN, ISMRESZ100, CIVIL
+
+AIC = 1059.96 | BIC = 1132.19 | LogLik = -507.98 | df = 22
+
+--- Végső becsült modell összegzése ---
+
+Call:
+lmSLX(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + SZJA_2020 + 
+    GZDSZRV21 + MUNKA180 + N30_39AR21 + N40_49AR21 + STADIONYN + 
+    ISMRESZ100 + CIVIL, data = as.data.frame(x), weights = weights)
+
+Coefficients:
+                Estimate    Std. Error  t value     Pr(>|t|)  
+(Intercept)      1.672e+02   1.674e+01   9.993e+00   6.605e-19
+N65_XAR21       -1.258e+00   1.821e-01  -6.910e+00   8.526e-11
+UNI_AR          -5.492e-01   9.543e-02  -5.754e+00   3.785e-08
+SZJA_2020       -9.826e-03   2.021e-03  -4.862e+00   2.562e-06
+GZDSZRV21        2.054e-02   6.832e-03   3.006e+00   3.032e-03
+MUNKA180        -6.359e-02   4.499e-02  -1.413e+00   1.593e-01
+N30_39AR21      -1.661e+00   4.355e-01  -3.814e+00   1.892e-04
+N40_49AR21      -1.940e+00   4.555e-01  -4.260e+00   3.325e-05
+STADIONYN        7.014e-02   5.554e-02   1.263e+00   2.083e-01
+ISMRESZ100      -4.895e-01   3.977e-01  -1.231e+00   2.200e-01
+CIVIL            1.292e+00   2.892e-01   4.468e+00   1.409e-05
+lag.N65_XAR21   -7.052e-01   2.673e-01  -2.638e+00   9.079e-03
+lag.UNI_AR      -4.573e-01   2.044e-01  -2.237e+00   2.655e-02
+lag.SZJA_2020    9.144e-03   3.012e-03   3.035e+00   2.768e-03
+lag.GZDSZRV21    1.314e-03   1.029e-02   1.277e-01   8.985e-01
+lag.MUNKA180    -1.754e-01   7.006e-02  -2.504e+00   1.319e-02
+lag.N30_39AR21  -9.554e-01   8.670e-01  -1.102e+00   2.720e-01
+lag.N40_49AR21  -3.172e-02   8.698e-01  -3.647e-02   9.710e-01
+lag.STADIONYN    4.156e-01   9.495e-02   4.377e+00   2.061e-05
+lag.ISMRESZ100  -2.576e+00   9.531e-01  -2.703e+00   7.544e-03
+lag.CIVIL       -3.614e-01   4.472e-01  -8.082e-01   4.200e-01
+
+
+--- Végső VIF értékek ---
+ N65_XAR21     UNI_AR  SZJA_2020  GZDSZRV21   MUNKA180 N30_39AR21 N40_49AR21  STADIONYN ISMRESZ100      CIVIL 
+  1.990172   2.599332   3.667963   1.828579   2.715914   2.290747   4.686861   1.306602   1.132539   2.087047 
+
+--- Végső Condition Index / kollinearitás ---
+Tolerance and Variance Inflation Factor
+---------------------------------------
+    Variables Tolerance      VIF
+1   N65_XAR21 0.5024691 1.990172
+2      UNI_AR 0.3847143 2.599332
+3   SZJA_2020 0.2726309 3.667963
+4   GZDSZRV21 0.5468728 1.828579
+5    MUNKA180 0.3682002 2.715914
+6  N30_39AR21 0.4365388 2.290747
+7  N40_49AR21 0.2133624 4.686861
+8   STADIONYN 0.7653443 1.306602
+9  ISMRESZ100 0.8829720 1.132539
+10      CIVIL 0.4791460 2.087047
+
+
+Eigenvalue and Condition Index
+------------------------------
+    Eigenvalue Condition Index       intercept      N65_XAR21       UNI_AR     SZJA_2020     GZDSZRV21     MUNKA180     N30_39AR21      N40_49AR21    STADIONYN   ISMRESZ100        CIVIL
+1  8.955187453        1.000000 0.0000118263076 0.000108812476 0.0006107971 0.00017140101 0.00070220255 0.0009703327 0.000038757128 0.0000186053731 0.0024656319 0.0008284703 0.0008870889
+2  0.963578589        3.048553 0.0000015807692 0.000009373919 0.0004479893 0.00002050793 0.00008224082 0.0050113479 0.000001455243 0.0000002434921 0.0040268196 0.8006585463 0.0002985976
+3  0.461898031        4.403158 0.0000108160458 0.000282556706 0.0046536721 0.00271187784 0.01464628685 0.0620025097 0.000090300586 0.0000721859746 0.1983034895 0.0900094489 0.0170562958
+4  0.327603289        5.228333 0.0000284952484 0.000056100829 0.0140628206 0.00012499815 0.00082495787 0.1649870175 0.000144591011 0.0000035603025 0.3396722297 0.0250494328 0.0034480900
+5  0.135420729        8.131951 0.0000002131361 0.000014650022 0.0633909061 0.00088024001 0.07595508866 0.0041437238 0.000214820125 0.0000001369468 0.4292872257 0.0138801263 0.2773113598
+6  0.080297460       10.560548 0.0000102281941 0.002479625132 0.1977521470 0.00876976600 0.22463321856 0.0937310795 0.000057345497 0.0001640763129 0.0138186726 0.0010178824 0.2836997661
+7  0.047415040       13.742928 0.0013312013249 0.008679122406 0.3458029441 0.02409042276 0.43944718298 0.1544873285 0.004455874263 0.0016400122566 0.0002985281 0.0220632864 0.0016073085
+8  0.015256453       24.227609 0.0000129500005 0.416488092671 0.0244889804 0.07469111950 0.03610827196 0.0013711589 0.031933045325 0.0000524636109 0.0056994575 0.0192133810 0.2181977271
+9  0.010853236       28.724846 0.0077952743731 0.005061050259 0.0741197213 0.78597322537 0.00474445262 0.2424669145 0.064302702585 0.0064457039627 0.0010329304 0.0004113043 0.1276513369
+10 0.001824661       70.056138 0.0261096604344 0.349111227821 0.2181042904 0.03586493919 0.12221220883 0.0073494107 0.612660481495 0.4248993694335 0.0033973483 0.0207985188 0.0001573308
+11 0.000665058      116.039962 0.9646877541659 0.217709387759 0.0565657317 0.06670150224 0.08064388831 0.2634791762 0.286100626742 0.5667036423343 0.0019976666 0.0060696024 0.0696850986
+
+--- Részletes szelekciós napló ---
+               Stage   Action   Variable      Metric                                                                   Reason
+             2_alias  dropped POPULATION          NA                               Tökéletes lineáris függőség (stats::alias)
+             2_alias  dropped    ALT8_AR          NA                               Tökéletes lineáris függőség (stats::alias)
+        3_korrelacio  dropped   ALLNEP19      0.9993     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9993 >= 0.98)
+        3_korrelacio  dropped GZDSZRV100      0.9978 Extrém páronkénti korreláció GZDSZRV21 változóval (|r| = 0.9978 >= 0.98)
+        3_korrelacio  dropped   KOZMUNKA      0.9969  Extrém páronkénti korreláció KOZFOG21 változóval (|r| = 0.9969 >= 0.98)
+        3_korrelacio  dropped     N40_49      0.9962     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9962 >= 0.98)
+        3_korrelacio  dropped     N50_64      0.9948     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9948 >= 0.98)
+        3_korrelacio  dropped  NONPROFIT      0.9947     Extrém páronkénti korreláció CIVIL változóval (|r| = 0.9947 >= 0.98)
+        3_korrelacio  dropped     N30_39      0.9925     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9925 >= 0.98)
+        3_korrelacio  dropped      KOZEP      0.9900     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9900 >= 0.98)
+        3_korrelacio  dropped   SZJA1000      0.9897 Extrém páronkénti korreláció SZJA_2020 változóval (|r| = 0.9897 >= 0.98)
+        3_korrelacio  dropped     N18_29      0.9885     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9885 >= 0.98)
+        3_korrelacio  dropped      N0_17      0.9876     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9876 >= 0.98)
+        3_korrelacio  dropped   MUNKA365      0.9872  Extrém páronkénti korreláció MUNKA180 változóval (|r| = 0.9872 >= 0.98)
+        3_korrelacio  dropped      N65_X      0.9830     Extrém páronkénti korreláció POP21 változóval (|r| = 0.9830 >= 0.98)
+       4_kvazi_alias  dropped  N0_17AR21 117069.5742        Numerikus kvázi-alias a teljes modellben (VIF = 117069.6 > 10000)
+        4b_start_cap  dropped   KOZFOG21      0.9956          Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.9956)
+        4b_start_cap  dropped        UNI      0.9787          Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.9787)
+        4b_start_cap  dropped KULTREND10      0.9299          Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.9299)
+        4b_start_cap  dropped  MUNKNEL21      0.7678          Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.7678)
+        4b_start_cap  dropped N50_64AR21      0.7601          Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.7601)
+        4b_start_cap  dropped   GAZFUTES      0.6030          Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6030)
+        4b_start_cap  dropped     DOCTOR      0.6780          Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6780)
+        4b_start_cap  dropped    GAZFOGY      0.6239          Kezdeti változókorlát (max 18 változó, előzetes OLS p = 0.6239)
+    5_backward_p_bic  dropped   KOZEP_AR      0.3084                 SLX p = 0.3084 | BIC: 1154.10 -> 1144.82 (Delta = -9.28)
+    5_backward_p_bic  dropped DOCTOR1000      0.3763                 SLX p = 0.3763 | BIC: 1144.82 -> 1135.24 (Delta = -9.58)
+    5_backward_p_bic  dropped N18_29AR21      0.2070                 SLX p = 0.2070 | BIC: 1135.24 -> 1126.60 (Delta = -8.63)
+    5_backward_p_bic  dropped   KORMABYN      0.1691                 SLX p = 0.1691 | BIC: 1126.60 -> 1119.50 (Delta = -7.11)
+    5_backward_p_bic  dropped       SZJA      0.0299                 SLX p = 0.0299 | BIC: 1119.50 -> 1118.79 (Delta = -0.71)
+        6_vif_szures  dropped      POP21     28.1245                                 Iteratív VIF-szűrés (VIF = 28.12 >= 5.0)
+ 7_p_ertek_tisztitas  dropped       ALT8      0.1595                 Nem szignifikáns SLX együttható (p_eff = 0.1595 >= 0.05)
+ 7_p_ertek_tisztitas  dropped   USZODAYN      0.1475                 Nem szignifikáns SLX együttható (p_eff = 0.1475 >= 0.05)
+          8_vegleges selected  N65_XAR21      0.0000                   Bent maradt SLX modellben (VIF = 1.99, p_eff = 0.0000)
+          8_vegleges selected     UNI_AR      0.0000                   Bent maradt SLX modellben (VIF = 2.60, p_eff = 0.0000)
+          8_vegleges selected  SZJA_2020      0.0000                   Bent maradt SLX modellben (VIF = 3.67, p_eff = 0.0000)
+          8_vegleges selected  GZDSZRV21      0.0030                   Bent maradt SLX modellben (VIF = 1.83, p_eff = 0.0030)
+          8_vegleges selected   MUNKA180      0.0132                   Bent maradt SLX modellben (VIF = 2.72, p_eff = 0.0132)
+          8_vegleges selected N30_39AR21      0.0002                   Bent maradt SLX modellben (VIF = 2.29, p_eff = 0.0002)
+          8_vegleges selected N40_49AR21      0.0000                   Bent maradt SLX modellben (VIF = 4.69, p_eff = 0.0000)
+          8_vegleges selected  STADIONYN      0.0000                   Bent maradt SLX modellben (VIF = 1.31, p_eff = 0.0000)
+          8_vegleges selected ISMRESZ100      0.0075                   Bent maradt SLX modellben (VIF = 1.13, p_eff = 0.0075)
+          8_vegleges selected      CIVIL      0.0000                   Bent maradt SLX modellben (VIF = 2.09, p_eff = 0.0000)

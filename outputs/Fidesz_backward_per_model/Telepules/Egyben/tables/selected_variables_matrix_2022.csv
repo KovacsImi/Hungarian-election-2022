@@ -1,0 +1,17 @@
+Variable,Valtozo,OLS,SLX,SAR,SEM,SDEM,SDM
+N65_XAR21,65 év felettiek aránya,-0.34***,X: -0.30*** | WX: -0.04,-0.46***,-0.42***,X: -0.34*** | WX: 0.14,X: -0.34*** | WX: 0.19***
+UNI_AR,Felsőfokú végzettségűek aránya,-0.54***,X: -0.45*** | WX: -0.14**,-0.45***,-0.53***,X: -0.51*** | WX: -0.20***,X: -0.46*** | WX: 0.10**
+POP21,Lakónépesség száma,-0.000040**,X: -0.000036* | WX: -0.000077***,—,—,—,—
+KOZFOG21,Közfoglalkoztatottak száma 1000 főre,0.04***,X: 0.04*** | WX: -0.01,—,0.04***,X: 0.04*** | WX: -0.0013,X: 0.04*** | WX: -0.03**
+DOCTOR1000,Háziorvosok száma 1000 főre,1.02***,—,—,—,—,—
+MUNKA180,180 napon túli álláskeresők száma 1000 főre,-0.03***,X: -0.0058 | WX: -0.06***,-0.03***,—,—,—
+N50_64AR21,50–64 évesek aránya,-0.25***,X: -0.16** | WX: -0.27**,-0.30***,-0.25***,X: -0.19*** | WX: -0.07,—
+N30_39AR21,30–39 évesek aránya,-0.30***,—,-0.45***,-0.42***,X: -0.28*** | WX: 0.02,—
+N40_49AR21,40–49 évesek aránya,-0.35***,—,-0.37***,-0.43***,X: -0.29*** | WX: 0.19,—
+KOZEP_AR,Középfokú végzettségűek aránya,-0.34***,X: -0.27*** | WX: -0.22***,-0.30***,-0.25***,X: -0.27*** | WX: -0.19***,X: -0.25*** | WX: 0.0039
+DOCTORYN,Háziorvos megléte (0/1),-2.37***,X: -1.32*** | WX: -4.22***,-1.45***,—,—,—
+NONPROFIT,Nonprofit szervezetek száma (db),-0.07**,X: -0.09*** | WX: -0.15**,-0.09***,—,—,—
+GZDSZRV21,Gazdasági szervezetek száma 1000 főre,—,X: -0.0005 | WX: 0.02***,—,—,—,X: -0.0016 | WX: 0.0089***
+SZJA1000,1 főre jutó SZJA adóalap 1000 Ft-ban (2019),—,X: -0.0048*** | WX: 0.0055***,—,—,X: -0.0031*** | WX: 0.0058***,X: -0.0054*** | WX: 0.0075***
+N18_29AR21,18–29 évesek aránya,—,—,-0.25***,-0.20**,—,—
+SZJA_2020,1 főre jutó SZJA adóalap 1000 forintban,—,—,—,-0.0024***,—,—

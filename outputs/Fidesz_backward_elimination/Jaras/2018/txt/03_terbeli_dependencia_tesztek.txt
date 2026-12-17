@@ -1,6 +1,6 @@
 ==============================================================================
 Fidesz–KDNP (Backward Elimination) 2018 (Járás) – Térbeli autokorreláció és RS/LM tesztek
-Generálva: 2026-12-15 11:54:51
+Generálva: 2026-12-15 12:48:09
 ==============================================================================
 
 --- Globális Moran's I teszt az OLS reziduálisokon ---

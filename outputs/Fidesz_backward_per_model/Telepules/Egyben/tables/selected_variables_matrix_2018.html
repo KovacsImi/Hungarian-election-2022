@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Fidesz–KDNP Település 2018 – Modellenkénti változó-szelekciós mátrix (*p<0.05; **p<0.01; ***p<0.001)</title>
+<style>
+/*!
+ * lightable v0.0.1
+ * Copyright 2020 Hao Zhu
+ * Licensed under MIT (https://github.com/haozhu233/kableExtra/blob/master/LICENSE)
+ */
+
+.lightable-minimal {
+  border-collapse: separate;
+  border-spacing: 16px 1px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.lightable-minimal td {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.lightable-minimal th {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.lightable-minimal thead tr:last-child th {
+  border-bottom: 2px solid #00000050;
+  empty-cells: hide;
+
+}
+
+.lightable-minimal tbody tr:first-child td {
+  padding-top: 0.5em;
+}
+
+.lightable-minimal.lightable-hover tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.lightable-minimal.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-classic {
+  border-top: 0.16em solid #111111;
+  border-bottom: 0.16em solid #111111;
+  width: 100%;
+  margin-bottom: 10px;
+  margin: 10px 5px;
+}
+
+.lightable-classic tfoot tr td {
+  border: 0;
+}
+
+.lightable-classic tfoot tr:first-child td {
+  border-top: 0.14em solid #111111;
+}
+
+.lightable-classic caption {
+  color: #222222;
+}
+
+.lightable-classic td {
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #222222;
+}
+
+.lightable-classic th {
+  padding-left: 5px;
+  padding-right: 5px;
+  font-weight: normal;
+  color: #222222;
+}
+
+.lightable-classic thead tr:last-child th {
+  border-bottom: 0.10em solid #111111;
+}
+
+.lightable-classic.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-classic.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-classic-2 {
+  border-top: 3px double #111111;
+  border-bottom: 3px double #111111;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.lightable-classic-2 tfoot tr td {
+  border: 0;
+}
+
+.lightable-classic-2 tfoot tr:first-child td {
+  border-top: 3px double #111111;
+}
+
+.lightable-classic-2 caption {
+  color: #222222;
+}
+
+.lightable-classic-2 td {
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #222222;
+}
+
+.lightable-classic-2 th {
+  padding-left: 5px;
+  padding-right: 5px;
+  font-weight: normal;
+  color: #222222;
+}
+
+.lightable-classic-2 tbody tr:last-child td {
+  border-bottom: 3px double #111111;
+}
+
+.lightable-classic-2 thead tr:last-child th {
+  border-bottom: 1px solid #111111;
+}
+
+.lightable-classic-2.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-classic-2.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-material {
+  min-width: 100%;
+  white-space: nowrap;
+  table-layout: fixed;
+  font-family: Roboto, sans-serif;
+  border: 1px solid #EEE;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.lightable-material tfoot tr td {
+  border: 0;
+}
+
+.lightable-material tfoot tr:first-child td {
+  border-top: 1px solid #EEE;
+}
+
+.lightable-material th {
+  height: 56px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.lightable-material td {
+  height: 52px;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-top: 1px solid #eeeeee;
+}
+
+.lightable-material.lightable-hover tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.lightable-material.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-material.lightable-striped tbody td {
+  border: 0;
+}
+
+.lightable-material.lightable-striped thead tr:last-child th {
+  border-bottom: 1px solid #ddd;
+}
+
+.lightable-material-dark {
+  min-width: 100%;
+  white-space: nowrap;
+  table-layout: fixed;
+  font-family: Roboto, sans-serif;
+  border: 1px solid #FFFFFF12;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  background-color: #363640;
+}
+
+.lightable-material-dark tfoot tr td {
+  border: 0;
+}
+
+.lightable-material-dark tfoot tr:first-child td {
+  border-top: 1px solid #FFFFFF12;
+}
+
+.lightable-material-dark th {
+  height: 56px;
+  padding-left: 16px;
+  padding-right: 16px;
+  color: #FFFFFF60;
+}
+
+.lightable-material-dark td {
+  height: 52px;
+  padding-left: 16px;
+  padding-right: 16px;
+  color: #FFFFFF;
+  border-top: 1px solid #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-hover tbody tr:hover {
+  background-color: #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-striped tbody tr:nth-child(even) {
+  background-color: #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-striped tbody td {
+  border: 0;
+}
+
+.lightable-material-dark.lightable-striped thead tr:last-child th {
+  border-bottom: 1px solid #FFFFFF12;
+}
+
+.lightable-paper {
+  width: 100%;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.lightable-paper tfoot tr td {
+  border: 0;
+}
+
+.lightable-paper tfoot tr:first-child td {
+  border-top: 1px solid #00000020;
+}
+
+.lightable-paper thead tr:last-child th {
+  color: #666;
+  vertical-align: bottom;
+  border-bottom: 1px solid #00000020;
+  line-height: 1.15em;
+  padding: 10px 5px;
+}
+
+.lightable-paper td {
+  vertical-align: middle;
+  border-bottom: 1px solid #00000010;
+  line-height: 1.15em;
+  padding: 7px 5px;
+}
+
+.lightable-paper.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-paper.lightable-striped tbody tr:nth-child(even) {
+  background-color: #00000008;
+}
+
+.lightable-paper.lightable-striped tbody td {
+  border: 0;
+}
+
+body { margin: 24px; }
+</style>
+</head>
+<body>
+<table class=" lightable-classic" style="font-family: Cambria; width: auto !important; margin-left: auto; margin-right: auto;border-bottom: 0;">
+<caption>Fidesz–KDNP Település 2018 – Modellenkénti változó-szelekciós mátrix (*p&lt;0.05; **p&lt;0.01; ***p&lt;0.001)</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Változó </th>
+   <th style="text-align:center;"> OLS </th>
+   <th style="text-align:center;"> SLX </th>
+   <th style="text-align:center;"> SAR </th>
+   <th style="text-align:center;"> SEM </th>
+   <th style="text-align:center;"> SDEM </th>
+   <th style="text-align:center;"> SDM </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> Felsőfokú végzettségűek aránya </td>
+   <td style="text-align:center;"> -0.47*** </td>
+   <td style="text-align:center;"> X: -0.38*** | WX: -0.22** </td>
+   <td style="text-align:center;"> -0.34*** </td>
+   <td style="text-align:center;"> -0.40*** </td>
+   <td style="text-align:center;"> X: -0.43*** | WX: -0.11 </td>
+   <td style="text-align:center;"> X: -0.40*** | WX: 0.11 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Gazdasági szervezetek száma 1000 főre </td>
+   <td style="text-align:center;"> 0.0082*** </td>
+   <td style="text-align:center;"> X: 0.0044*** | WX: 0.02*** </td>
+   <td style="text-align:center;"> 0.0054*** </td>
+   <td style="text-align:center;"> 0.0039** </td>
+   <td style="text-align:center;"> X: 0.0051*** | WX: 0.02*** </td>
+   <td style="text-align:center;"> X: 0.0035** | WX: 0.01*** </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Nyilvántartott álláskeresők száma 1000 főre </td>
+   <td style="text-align:center;"> -0.06*** </td>
+   <td style="text-align:center;"> X: -0.0036 | WX: -0.10*** </td>
+   <td style="text-align:center;"> -0.04*** </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> X: -0.0037 | WX: -0.10*** </td>
+   <td style="text-align:center;"> X: 0.0075 | WX: -0.07*** </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Közfoglalkoztatottak száma 1000 főre </td>
+   <td style="text-align:center;"> -0.02*** </td>
+   <td style="text-align:center;"> X: 0.0097 | WX: -0.08*** </td>
+   <td style="text-align:center;"> -0.02*** </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> X: 0.01* | WX: -0.06*** </td>
+   <td style="text-align:center;"> X: 0.02** | WX: -0.06*** </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Háziorvosok száma 1000 főre </td>
+   <td style="text-align:center;"> 2.02*** </td>
+   <td style="text-align:center;"> X: 1.31** | WX: 4.45*** </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> X: 1.55*** | WX: 4.07*** </td>
+   <td style="text-align:center;"> X: 1.13** | WX: 2.87*** </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 0–17 évesek aránya </td>
+   <td style="text-align:center;"> 0.28*** </td>
+   <td style="text-align:center;"> X: 0.25*** | WX: 0.27*** </td>
+   <td style="text-align:center;"> 0.30*** </td>
+   <td style="text-align:center;"> 0.22*** </td>
+   <td style="text-align:center;"> X: 0.24*** | WX: 0.18 </td>
+   <td style="text-align:center;"> X: 0.23*** | WX: 0.04 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 30–39 évesek aránya </td>
+   <td style="text-align:center;"> 0.31*** </td>
+   <td style="text-align:center;"> X: 0.32*** | WX: 0.36* </td>
+   <td style="text-align:center;"> 0.25*** </td>
+   <td style="text-align:center;"> 0.23*** </td>
+   <td style="text-align:center;"> X: 0.30*** | WX: 0.22 </td>
+   <td style="text-align:center;"> X: 0.28*** | WX: 0.06 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Középfokú végzettségűek aránya </td>
+   <td style="text-align:center;"> -0.22*** </td>
+   <td style="text-align:center;"> X: -0.14*** | WX: -0.32*** </td>
+   <td style="text-align:center;"> -0.14*** </td>
+   <td style="text-align:center;"> -0.11*** </td>
+   <td style="text-align:center;"> X: -0.14*** | WX: -0.26*** </td>
+   <td style="text-align:center;"> X: -0.11*** | WX: -0.14*** </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 8 általános iskolát végzettek aránya </td>
+   <td style="text-align:center;"> 0.16*** </td>
+   <td style="text-align:center;"> X: 0.16*** | WX: -0.03 </td>
+   <td style="text-align:center;"> 0.15*** </td>
+   <td style="text-align:center;"> 0.17*** </td>
+   <td style="text-align:center;"> X: 0.18*** | WX: 0.03 </td>
+   <td style="text-align:center;"> X: 0.18*** | WX: -0.07* </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Egyetemet végzettek száma (fő) </td>
+   <td style="text-align:center;"> -0.0002** </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> -0.0001* </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> — </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Háziorvos megléte (0/1) </td>
+   <td style="text-align:center;"> -4.22*** </td>
+   <td style="text-align:center;"> X: -2.87*** | WX: -5.81*** </td>
+   <td style="text-align:center;"> -2.26*** </td>
+   <td style="text-align:center;"> -1.54*** </td>
+   <td style="text-align:center;"> X: -3.51*** | WX: -6.42*** </td>
+   <td style="text-align:center;"> X: -2.78*** | WX: -3.53*** </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Gázzal ellátott lakások mutatója </td>
+   <td style="text-align:center;"> -0.05*** </td>
+   <td style="text-align:center;"> X: -0.03** | WX: -0.0062 </td>
+   <td style="text-align:center;"> -0.03*** </td>
+   <td style="text-align:center;"> -0.04*** </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> — </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Iparűzési adóbevétel / fő </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> X: -0.000010* | WX: -0.000023** </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> — </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Önálló vállalkozók száma (db) </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> X: -0.0004** | WX: -0.0005** </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> — </td>
+   <td style="text-align:center;"> — </td>
+  </tr>
+</tbody>
+<tfoot>
+<tr><td style="padding: 0; " colspan="100%"><span style="font-style: italic;">Megjegyzés: </span></td></tr>
+<tr><td style="padding: 0; " colspan="100%">
+<sup></sup> A táblázat az egyes modellek saját backward elimination (p-érték rangsor + BIC, VIF&lt;5, p&lt;0.05) végső becsült együtthatóit mutatja (N = 3 177 település).</td></tr>
+</tfoot>
+</table>
+</body>
+</html>

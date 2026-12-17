@@ -1,0 +1,112 @@
+==============================================================================
+Fidesz–KDNP (Modellenkénti Backward) 2022 (2022) – Nyertes SEM modell diagnosztika
+Generálva: 2026-12-15 12:43:11
+==============================================================================
+
+Kiválasztott győztes modell (BIC): SEM 
+Kiválasztott változók (8 db): N65_XAR21, UNI_AR, POP21, SZJA_2020, GZDSZRV21, N30_39AR21, N40_49AR21, CIVIL
+
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +     SZJA_2020 + GZDSZRV21 + N30_39AR21 + N40_49AR21 + CIVIL,     data = data, listw = listw)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-8.7426570 -1.8968542 -0.0069271  1.9027745  7.4211059 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+                 Estimate    Std. Error z value    Pr(>|z|)
+(Intercept) 135.481764721   7.485018958 18.1004   < 2.2e-16
+N65_XAR21    -1.239994003   0.144662855 -8.5716   < 2.2e-16
+UNI_AR       -0.401595316   0.088433677 -4.5412 0.000005593
+POP21        -0.000016216   0.000006940 -2.3367   0.0194562
+SZJA_2020    -0.007778822   0.001627729 -4.7789 0.000001762
+GZDSZRV21     0.017773645   0.005280265  3.3661   0.0007625
+N30_39AR21   -1.457573788   0.331697875 -4.3943 0.000011114
+N40_49AR21   -1.673798898   0.366466437 -4.5674 0.000004938
+CIVIL         0.992349933   0.221900992  4.4720 0.000007748
+
+Lambda: 0.77662, LR test value: 89.466, p-value: < 2.22e-16
+Asymptotic standard error: 0.051284
+    z-value: 15.143, p-value: < 2.22e-16
+Wald statistic: 229.32, p-value: < 2.22e-16
+
+Log likelihood: -508.1399 for error model
+ML residual variance (sigma squared): 8.6864, (sigma: 2.9473)
+Nagelkerke pseudo-R-squared: 0.86498 
+Number of observations: 197 
+Number of parameters estimated: 11 
+AIC: 1038.3, (AIC for lm: 1125.7)
+
+
+--- Standardizált SEM modell (béta súlyok) ---
+
+Call:errorsarlm(formula = FIDESZ_LA ~ N65_XAR21 + UNI_AR + POP21 +     SZJA_2020 + GZDSZRV21 + N30_39AR21 + N40_49AR21 + CIVIL,     data = data, listw = listw)
+
+Residuals:
+        Min          1Q      Median          3Q         Max 
+-1.00406350 -0.21784705 -0.00079557  0.21852698  0.85228800 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+             Estimate Std. Error z value    Pr(>|z|)
+(Intercept) -0.038920   0.108643 -0.3582   0.7201648
+N65_XAR21   -0.382865   0.044667 -8.5716   < 2.2e-16
+UNI_AR      -0.216041   0.047573 -4.5412 0.000005593
+POP21       -0.075407   0.032271 -2.3367   0.0194562
+SZJA_2020   -0.303974   0.063607 -4.7789 0.000001762
+GZDSZRV21    0.145550   0.043241  3.3661   0.0007625
+N30_39AR21  -0.189415   0.043105 -4.3943 0.000011114
+N40_49AR21  -0.263567   0.057706 -4.5674 0.000004938
+CIVIL        0.233878   0.052298  4.4720 0.000007748
+
+Lambda: 0.77662, LR test value: 89.466, p-value: < 2.22e-16
+Asymptotic standard error: 0.051285
+    z-value: 15.143, p-value: < 2.22e-16
+Wald statistic: 229.32, p-value: < 2.22e-16
+
+Log likelihood: -81.80063 for error model
+ML residual variance (sigma squared): 0.11457, (sigma: 0.33848)
+Nagelkerke pseudo-R-squared: 0.86498 
+Number of observations: 197 
+Number of parameters estimated: 11 
+AIC: 185.6, (AIC for lm: 273.07)
+
+
+--- Diagnosztikai próbák összesítő táblázata ---
+                             Teszt Statisztika   p_ertek Megfelelt_alpha_0_05
+ Breusch-Pagan homoszkedaszticitás  6.87081111 0.5506333                 TRUE
+        Moran's I a reziduálisokon -0.01693192 0.6069882                 TRUE
+     Kolmogorov-Smirnov normalitás  0.03846289 0.9326407                 TRUE
+           Shapiro-Wilk normalitás  0.99669049 0.9508195                 TRUE
+
+	studentized Breusch-Pagan test
+
+data:  
+BP = 6.8708, df = 8, p-value = 0.5506
+
+
+	Moran I test under randomisation
+
+data:  res  
+weights: listw    
+
+Moran I statistic standard deviate = -0.27148, p-value = 0.607
+alternative hypothesis: greater
+sample estimates:
+Moran I statistic       Expectation          Variance 
+     -0.016931917      -0.005102041       0.001898854 
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  res
+D = 0.038463, p-value = 0.9326
+alternative hypothesis: two-sided
+
+
+	Shapiro-Wilk normality test
+
+data:  res
+W = 0.99669, p-value = 0.9508
+

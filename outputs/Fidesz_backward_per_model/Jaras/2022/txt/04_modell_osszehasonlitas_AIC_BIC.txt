@@ -1,0 +1,22 @@
+==============================================================================
+Fidesz–KDNP (Modellenkénti Backward) 2022 (2022) – Modellenkénti szelekciós AIC / BIC összehasonlítás
+Generálva: 2026-12-15 12:43:04
+==============================================================================
+
+ Model  k df    LogLik      AIC      BIC Fit_R2_or_NK Spatial_Param                                                                                           Selected_Vars Delta_AIC Delta_BIC        Best_AIC
+   OLS 10 12 -540.8258 1105.652 1145.050    0.8118448             —      N65_XAR21, UNI_AR, POP21, SZJA_2020, GZDSZRV21, MUNKA180, N30_39AR21, N40_49AR21, STADIONYN, CIVIL 87.763502  70.65499                
+   SLX 10 22 -507.9811 1059.962 1132.193    0.8651965             — N65_XAR21, UNI_AR, SZJA_2020, GZDSZRV21, MUNKA180, N30_39AR21, N40_49AR21, STADIONYN, ISMRESZ100, CIVIL 42.074005  57.79753                
+   SAR  8 11 -529.6551 1081.310 1117.425    0.8320177    Rho = 0.39                            N65_XAR21, UNI_AR, POP21, GZDSZRV21, MUNKA180, N30_39AR21, N40_49AR21, CIVIL 63.422092  43.03038                
+   SEM  8 11 -508.1399 1038.280 1074.395    0.8649790 Lambda = 0.78                           N65_XAR21, UNI_AR, POP21, SZJA_2020, GZDSZRV21, N30_39AR21, N40_49AR21, CIVIL 20.391711   0.00000                
+  SDEM  9 21 -487.9441 1017.888 1086.835    0.8900092 Lambda = 0.68           N65_XAR21, UNI_AR, SZJA_2020, GZDSZRV21, N30_39AR21, N40_49AR21, STADIONYN, ISMRESZ100, CIVIL  0.000000  12.44033 <<< LEGJOBB AIC
+   SDM  8 19 -493.7297 1025.459 1087.840    0.8833551    Rho = 0.66                      N65_XAR21, UNI_AR, SZJA_2020, GZDSZRV21, N30_39AR21, N40_49AR21, ISMRESZ100, CIVIL  7.571271  13.44519                
+        Best_BIC
+                
+                
+                
+ <<< LEGJOBB BIC
+                
+                
+
+Legjobb modell AIC alapján: SDEM 
+Legjobb modell BIC alapján: SEM 
