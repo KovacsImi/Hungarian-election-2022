@@ -248,6 +248,68 @@ def compute_spatial_residuals(
     return {p: (round(res[p], 3), round(y[p] - res[p], 2)) for p in pids}
 
 
+def compute_qq_plot_data(
+    districts: list[dict[str, Any]],
+    key_yr: str,
+    sw_stat: float,
+    sw_p: float,
+) -> dict[str, Any]:
+    """Kiszámítja a standardizált reziduálisok Q-Q kvantiliseit és a 95%-os CI sávot."""
+    vals = [d["res"][key_yr][0] for d in districts]
+    mean_v = statistics.mean(vals)
+    sd_v = statistics.stdev(vals)
+    std_pairs = sorted(((d["res"][key_yr][0] - mean_v) / sd_v, d["id"]) for d in districts)
+    n = len(std_pairs)
+    nd = statistics.NormalDist(0.0, 1.0)
+
+    def r_quantile(sorted_vals: list[float], prob: float) -> float:
+        h = (len(sorted_vals) - 1) * prob
+        lo = int(math.floor(h))
+        hi = int(math.ceil(h))
+        return sorted_vals[lo] + (h - lo) * (sorted_vals[hi] - sorted_vals[lo])
+
+    ord_vals = [sr for sr, _ in std_pairs]
+    ps = [(i + 0.5) / n for i in range(n)]
+    zs = [nd.inv_cdf(p) for p in ps]
+
+    q25, q75 = r_quantile(ord_vals, 0.25), r_quantile(ord_vals, 0.75)
+    z25, z75 = nd.inv_cdf(0.25), nd.inv_cdf(0.75)
+    slope = (q75 - q25) / (z75 - z25)
+    intercept = q25 - slope * z25
+    crit = nd.inv_cdf(0.975)
+
+    pts = []
+    upper = []
+    lower = []
+    for (sr, pid), p, z in zip(std_pairs, ps, zs):
+        fit_y = intercept + slope * z
+        se = (slope / nd.pdf(z)) * math.sqrt(p * (1.0 - p) / n)
+        pts.append([round(z, 3), round(sr, 3), pid])
+        upper.append([round(z, 3), round(fit_y + crit * se, 3)])
+        lower.append([round(z, 3), round(fit_y - crit * se, 3)])
+
+    x_min = round(zs[0] - 0.25, 2)
+    x_max = round(zs[-1] + 0.25, 2)
+    y_min = round(min(min(ord_vals), min(v[1] for v in lower)) - 0.35, 2)
+    y_max = round(max(max(ord_vals), max(v[1] for v in upper)) + 0.35, 2)
+    line = [
+        [x_min, round(intercept + slope * x_min, 3)],
+        [x_max, round(intercept + slope * x_max, 3)],
+    ]
+    return {
+        "pts": pts,
+        "upper": upper,
+        "lower": lower,
+        "line": line,
+        "xMin": x_min,
+        "xMax": x_max,
+        "yMin": y_min,
+        "yMax": y_max,
+        "swW": round(sw_stat, 4),
+        "swP": round(sw_p, 4),
+    }
+
+
 def read_lisa_csv(path: Path) -> dict[int, dict[str, Any]]:
     out: dict[int, dict[str, Any]] = {}
     for r in read_csv_dicts(path):
@@ -558,6 +620,8 @@ def build_all_data() -> dict[str, Any]:
             "folder": "Részvétel",
             "title": "Választási részvétel",
             "short": "Részvétel",
+            "map_heading": "Részvételi eredmények (2018 vs. 2022)",
+            "reg_heading": "A részvételi regressziós modell együtthatói",
             "winner": "SEM",
             "param_label": "Lambda",
             "y18": "MGJL18_LA",
@@ -576,6 +640,8 @@ def build_all_data() -> dict[str, Any]:
             "folder": "Fidesz",
             "title": "Fidesz–KDNP listás támogatottság",
             "short": "Fidesz–KDNP",
+            "map_heading": "Fidesz–KDNP eredmények (2018 vs. 2022)",
+            "reg_heading": "A Fidesz–KDNP regressziós modell együtthatói",
             "winner": "SEM",
             "param_label": "Lambda",
             "y18": "FIDESZ18_A",
@@ -594,6 +660,8 @@ def build_all_data() -> dict[str, Any]:
             "folder": "Ellenzek",
             "title": "Ellenzéki összefogás listás támogatottsága",
             "short": "Ellenzék",
+            "map_heading": "Ellenzéki eredmények (2018 vs. 2022)",
+            "reg_heading": "Az ellenzéki regressziós modell együtthatói",
             "winner": "SEM",
             "param_label": "Lambda",
             "y18": "ELLEN18_LA",
@@ -612,6 +680,8 @@ def build_all_data() -> dict[str, Any]:
             "folder": "MiHazank-Jobbik",
             "title": "Mi Hazánk (2022) és Jobbik (2018) támogatottsága",
             "short": "Mi Hazánk – Jobbik",
+            "map_heading": "Mi Hazánk – Jobbik eredmények (2018 vs. 2022)",
+            "reg_heading": "A Mi Hazánk – Jobbik regressziós modell együtthatói",
             "winner": "SAR",
             "param_label": "Rho",
             "y18": "JOBBIK18_A",
@@ -662,10 +732,6 @@ def build_all_data() -> dict[str, Any]:
             "st22": parse_spatial_tests_txt(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/txt/03_terbeli_dependencia_tesztek.txt"),
             "lisa18": parse_lisa_summary(PROJECT_ROOT / td["lisa18_txt"]),
             "lisa22": parse_lisa_summary(PROJECT_ROOT / td["lisa22_txt"]),
-            "imgs": {
-                "qq18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_qq_plot.png"),
-                "qq22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_qq_plot.png"),
-            },
         }
 
     # --- Ellenzek 2018 Jobbik nélkül kontroll ---
@@ -755,6 +821,16 @@ def build_all_data() -> dict[str, Any]:
         "resBounds": res_bounds,
     }
 
+    qq_data = {}
+    for td in topic_defs:
+        sk = td["short_key"]
+        diag = topics_data[td["key"]]["diag"]
+        for yr_s, yr_f in (("18", "2018"), ("22", "2022")):
+            sw_row = diag[yr_f][3]
+            qq_data[f"{sk}{yr_s}"] = compute_qq_plot_data(
+                districts, f"{sk}{yr_s}", sw_row["stat"], sw_row["p"]
+            )
+
     # --- SAR impacts (Mi Hazánk - Jobbik) ---
     topics_data["mihazank"]["impacts_nyers"] = read_csv_dicts(
         PROJECT_ROOT / "outputs/MiHazank-Jobbik/Jaras/Egyben/tables/MiHazank_Jobbik_18_22_SAR_impacts_nyers.csv"
@@ -814,6 +890,7 @@ def build_all_data() -> dict[str, Any]:
         "districts": districts,
         "map_geom": map_geom,
         "map_meta": map_meta,
+        "qq_data": qq_data,
         "topics": topics_data,
         "sim_coeffs": sim_coeffs,
         "presets": presets,
@@ -1090,6 +1167,30 @@ def render_interactive_map_card(
       </figure>"""
 
 
+def render_interactive_qq_card(
+    qq_id: str,
+    key_yr: str,
+    title: str,
+    subtitle: str,
+) -> str:
+    return f"""
+      <figure class="fig-card imap-card">
+        <div class="imap-sub">{html.escape(subtitle)}</div>
+        <div class="iqq-stage" id="{qq_id}" data-qq-key="{key_yr}" data-title="{html.escape(title)}" data-subtitle="{html.escape(subtitle)}"></div>
+        <div class="imap-legend">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--qq-point);border-radius:50%;"></span>Adatpontok</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--qq-line);height:3px;"></span>Elméleti egyenes</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--qq-ci-fill);border-color:var(--qq-ci-stroke);"></span>95% CI sáv</span>
+        </div>
+        <figcaption>
+          <span>{html.escape(title)}</span>
+          <span class="map-act-bar">
+            <button type="button" class="map-act-btn" onclick="openQqLightbox('{qq_id}')" title="Teljes képernyős Q–Q diagram">🔍 Nagyítás</button>
+          </span>
+        </figcaption>
+      </figure>"""
+
+
 def render_topic_section(
     sec_id: str,
     sec_num: str,
@@ -1102,7 +1203,6 @@ def render_topic_section(
     k = t["key"]
     sk = t["short_key"]
     win = t["winner"]
-    imgs = t["imgs"]
 
     lisa_cap18 = f"{t['short']} 2018 – LISA klasztertérkép" if k != "mihazank" else "Jobbik 2018 – LISA klasztertérkép"
     lisa_cap22 = f"{t['short']} 2022 – LISA klasztertérkép" if k != "mihazank" else "Mi Hazánk 2022 – LISA klasztertérkép"
@@ -1118,8 +1218,8 @@ def render_topic_section(
         </div>
       </div>"""
 
-    lisa_interp_block = f'<div class="interp-box">{lisa_interp_html}</div>' if lisa_interp_html else ""
-    reg_interp_block = f'<div class="interp-box">{reg_interp_html}</div>' if reg_interp_html else ""
+    lisa_interp_block = f'<div class="narrative-box">{lisa_interp_html}</div>' if lisa_interp_html else ""
+    reg_interp_block = f'<div class="narrative-box">{reg_interp_html}</div>' if reg_interp_html else ""
 
     col18_lbl = f"{t['short']} 2018" if k != "mihazank" else "Jobbik 2018"
     col22_lbl = f"{t['short']} 2022" if k != "mihazank" else "Mi Hazánk 2022"
@@ -1133,6 +1233,12 @@ def render_topic_section(
             return f"Reziduális Moran's I = {fmt_num_hu(rows[1]['stat'], 4)} (p = {fmt_num_hu(rows[1]['p'], 3)})"
         return ""
 
+    def sw_sub(yr: str) -> str:
+        rows = t["diag"].get(yr, [])
+        if len(rows) > 3:
+            return f"Shapiro–Wilk W = {fmt_num_hu(rows[3]['stat'], 4)} (p = {fmt_num_hu(rows[3]['p'], 3)})"
+        return "95%-os konfidencia-intervallum"
+
     return f"""
     <section id="{sec_id}" class="glass-card section-card">
       <div class="section-header">
@@ -1141,6 +1247,12 @@ def render_topic_section(
           <h2>{html.escape(t['title'])}</h2>
           <p class="section-sub">Kiválasztott nyertes modell (BIC): <strong>{win}</strong> &bull; N = 197 járás &bull; Queen súlymátrix (W)</p>
         </div>
+      </div>
+
+      <h3>{html.escape(t['map_heading'])}</h3>
+      <div class="fig-grid-2">
+        {render_interactive_map_card(f"imap-obs-{k}-18", "obs", sk, "18", obs18_cap, pair_id=f"imap-obs-{k}-22")}
+        {render_interactive_map_card(f"imap-obs-{k}-22", "obs", sk, "22", obs22_cap, pair_id=f"imap-obs-{k}-18")}
       </div>
 
       <div class="narrative-box">
@@ -1159,43 +1271,29 @@ def render_topic_section(
         </div>
       </details>
 
-      <h3>Regressziós modell együtthatói</h3>
-      {render_reg_table(t['reg'], win, t['param_label'], col18_lbl, col22_lbl)}
+      <h3>{html.escape(t['reg_heading'])}</h3>
       {reg_interp_block}
+      {render_reg_table(t['reg'], win, t['param_label'], col18_lbl, col22_lbl)}
 
       {extra_html}
 
-      <h3>Térképes eredmények és reziduális diagnosztika ({win})</h3>
+      <h3>Reziduális diagnosztika ({win})</h3>
       <div class="tab-group">
         <div class="tab-bar">
-          <button class="tab-btn active" onclick="switchTab(this, 'map-{k}-obs')">Tényleges eredmények (2018 vs. 2022)</button>
-          <button class="tab-btn" onclick="switchTab(this, 'diag-{k}-22')">2022 Reziduum &amp; Q–Q</button>
+          <button class="tab-btn active" onclick="switchTab(this, 'diag-{k}-22')">2022 Reziduum &amp; Q–Q</button>
           <button class="tab-btn" onclick="switchTab(this, 'diag-{k}-18')">2018 Reziduum &amp; Q–Q</button>
         </div>
 
-        <div id="map-{k}-obs" class="tab-panel active">
+        <div id="diag-{k}-22" class="tab-panel active">
           <div class="fig-grid-2">
-            {render_interactive_map_card(f"imap-obs-{k}-18", "obs", sk, "18", obs18_cap, pair_id=f"imap-obs-{k}-22")}
-            {render_interactive_map_card(f"imap-obs-{k}-22", "obs", sk, "22", obs22_cap, pair_id=f"imap-obs-{k}-18")}
-          </div>
-        </div>
-
-        <div id="diag-{k}-22" class="tab-panel">
-          <div class="fig-grid-2">
-            <figure class="fig-card">
-              <img id="img-{k}-qq22" src="{imgs['qq22']}" alt="{t['short']} 2022 Q-Q plot" loading="lazy" onclick="openLightbox('img-{k}-qq22', '{t['short']} 2022 ({win}) – Normál Q–Q plot 95% CI-vel')">
-              <figcaption><span>2022 Q–Q plot (95% CI)</span> <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-            </figure>
+            {render_interactive_qq_card(f"iqq-{k}-22", f"{sk}22", f"2022 Q–Q plot ({win}, 95% CI)", sw_sub("2022"))}
             {render_interactive_map_card(f"imap-res-{k}-22", "res", sk, "22", f"2022 Reziduálisok térképe ({win})", subtitle=moran_sub("2022"))}
           </div>
         </div>
 
         <div id="diag-{k}-18" class="tab-panel">
           <div class="fig-grid-2">
-            <figure class="fig-card">
-              <img id="img-{k}-qq18" src="{imgs['qq18']}" alt="{t['short']} 2018 Q-Q plot" loading="lazy" onclick="openLightbox('img-{k}-qq18', '{t['short']} 2018 ({win}) – Normál Q–Q plot 95% CI-vel')">
-              <figcaption><span>2018 Q–Q plot (95% CI)</span> <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-            </figure>
+            {render_interactive_qq_card(f"iqq-{k}-18", f"{sk}18", f"2018 Q–Q plot ({win}, 95% CI)", sw_sub("2018"))}
             {render_interactive_map_card(f"imap-res-{k}-18", "res", sk, "18", f"2018 Reziduálisok térképe ({win})", subtitle=moran_sub("2018"))}
           </div>
         </div>
@@ -1373,6 +1471,7 @@ def build_html(data: dict[str, Any]) -> str:
             "districts": data["districts"],
             "mapGeom": data["map_geom"],
             "mapMeta": data["map_meta"],
+            "qqData": data["qq_data"],
             "simCoeffs": data["sim_coeffs"],
             "presets": data["presets"],
         },
@@ -1433,6 +1532,16 @@ def build_html(data: dict[str, Any]) -> str:
       --map-stage-bg:     rgba(7, 11, 22, 0.58);
       --tooltip-bg:       rgba(10, 14, 26, 0.94);
 
+      --qq-bg:            rgba(7, 11, 22, 0.72);
+      --qq-grid:          rgba(148, 163, 184, 0.16);
+      --qq-axis:          rgba(148, 163, 184, 0.50);
+      --qq-label:         #cbd5e1;
+      --qq-point:         #38bdf8;
+      --qq-point-stroke:  #0a0e1a;
+      --qq-line:          #f87171;
+      --qq-ci-fill:       rgba(56, 189, 248, 0.22);
+      --qq-ci-stroke:     #60a5fa;
+
       --shadow-card:    0 10px 36px rgba(0, 0, 0, 0.48);
       --radius-card:    18px;
       --radius-pill:    999px;
@@ -1458,6 +1567,16 @@ def build_html(data: dict[str, Any]) -> str:
       --map-hover-stroke: #0f172a;
       --map-stage-bg:     #f8fafc;
       --tooltip-bg:       rgba(255, 255, 255, 0.96);
+
+      --qq-bg:            #f8fafc;
+      --qq-grid:          rgba(100, 116, 139, 0.18);
+      --qq-axis:          rgba(71, 85, 105, 0.52);
+      --qq-label:         #334155;
+      --qq-point:         #1f3a5f;
+      --qq-point-stroke:  #ffffff;
+      --qq-line:          #d62728;
+      --qq-ci-fill:       rgba(76, 120, 168, 0.18);
+      --qq-ci-stroke:     #2166ac;
 
       --shadow-card:    0 8px 30px rgba(15, 23, 42, 0.08);
     }}
@@ -1897,7 +2016,33 @@ def build_html(data: dict[str, Any]) -> str:
       border: 1px solid var(--border-glass);
       border-radius: 9px; overflow: hidden;
     }}
-    .imap-stage svg {{ width: 100%; height: 100%; display: block; }}
+    .imap-stage svg, .iqq-stage svg {{ width: 100%; height: 100%; display: block; }}
+    .iqq-stage {{
+      position: relative; width: 100%; aspect-ratio: 680 / 440;
+      background: var(--qq-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: 9px; overflow: hidden;
+    }}
+    #lightbox-map-stage.qq-mode {{ aspect-ratio: 680 / 440; background: var(--qq-bg); }}
+    .iqq-dot {{
+      fill: var(--qq-point);
+      stroke: var(--qq-point-stroke);
+      stroke-width: 1;
+      cursor: pointer;
+      transition: r 0.12s ease, opacity 0.12s ease;
+    }}
+    .iqq-dot:hover {{ opacity: 1; }}
+    .iqq-tick-lbl {{
+      fill: var(--qq-label);
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+    }}
+    .iqq-axis-lbl {{
+      fill: var(--qq-label);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+    }}
     .imap-poly {{
       stroke: var(--map-stroke);
       stroke-width: 0.65;
@@ -2045,15 +2190,7 @@ def build_html(data: dict[str, Any]) -> str:
     details.table-fold .table-fold-body {{ padding: 0.25rem 0.75rem 0.5rem; }}
     details.table-fold .table-wrap {{ margin-bottom: 0.25rem; }}
 
-    .interp-box {{
-      margin: 0.85rem 0 1.25rem;
-      padding: 0.95rem 1.15rem;
-      border-radius: 12px;
-      background: var(--bg-glass);
-      border: 1px solid var(--border-glass);
-      border-left: 3px solid var(--accent-cyan);
-    }}
-    .interp-box p:last-child {{ margin-bottom: 0; }}
+    .fig-grid-2 + .narrative-box {{ margin-top: 1rem; }}
 
     /* Code blocks */
     details.code-fold {{
@@ -2595,6 +2732,9 @@ def build_html(data: dict[str, Any]) -> str:
       const wrap = document.getElementById('lightbox-map-wrap');
       wrap.style.display = 'block';
       const stage = document.getElementById('lightbox-map-stage');
+      stage.classList.remove('qq-mode');
+      const bpBtn = document.getElementById('lightbox-bp-btn');
+      bpBtn.style.display = 'inline-flex';
       const cfg = {{
         mode: srcEl.dataset.mode,
         topic: srcEl.dataset.topic,
@@ -2608,11 +2748,32 @@ def build_html(data: dict[str, Any]) -> str:
       stage.dataset.bpZoom = isBp ? '1' : '0';
       const svg = stage.querySelector('svg');
       if (svg) svg.setAttribute('viewBox', isBp ? REPORT_DATA.mapGeom.bpViewBox : REPORT_DATA.mapGeom.viewBox);
-      const bpBtn = document.getElementById('lightbox-bp-btn');
       bpBtn.classList.toggle('active', isBp);
       bpBtn.textContent = isBp ? '🇭🇺 Ország' : '📍 Budapest';
       document.getElementById('lightbox-map-sub').textContent = cfg.subtitle || 'Vigye az egeret bármelyik járás fölé a részletekért!';
       document.getElementById('lightbox-cap').textContent = cfg.title;
+      document.getElementById('lightbox').classList.add('open');
+    }}
+    function openQqLightbox(qqId) {{
+      const srcEl = document.getElementById(qqId);
+      if (!srcEl) return;
+      document.getElementById('lightbox-img').style.display = 'none';
+      const wrap = document.getElementById('lightbox-map-wrap');
+      wrap.style.display = 'block';
+      const stage = document.getElementById('lightbox-map-stage');
+      stage.classList.add('qq-mode');
+      document.getElementById('lightbox-bp-btn').style.display = 'none';
+      const keyYr = srcEl.dataset.qqKey;
+      renderInteractiveQq(stage, keyYr);
+      const legEl = document.getElementById('lightbox-map-stage-legend');
+      if (legEl) {{
+        legEl.innerHTML = `
+          <span class="leg-item"><span class="leg-dot" style="background:var(--qq-point);border-radius:50%;"></span>Adatpontok</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--qq-line);height:3px;"></span>Elméleti egyenes</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--qq-ci-fill);border-color:var(--qq-ci-stroke);"></span>95% CI sáv</span>`;
+      }}
+      document.getElementById('lightbox-map-sub').textContent = (srcEl.dataset.subtitle || '') + ' • Vigye az egeret bármelyik pont fölé a járás adataiért!';
+      document.getElementById('lightbox-cap').textContent = srcEl.dataset.title || '';
       document.getElementById('lightbox').classList.add('open');
     }}
     function hideLightbox() {{
@@ -3087,9 +3248,148 @@ def build_html(data: dict[str, Any]) -> str:
       }});
     }}
 
+    function renderInteractiveQq(containerEl, keyYr) {{
+      const qd = REPORT_DATA.qqData && REPORT_DATA.qqData[keyYr];
+      if (!qd) return;
+      const W = 680, H = 440;
+      const pad = {{ l: 58, r: 22, t: 22, b: 48 }};
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+      const sx = x => pad.l + ((x - qd.xMin) / (qd.xMax - qd.xMin)) * pw;
+      const sy = y => pad.t + ph - ((y - qd.yMin) / (qd.yMax - qd.yMin)) * ph;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${{W}} ${{H}}`);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', 'Normál Q-Q diagram 95% konfidencia-intervallummal');
+
+      const addEl = (tag, attrs, parent = svg) => {{
+        const el = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        parent.appendChild(el);
+        return el;
+      }};
+
+      // X és Y rácsvonalak és tengelyfeliratok
+      const xTicks = [-2, -1, 0, 1, 2].filter(v => v >= qd.xMin && v <= qd.xMax);
+      xTicks.forEach(xt => {{
+        const px = sx(xt).toFixed(1);
+        addEl('line', {{ x1: px, y1: pad.t, x2: px, y2: pad.t + ph, stroke: 'var(--qq-grid)', 'stroke-width': 1 }});
+        const t = addEl('text', {{ x: px, y: pad.t + ph + 16, 'text-anchor': 'middle', class: 'iqq-tick-lbl' }});
+        t.textContent = xt;
+      }});
+      const yStep = (qd.yMax - qd.yMin) > 7.5 ? 2 : 1;
+      for (let yt = Math.ceil(qd.yMin / yStep) * yStep; yt <= Math.floor(qd.yMax); yt += yStep) {{
+        const py = sy(yt).toFixed(1);
+        addEl('line', {{ x1: pad.l, y1: py, x2: pad.l + pw, y2: py, stroke: yt === 0 ? 'var(--qq-axis)' : 'var(--qq-grid)', 'stroke-width': 1, 'stroke-dasharray': yt === 0 ? '3 3' : '' }});
+        const t = addEl('text', {{ x: pad.l - 8, y: (parseFloat(py) + 4).toFixed(1), 'text-anchor': 'end', class: 'iqq-tick-lbl' }});
+        t.textContent = yt;
+      }}
+      // Tengelykeret és feliratok
+      addEl('rect', {{ x: pad.l, y: pad.t, width: pw, height: ph, fill: 'none', stroke: 'var(--qq-axis)', 'stroke-width': 1.1 }});
+      const xLbl = addEl('text', {{ x: pad.l + pw / 2, y: H - 10, 'text-anchor': 'middle', class: 'iqq-axis-lbl' }});
+      xLbl.textContent = 'Elméleti normális kvantilisek';
+      const yLbl = addEl('text', {{
+        x: 17, y: pad.t + ph / 2,
+        'text-anchor': 'middle',
+        transform: `rotate(-90 17 ${{pad.t + ph / 2}})`,
+        class: 'iqq-axis-lbl'
+      }});
+      yLbl.textContent = 'Standardizált reziduálisok';
+
+      // 95%-os CI sáv (clippelve a kereten belül)
+      const clipId = 'qq-clip-' + (containerEl.id || keyYr) + '-' + Math.random().toString(36).slice(2, 6);
+      const defs = addEl('defs', {{}});
+      const cp = addEl('clipPath', {{ id: clipId }}, defs);
+      addEl('rect', {{ x: pad.l, y: pad.t, width: pw, height: ph }}, cp);
+      const gPlot = addEl('g', {{ 'clip-path': `url(#${{clipId}})` }});
+
+      const ribPts = [
+        ...qd.upper.map(([x, y]) => `${{sx(x).toFixed(1)}},${{sy(y).toFixed(1)}}`),
+        ...qd.lower.slice().reverse().map(([x, y]) => `${{sx(x).toFixed(1)}},${{sy(y).toFixed(1)}}`)
+      ].join(' ');
+      addEl('polygon', {{ points: ribPts, fill: 'var(--qq-ci-fill)' }}, gPlot);
+
+      const upPts = qd.upper.map(([x, y]) => `${{sx(x).toFixed(1)}},${{sy(y).toFixed(1)}}`).join(' ');
+      const loPts = qd.lower.map(([x, y]) => `${{sx(x).toFixed(1)}},${{sy(y).toFixed(1)}}`).join(' ');
+      addEl('polyline', {{ points: upPts, fill: 'none', stroke: 'var(--qq-ci-stroke)', 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }}, gPlot);
+      addEl('polyline', {{ points: loPts, fill: 'none', stroke: 'var(--qq-ci-stroke)', 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }}, gPlot);
+
+      // Elméleti egyenes
+      addEl('line', {{
+        x1: sx(qd.line[0][0]).toFixed(1), y1: sy(qd.line[0][1]).toFixed(1),
+        x2: sx(qd.line[1][0]).toFixed(1), y2: sy(qd.line[1][1]).toFixed(1),
+        stroke: 'var(--qq-line)', 'stroke-width': 2.2
+      }}, gPlot);
+
+      // Adatpontok
+      qd.pts.forEach(([z, sr, pid]) => {{
+        addEl('circle', {{
+          cx: sx(z).toFixed(1), cy: sy(sr).toFixed(1), r: 4.1,
+          'data-pid': pid, 'data-z': z, 'data-sr': sr,
+          class: 'iqq-dot'
+        }}, gPlot);
+      }});
+
+      const sk = keyYr.slice(0, -2);
+      const yr = keyYr.slice(-2);
+      const yrFull = yr === '18' ? '2018' : '2022';
+      const modName = sk === 'mhz' ? 'SAR' : 'SEM';
+      let activeDot = null;
+      const handleDotHover = (ev) => {{
+        const dot = ev.target.closest('.iqq-dot');
+        if (activeDot && activeDot !== dot) activeDot.setAttribute('r', '4.1');
+        if (!dot) {{
+          activeDot = null;
+          hideMapTooltip();
+          return;
+        }}
+        activeDot = dot;
+        dot.setAttribute('r', '6.5');
+        const pid = dot.getAttribute('data-pid');
+        const d = DIST_BY_ID[pid];
+        if (!d) return;
+        const z = parseFloat(dot.getAttribute('data-z'));
+        const sr = parseFloat(dot.getAttribute('data-sr'));
+        const [rVal, fVal] = d.res[keyYr];
+        const actVal = d[sk + yr];
+        tooltipEl.innerHTML = `
+          <div class="tt-head">
+            <div class="tt-title">${{d.jaras}}</div>
+            <div class="tt-meta">${{d.megye}} &bull; ${{yrFull}} (${{modName}})</div>
+          </div>
+          <div class="tt-main">
+            <div class="tt-row"><span>Standardizált reziduális:</span><strong>${{fmtSigned(sr, 2)}} &sigma;</strong></div>
+            <div class="tt-row"><span>Elméleti kvantilis:</span><strong>${{fmtSigned(z, 2)}} &sigma;</strong></div>
+            <div class="tt-row"><span>Nyers reziduális:</span><strong>${{fmtSigned(rVal, 2)}} %p</strong></div>
+            <div class="tt-row"><span>Tényleges / becsült:</span><strong>${{fmtHu(actVal, 2)}}% / ${{fmtHu(fVal, 2)}}%</strong></div>
+          </div>`;
+        tooltipEl.classList.add('visible');
+        positionTooltip(ev.clientX, ev.clientY);
+      }};
+      svg.addEventListener('mousemove', handleDotHover);
+      svg.addEventListener('click', handleDotHover);
+      svg.addEventListener('mouseleave', () => {{
+        if (activeDot) activeDot.setAttribute('r', '4.1');
+        activeDot = null;
+        hideMapTooltip();
+      }});
+
+      containerEl.innerHTML = '';
+      containerEl.appendChild(svg);
+    }}
+
+    function initAllQqPlots() {{
+      document.querySelectorAll('.iqq-stage[data-qq-key]').forEach(el => {{
+        renderInteractiveQq(el, el.dataset.qqKey);
+      }});
+    }}
+
     updateSimulator();
     renderDistrictTable();
     initAllInteractiveMaps();
+    initAllQqPlots();
   </script>
 </body>
 </html>"""
@@ -3099,20 +3399,7 @@ def main() -> None:
     data = build_all_data()
     html_str = build_html(data)
 
-    # Ha esetleg > 6.5 MB lenne, automatikusan finomítsunk a képfelbontáson
     size_mb = len(html_str.encode("utf-8")) / (1024 * 1024)
-    if size_mb > 6.5:
-        # Újratömörítés kisebb felbontással
-        for td in data["topics"].values():
-            if "imgs" in td:
-                fld = td["folder"]
-                pref = td["pref"]
-                td["imgs"] = {
-                    "qq18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_qq_plot.png", max_width=1050, quality=72),
-                    "qq22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_qq_plot.png", max_width=1050, quality=72),
-                }
-        html_str = build_html(data)
-        size_mb = len(html_str.encode("utf-8")) / (1024 * 1024)
 
     OUT_REPORT_LOCAL.parent.mkdir(parents=True, exist_ok=True)
     OUT_REPORT_GHPAGES.parent.mkdir(parents=True, exist_ok=True)
@@ -3120,7 +3407,7 @@ def main() -> None:
     OUT_REPORT_LOCAL.write_text(html_str, encoding="utf-8")
     shutil.copyfile(OUT_REPORT_LOCAL, OUT_REPORT_GHPAGES)
 
-    img_cnt = html_str.count("<img ")
+    img_cnt = html_str.count("data:image/")
     print(f"Sikeresen legenerálva ({size_mb:.2f} MB, {img_cnt} beágyazott ábra):")
     print(f"  1. {OUT_REPORT_LOCAL}")
     print(f"  2. {OUT_REPORT_GHPAGES}")
