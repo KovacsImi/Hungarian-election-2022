@@ -93,6 +93,161 @@ def read_csv_dicts(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
+def read_gal_adjacency(gal_path: Path) -> dict[int, list[int]]:
+    """Beolvassa a GeoDa .gal Queen szomszédsági fájlt (POLY_ID -> szomszédok)."""
+    adj: dict[int, list[int]] = {}
+    with open(gal_path, "r", encoding="utf-8") as f:
+        header = f.readline().split()
+        n = int(header[1])
+        for _ in range(n):
+            pid, deg = map(int, f.readline().split())
+            nbrs = list(map(int, f.readline().split())) if deg > 0 else []
+            adj[pid] = nbrs
+    return adj
+
+
+def douglas_peucker(pts: list[tuple[float, float]], eps: float) -> list[tuple[float, float]]:
+    """Egyszerűsíti a vetített poligon-gyűrűt Douglas–Peucker algoritmussal."""
+    if len(pts) <= 2:
+        return pts
+    x1, y1 = pts[0]
+    x2, y2 = pts[-1]
+    dx, dy = x2 - x1, y2 - y1
+    d2 = dx * dx + dy * dy
+    max_d = -1.0
+    idx = 0
+    for i in range(1, len(pts) - 1):
+        px, py = pts[i]
+        if d2 == 0.0:
+            dist = math.hypot(px - x1, py - y1)
+        else:
+            t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / d2))
+            dist = math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+        if dist > max_d:
+            max_d = dist
+            idx = i
+    if max_d > eps:
+        left = douglas_peucker(pts[: idx + 1], eps)
+        right = douglas_peucker(pts[idx:], eps)
+        return left[:-1] + right
+    return [pts[0], pts[-1]]
+
+
+def load_jaras_svg_geometry(
+    shp_path: Path,
+    dbf_rows: list[dict[str, Any]],
+    width: float = 800.0,
+    pad: float = 12.0,
+    eps: float = 0.8,
+) -> dict[str, Any]:
+    """Kinyeri és leegyszerűsíti a 197 járási poligont SVG path-okká a .shp fájlból."""
+    paths: dict[str, str] = {}
+    with open(shp_path, "rb") as f:
+        hdr = f.read(100)
+        minx, miny, maxx, maxy = struct.unpack("<4d", hdr[36:68])
+        cos_lat = math.cos(math.radians((miny + maxy) / 2.0))
+        scale = (width - 2.0 * pad) / ((maxx - minx) * cos_lat)
+        height = (maxy - miny) * scale + 2.0 * pad
+
+        def proj(lon: float, lat: float) -> tuple[float, float]:
+            return (pad + (lon - minx) * cos_lat * scale, pad + (maxy - lat) * scale)
+
+        bx0, by0, bx1, by1 = 1e9, 1e9, -1e9, -1e9
+        rec_idx = 0
+        while True:
+            rh = f.read(8)
+            if len(rh) < 8:
+                break
+            _, rlen = struct.unpack(">II", rh)
+            body = f.read(rlen * 2)
+            stype = struct.unpack("<I", body[:4])[0]
+            if stype != 5:
+                rec_idx += 1
+                continue
+            b_x0, b_y0, b_x1, b_y1 = struct.unpack("<4d", body[4:36])
+            n_parts, n_pts = struct.unpack("<II", body[36:44])
+            parts = list(struct.unpack(f"<{n_parts}I", body[44 : 44 + 4 * n_parts])) + [n_pts]
+            pts_off = 44 + 4 * n_parts
+            raw_pts = [
+                struct.unpack("<2d", body[pts_off + 16 * i : pts_off + 16 * (i + 1)])
+                for i in range(n_pts)
+            ]
+            proj_pts = [proj(x, y) for x, y in raw_pts]
+
+            d_segs = []
+            for pi in range(n_parts):
+                ring = proj_pts[parts[pi] : parts[pi + 1]]
+                simp = douglas_peucker(ring, eps)
+                if len(simp) < 4:
+                    simp = ring if len(ring) <= 6 else [ring[0], ring[len(ring) // 3], ring[(2 * len(ring)) // 3], ring[-1]]
+                seg = "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in simp[:-1]) + "Z"
+                d_segs.append(seg)
+
+            row = dbf_rows[rec_idx]
+            pid = int(row["POLY_ID"])
+            paths[str(pid)] = "".join(d_segs)
+
+            if row.get("MEGYE") == "Budapest":
+                px0, py1 = proj(b_x0, b_y0)
+                px1, py0 = proj(b_x1, b_y1)
+                bx0, by0 = min(bx0, px0), min(by0, py0)
+                bx1, by1 = max(bx1, px1), max(by1, py1)
+            rec_idx += 1
+
+    # Budapest viewBox pontos képaránnyal (W/H)
+    bp_pad_y = 8.0
+    bp_h = (by1 - by0) + 2.0 * bp_pad_y
+    bp_w = bp_h * (width / height)
+    bp_cx = (bx0 + bx1) / 2.0
+    bp_cy = (by0 + by1) / 2.0
+    bp_vb = f"{bp_cx - bp_w / 2.0:.1f} {bp_cy - bp_h / 2.0:.1f} {bp_w:.1f} {bp_h:.1f}"
+
+    return {
+        "viewBox": f"0 0 {width:.0f} {height:.1f}",
+        "bpViewBox": bp_vb,
+        "paths": paths,
+    }
+
+
+def compute_spatial_residuals(
+    by_pid: dict[int, dict[str, Any]],
+    adj: dict[int, list[int]],
+    model_coefs: dict[str, dict[str, float]],
+    winner: str,
+    y_col: str,
+    ex_cols: tuple[str, str, str, str],
+) -> dict[int, tuple[float, float]]:
+    """Kiszámítja a pontos SEM vagy SAR reziduálisokat (e) és illesztett értékeket (y_hat)."""
+    c_n65, c_pop, c_szja, c_gzd = ex_cols
+    pids = sorted(by_pid.keys())
+    y = {p: float(by_pid[p][y_col]) for p in pids}
+    xb = {
+        p: (
+            model_coefs["(Intercept)"]["est"]
+            + model_coefs["N65_XAR21"]["est"] * float(by_pid[p][c_n65])
+            + model_coefs["UNI_AR"]["est"] * (float(by_pid[p]["UNI_AR"]) * 100.0)
+            + model_coefs["POP21"]["est"] * float(by_pid[p][c_pop])
+            + model_coefs["SZJA_2020"]["est"] * float(by_pid[p][c_szja])
+            + model_coefs["GZDSZRV21"]["est"] * float(by_pid[p][c_gzd])
+        )
+        for p in pids
+    }
+    if winner == "SEM":
+        lam = model_coefs["lambda"]["est"]
+        u = {p: y[p] - xb[p] for p in pids}
+        res = {
+            p: u[p] - lam * (sum(u[q] for q in adj[p]) / len(adj[p]) if adj[p] else 0.0)
+            for p in pids
+        }
+    else:
+        rho = model_coefs["rho"]["est"]
+        res = {
+            p: y[p] - rho * (sum(y[q] for q in adj[p]) / len(adj[p]) if adj[p] else 0.0) - xb[p]
+            for p in pids
+        }
+    return {p: (round(res[p], 3), round(y[p] - res[p], 2)) for p in pids}
+
+
 def read_lisa_csv(path: Path) -> dict[int, dict[str, Any]]:
     out: dict[int, dict[str, Any]] = {}
     for r in read_csv_dicts(path):
@@ -377,8 +532,10 @@ def build_all_data() -> dict[str, Any]:
         for lbl, v18, v22, role in desc_specs
     ]
 
-    # --- Queen súlymátrix statisztika ---
+    # --- Queen súlymátrix & térképgeometria ---
     queen = parse_queen_summary(PROJECT_ROOT / "outputs/Fidesz/Jaras/2022/txt/01_adatok_es_sulymatrix.txt")
+    adj = read_gal_adjacency(PROJECT_ROOT / "shape_file_jaras/2022/jaras.gal")
+    map_geom = load_jaras_svg_geometry(PROJECT_ROOT / "shape_file_jaras/2022/jaras.shp", dbf22)
 
     # --- LISA klaszterek CSV-kből ---
     lisa_csvs = {
@@ -393,7 +550,136 @@ def build_all_data() -> dict[str, Any]:
         "mhz_22": read_lisa_csv(PROJECT_ROOT / "outputs/MiHazank-Jobbik/Jaras/LISA/tables/MiHazank_2022_LISA_eredmenyek.csv"),
     }
 
-    # --- 197 járás JSON a kereshető táblához + presetekhez ---
+    # --- Témák metaadatai és kimenetei ---
+    topic_defs = [
+        {
+            "key": "reszvetel",
+            "short_key": "resz",
+            "folder": "Részvétel",
+            "title": "Választási részvétel",
+            "short": "Részvétel",
+            "winner": "SEM",
+            "param_label": "Lambda",
+            "y18": "MGJL18_LA",
+            "y22": "MGJL_LA",
+            "ic_csv": "outputs/Részvétel/Jaras/Egyben/tables/Reszvetel_18_22_AIC_BIC.csv",
+            "reg_csv": "outputs/Részvétel/Jaras/Egyben/tables/Reszvetel_18_22_regresszios_tabla.csv",
+            "reg_txt": "outputs/Részvétel/Jaras/Egyben/txt/03_Reszvetel_18_22_regresszios_tabla.txt",
+            "diag_txt": "outputs/Részvétel/Jaras/Egyben/txt/02_Reszvetel_18_22_SEM_diagnosztika.txt",
+            "lisa18_txt": "outputs/Részvétel/Jaras/LISA/txt/Reszvetel_2018_LISA_osszegzes.txt",
+            "lisa22_txt": "outputs/Részvétel/Jaras/LISA/txt/Reszvetel_2022_LISA_osszegzes.txt",
+            "pref": "SEM",
+        },
+        {
+            "key": "fidesz",
+            "short_key": "fid",
+            "folder": "Fidesz",
+            "title": "Fidesz–KDNP listás támogatottság",
+            "short": "Fidesz–KDNP",
+            "winner": "SEM",
+            "param_label": "Lambda",
+            "y18": "FIDESZ18_A",
+            "y22": "FIDESZ_LA",
+            "ic_csv": "outputs/Fidesz/Jaras/Egyben/tables/Fidesz_18_22_AIC_BIC.csv",
+            "reg_csv": "outputs/Fidesz/Jaras/Egyben/tables/Fidesz_18_22_regresszios_tabla.csv",
+            "reg_txt": "outputs/Fidesz/Jaras/Egyben/txt/03_Fidesz_18_22_regresszios_tabla.txt",
+            "diag_txt": "outputs/Fidesz/Jaras/Egyben/txt/02_Fidesz_18_22_SEM_diagnosztika.txt",
+            "lisa18_txt": "outputs/Fidesz/Jaras/LISA/txt/Fidesz_2018_LISA_osszegzes.txt",
+            "lisa22_txt": "outputs/Fidesz/Jaras/LISA/txt/Fidesz_2022_LISA_osszegzes.txt",
+            "pref": "SEM",
+        },
+        {
+            "key": "ellenzek",
+            "short_key": "ell",
+            "folder": "Ellenzek",
+            "title": "Ellenzéki összefogás listás támogatottsága",
+            "short": "Ellenzék",
+            "winner": "SEM",
+            "param_label": "Lambda",
+            "y18": "ELLEN18_LA",
+            "y22": "ELLEN_LA",
+            "ic_csv": "outputs/Ellenzek/Jaras/Egyben/tables/Ellenzek_18_22_AIC_BIC.csv",
+            "reg_csv": "outputs/Ellenzek/Jaras/Egyben/tables/Ellenzek_18_22_regresszios_tabla.csv",
+            "reg_txt": "outputs/Ellenzek/Jaras/Egyben/txt/03_Ellenzek_18_22_regresszios_tabla.txt",
+            "diag_txt": "outputs/Ellenzek/Jaras/Egyben/txt/02_Ellenzek_18_22_SEM_diagnosztika.txt",
+            "lisa18_txt": "outputs/Ellenzek/Jaras/LISA/txt/Ellenzek_2018_LISA_osszegzes.txt",
+            "lisa22_txt": "outputs/Ellenzek/Jaras/LISA/txt/Ellenzek_2022_LISA_osszegzes.txt",
+            "pref": "SEM",
+        },
+        {
+            "key": "mihazank",
+            "short_key": "mhz",
+            "folder": "MiHazank-Jobbik",
+            "title": "Mi Hazánk (2022) és Jobbik (2018) támogatottsága",
+            "short": "Mi Hazánk – Jobbik",
+            "winner": "SAR",
+            "param_label": "Rho",
+            "y18": "JOBBIK18_A",
+            "y22": "MIHZNK_LA",
+            "ic_csv": "outputs/MiHazank-Jobbik/Jaras/Egyben/tables/MiHazank_Jobbik_18_22_AIC_BIC.csv",
+            "reg_csv": "outputs/MiHazank-Jobbik/Jaras/Egyben/tables/MiHazank_Jobbik_18_22_regresszios_tabla.csv",
+            "reg_txt": "outputs/MiHazank-Jobbik/Jaras/Egyben/txt/03_MiHazank_Jobbik_18_22_regresszios_tabla.txt",
+            "diag_txt": "outputs/MiHazank-Jobbik/Jaras/Egyben/txt/02_MiHazank_Jobbik_18_22_SAR_diagnosztika.txt",
+            "lisa18_txt": "outputs/MiHazank-Jobbik/Jaras/LISA/txt/Jobbik_2018_LISA_osszegzes.txt",
+            "lisa22_txt": "outputs/MiHazank-Jobbik/Jaras/LISA/txt/MiHazank_2022_LISA_osszegzes.txt",
+            "pref": "SAR",
+        },
+    ]
+
+    topics_data: dict[str, Any] = {}
+    res_by_topic_yr: dict[str, dict[int, tuple[float, float]]] = {}
+    res_bounds: dict[str, float] = {}
+    for td in topic_defs:
+        fld = td["folder"]
+        pref = td["pref"]
+        k = td["key"]
+        sk = td["short_key"]
+        win = td["winner"]
+        reg_bundle = load_regression_bundle(PROJECT_ROOT / td["reg_csv"], PROJECT_ROOT / td["reg_txt"])
+        diag_bundle = parse_diagnostics_txt(PROJECT_ROOT / td["diag_txt"])
+
+        r18_map = compute_spatial_residuals(
+            by_pid18, adj, reg_bundle["by_model"][f"2018 {win}"], win, td["y18"],
+            ("N65_XAR18", "POP18", "SZJA_2018", "GZDSZRV18"),
+        )
+        r22_map = compute_spatial_residuals(
+            by_pid22, adj, reg_bundle["by_model"][f"2022 {win}"], win, td["y22"],
+            ("N65_XAR21", "POP21", "SZJA_2020", "GZDSZRV21"),
+        )
+        res_by_topic_yr[f"{sk}18"] = r18_map
+        res_by_topic_yr[f"{sk}22"] = r22_map
+        res_bounds[f"{sk}18"] = round(max(abs(v[0]) for v in r18_map.values()), 3)
+        res_bounds[f"{sk}22"] = round(max(abs(v[0]) for v in r22_map.values()), 3)
+
+        topics_data[k] = {
+            **td,
+            "ic_rows": read_csv_dicts(PROJECT_ROOT / td["ic_csv"]),
+            "reg": reg_bundle,
+            "diag": diag_bundle,
+            "col18": parse_collinearity_txt(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/txt/02_ols_es_kollinearitas.txt"),
+            "col22": parse_collinearity_txt(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/txt/02_ols_es_kollinearitas.txt"),
+            "st18": parse_spatial_tests_txt(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/txt/03_terbeli_dependencia_tesztek.txt"),
+            "st22": parse_spatial_tests_txt(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/txt/03_terbeli_dependencia_tesztek.txt"),
+            "lisa18": parse_lisa_summary(PROJECT_ROOT / td["lisa18_txt"]),
+            "lisa22": parse_lisa_summary(PROJECT_ROOT / td["lisa22_txt"]),
+            "imgs": {
+                "qq18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_qq_plot.png"),
+                "qq22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_qq_plot.png"),
+            },
+        }
+
+    # --- Ellenzek 2018 Jobbik nélkül kontroll ---
+    topics_data["ellenzek_nj"] = {
+        "ic_rows": read_csv_dicts(PROJECT_ROOT / "outputs/Ellenzek/Jaras/Egyben/tables/Ellenzek_NoJobbik_18_22_AIC_BIC.csv"),
+        "reg": load_regression_bundle(
+            PROJECT_ROOT / "outputs/Ellenzek/Jaras/Egyben/tables/Ellenzek_NoJobbik_18_22_regresszios_tabla.csv",
+            PROJECT_ROOT / "outputs/Ellenzek/Jaras/Egyben/txt/05_Ellenzek_NoJobbik_18_22_regresszios_tabla.txt",
+        ),
+        "diag": parse_diagnostics_txt(PROJECT_ROOT / "outputs/Ellenzek/Jaras/Egyben/txt/02_Ellenzek_NoJobbik_18_22_SEM_diagnosztika.txt"),
+        "lisa_nj": parse_lisa_summary(PROJECT_ROOT / "outputs/Ellenzek/Jaras/LISA/txt/Ellenzek_2018_NoJobbik_LISA_osszegzes.txt"),
+    }
+
+    # --- 197 járás JSON a kereshető táblához + presetekhez + interaktív térképekhez ---
     districts = []
     for pid in sorted(by_pid22.keys()):
         r22 = by_pid22[pid]
@@ -420,7 +706,13 @@ def build_all_data() -> dict[str, Any]:
                 "pop": int(round(float(r22["POP21"]))),
                 "szja": round(float(r22["SZJA_2020"]), 1),
                 "gzd": round(float(r22["GZDSZRV21"]), 1),
-                # 2022 LISA klaszterek
+                # 2018-as 5 exogén
+                "n65_18": round(float(r18["N65_XAR18"]), 2),
+                "uni_18": round(float(r18["UNI_AR"]) * 100.0, 2),
+                "pop_18": int(round(float(r18["POP18"]))),
+                "szja_18": round(float(r18["SZJA_2018"]), 1),
+                "gzd_18": round(float(r18["GZDSZRV18"]), 1),
+                # 2022 LISA klaszterek (táblához)
                 "cl_resz22": lisa_csvs["resz_22"][pid]["cluster"],
                 "cl_fid22": lisa_csvs["fid_22"][pid]["cluster"],
                 "cl_ell22": lisa_csvs["ell_22"][pid]["cluster"],
@@ -429,121 +721,38 @@ def build_all_data() -> dict[str, Any]:
                 "cl_fid18": lisa_csvs["fid_18"][pid]["cluster"],
                 "cl_ell18": lisa_csvs["ell_18"][pid]["cluster"],
                 "cl_mhz18": lisa_csvs["mhz_18"][pid]["cluster"],
+                # Kompakt LISA tuple-ök [cluster, lmi, p]
+                "lisa": {
+                    "resz18": [lisa_csvs["resz_18"][pid]["cluster"], round(lisa_csvs["resz_18"][pid]["lmi"], 3), round(lisa_csvs["resz_18"][pid]["p"], 4)],
+                    "resz22": [lisa_csvs["resz_22"][pid]["cluster"], round(lisa_csvs["resz_22"][pid]["lmi"], 3), round(lisa_csvs["resz_22"][pid]["p"], 4)],
+                    "fid18": [lisa_csvs["fid_18"][pid]["cluster"], round(lisa_csvs["fid_18"][pid]["lmi"], 3), round(lisa_csvs["fid_18"][pid]["p"], 4)],
+                    "fid22": [lisa_csvs["fid_22"][pid]["cluster"], round(lisa_csvs["fid_22"][pid]["lmi"], 3), round(lisa_csvs["fid_22"][pid]["p"], 4)],
+                    "ell18": [lisa_csvs["ell_18"][pid]["cluster"], round(lisa_csvs["ell_18"][pid]["lmi"], 3), round(lisa_csvs["ell_18"][pid]["p"], 4)],
+                    "ell18_nj": [lisa_csvs["ell_nj"][pid]["cluster"], round(lisa_csvs["ell_nj"][pid]["lmi"], 3), round(lisa_csvs["ell_nj"][pid]["p"], 4)],
+                    "ell22": [lisa_csvs["ell_22"][pid]["cluster"], round(lisa_csvs["ell_22"][pid]["lmi"], 3), round(lisa_csvs["ell_22"][pid]["p"], 4)],
+                    "mhz18": [lisa_csvs["mhz_18"][pid]["cluster"], round(lisa_csvs["mhz_18"][pid]["lmi"], 3), round(lisa_csvs["mhz_18"][pid]["p"], 4)],
+                    "mhz22": [lisa_csvs["mhz_22"][pid]["cluster"], round(lisa_csvs["mhz_22"][pid]["lmi"], 3), round(lisa_csvs["mhz_22"][pid]["p"], 4)],
+                },
+                # Kompakt reziduum tuple-ök [res_val, fit_val]
+                "res": {
+                    key_yr: list(res_by_topic_yr[key_yr][pid])
+                    for key_yr in ("resz18", "resz22", "fid18", "fid22", "ell18", "ell22", "mhz18", "mhz22")
+                },
             }
         )
 
-    # --- Témák metaadatai és kimenetei ---
-    topic_defs = [
-        {
-            "key": "reszvetel",
-            "folder": "Részvétel",
-            "title": "Választási részvétel",
-            "short": "Részvétel",
-            "winner": "SEM",
-            "param_label": "Lambda",
-            "ic_csv": "outputs/Részvétel/Jaras/Egyben/tables/Reszvetel_18_22_AIC_BIC.csv",
-            "reg_csv": "outputs/Részvétel/Jaras/Egyben/tables/Reszvetel_18_22_regresszios_tabla.csv",
-            "reg_txt": "outputs/Részvétel/Jaras/Egyben/txt/03_Reszvetel_18_22_regresszios_tabla.txt",
-            "diag_txt": "outputs/Részvétel/Jaras/Egyben/txt/02_Reszvetel_18_22_SEM_diagnosztika.txt",
-            "lisa18_txt": "outputs/Részvétel/Jaras/LISA/txt/Reszvetel_2018_LISA_osszegzes.txt",
-            "lisa22_txt": "outputs/Részvétel/Jaras/LISA/txt/Reszvetel_2022_LISA_osszegzes.txt",
-            "img_lisa18": "outputs/Részvétel/Jaras/LISA/plots/Reszvetel_2018_LISA_cluster_map.png",
-            "img_lisa22": "outputs/Részvétel/Jaras/LISA/plots/Reszvetel_2022_LISA_cluster_map.png",
-            "pref": "SEM",
-        },
-        {
-            "key": "fidesz",
-            "folder": "Fidesz",
-            "title": "Fidesz–KDNP listás támogatottság",
-            "short": "Fidesz–KDNP",
-            "winner": "SEM",
-            "param_label": "Lambda",
-            "ic_csv": "outputs/Fidesz/Jaras/Egyben/tables/Fidesz_18_22_AIC_BIC.csv",
-            "reg_csv": "outputs/Fidesz/Jaras/Egyben/tables/Fidesz_18_22_regresszios_tabla.csv",
-            "reg_txt": "outputs/Fidesz/Jaras/Egyben/txt/03_Fidesz_18_22_regresszios_tabla.txt",
-            "diag_txt": "outputs/Fidesz/Jaras/Egyben/txt/02_Fidesz_18_22_SEM_diagnosztika.txt",
-            "lisa18_txt": "outputs/Fidesz/Jaras/LISA/txt/Fidesz_2018_LISA_osszegzes.txt",
-            "lisa22_txt": "outputs/Fidesz/Jaras/LISA/txt/Fidesz_2022_LISA_osszegzes.txt",
-            "img_lisa18": "outputs/Fidesz/Jaras/LISA/plots/Fidesz_2018_LISA_cluster_map.png",
-            "img_lisa22": "outputs/Fidesz/Jaras/LISA/plots/Fidesz_2022_LISA_cluster_map.png",
-            "pref": "SEM",
-        },
-        {
-            "key": "ellenzek",
-            "folder": "Ellenzek",
-            "title": "Ellenzéki összefogás listás támogatottsága",
-            "short": "Ellenzék",
-            "winner": "SEM",
-            "param_label": "Lambda",
-            "ic_csv": "outputs/Ellenzek/Jaras/Egyben/tables/Ellenzek_18_22_AIC_BIC.csv",
-            "reg_csv": "outputs/Ellenzek/Jaras/Egyben/tables/Ellenzek_18_22_regresszios_tabla.csv",
-            "reg_txt": "outputs/Ellenzek/Jaras/Egyben/txt/03_Ellenzek_18_22_regresszios_tabla.txt",
-            "diag_txt": "outputs/Ellenzek/Jaras/Egyben/txt/02_Ellenzek_18_22_SEM_diagnosztika.txt",
-            "lisa18_txt": "outputs/Ellenzek/Jaras/LISA/txt/Ellenzek_2018_LISA_osszegzes.txt",
-            "lisa22_txt": "outputs/Ellenzek/Jaras/LISA/txt/Ellenzek_2022_LISA_osszegzes.txt",
-            "img_lisa18": "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2018_LISA_cluster_map.png",
-            "img_lisa22": "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2022_LISA_cluster_map.png",
-            "pref": "SEM",
-        },
-        {
-            "key": "mihazank",
-            "folder": "MiHazank-Jobbik",
-            "title": "Mi Hazánk (2022) és Jobbik (2018) támogatottsága",
-            "short": "Mi Hazánk – Jobbik",
-            "winner": "SAR",
-            "param_label": "Rho",
-            "ic_csv": "outputs/MiHazank-Jobbik/Jaras/Egyben/tables/MiHazank_Jobbik_18_22_AIC_BIC.csv",
-            "reg_csv": "outputs/MiHazank-Jobbik/Jaras/Egyben/tables/MiHazank_Jobbik_18_22_regresszios_tabla.csv",
-            "reg_txt": "outputs/MiHazank-Jobbik/Jaras/Egyben/txt/03_MiHazank_Jobbik_18_22_regresszios_tabla.txt",
-            "diag_txt": "outputs/MiHazank-Jobbik/Jaras/Egyben/txt/02_MiHazank_Jobbik_18_22_SAR_diagnosztika.txt",
-            "lisa18_txt": "outputs/MiHazank-Jobbik/Jaras/LISA/txt/Jobbik_2018_LISA_osszegzes.txt",
-            "lisa22_txt": "outputs/MiHazank-Jobbik/Jaras/LISA/txt/MiHazank_2022_LISA_osszegzes.txt",
-            "img_lisa18": "outputs/MiHazank-Jobbik/Jaras/LISA/plots/Jobbik_2018_LISA_cluster_map.png",
-            "img_lisa22": "outputs/MiHazank-Jobbik/Jaras/LISA/plots/MiHazank_2022_LISA_cluster_map.png",
-            "pref": "SAR",
-        },
-    ]
+    obs_bounds = {}
+    for sk in ("resz", "fid", "ell"):
+        vals_both = [d[f"{sk}18"] for d in districts] + [d[f"{sk}22"] for d in districts]
+        b = [round(min(vals_both), 1), round(max(vals_both), 1)]
+        obs_bounds[f"{sk}18"] = b
+        obs_bounds[f"{sk}22"] = b
+    obs_bounds["mhz18"] = [round(min(d["mhz18"] for d in districts), 1), round(max(d["mhz18"] for d in districts), 1)]
+    obs_bounds["mhz22"] = [round(min(d["mhz22"] for d in districts), 1), round(max(d["mhz22"] for d in districts), 1)]
 
-    topics_data: dict[str, Any] = {}
-    for td in topic_defs:
-        fld = td["folder"]
-        pref = td["pref"]
-        k = td["key"]
-        topics_data[k] = {
-            **td,
-            "ic_rows": read_csv_dicts(PROJECT_ROOT / td["ic_csv"]),
-            "reg": load_regression_bundle(PROJECT_ROOT / td["reg_csv"], PROJECT_ROOT / td["reg_txt"]),
-            "diag": parse_diagnostics_txt(PROJECT_ROOT / td["diag_txt"]),
-            "col18": parse_collinearity_txt(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/txt/02_ols_es_kollinearitas.txt"),
-            "col22": parse_collinearity_txt(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/txt/02_ols_es_kollinearitas.txt"),
-            "st18": parse_spatial_tests_txt(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/txt/03_terbeli_dependencia_tesztek.txt"),
-            "st22": parse_spatial_tests_txt(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/txt/03_terbeli_dependencia_tesztek.txt"),
-            "lisa18": parse_lisa_summary(PROJECT_ROOT / td["lisa18_txt"]),
-            "lisa22": parse_lisa_summary(PROJECT_ROOT / td["lisa22_txt"]),
-            "imgs": {
-                "lisa18": encode_image_b64(PROJECT_ROOT / td["img_lisa18"]),
-                "lisa22": encode_image_b64(PROJECT_ROOT / td["img_lisa22"]),
-                "obs18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_megfigyelt_terkep.png"),
-                "obs22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_megfigyelt_terkep.png"),
-                "qq18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_qq_plot.png"),
-                "res18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_reziduum_terkep.png"),
-                "qq22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_qq_plot.png"),
-                "res22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_reziduum_terkep.png"),
-            },
-        }
-
-    # --- Ellenzek 2018 Jobbik nélkül kontroll ---
-    topics_data["ellenzek_nj"] = {
-        "ic_rows": read_csv_dicts(PROJECT_ROOT / "outputs/Ellenzek/Jaras/Egyben/tables/Ellenzek_NoJobbik_18_22_AIC_BIC.csv"),
-        "reg": load_regression_bundle(
-            PROJECT_ROOT / "outputs/Ellenzek/Jaras/Egyben/tables/Ellenzek_NoJobbik_18_22_regresszios_tabla.csv",
-            PROJECT_ROOT / "outputs/Ellenzek/Jaras/Egyben/txt/05_Ellenzek_NoJobbik_18_22_regresszios_tabla.txt",
-        ),
-        "diag": parse_diagnostics_txt(PROJECT_ROOT / "outputs/Ellenzek/Jaras/Egyben/txt/02_Ellenzek_NoJobbik_18_22_SEM_diagnosztika.txt"),
-        "lisa_nj": parse_lisa_summary(PROJECT_ROOT / "outputs/Ellenzek/Jaras/LISA/txt/Ellenzek_2018_NoJobbik_LISA_osszegzes.txt"),
-        "img_lisa_nj": encode_image_b64(
-            PROJECT_ROOT / "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2018_NoJobbik_LISA_cluster_map.png"
-        ),
+    map_meta = {
+        "obsBounds": obs_bounds,
+        "resBounds": res_bounds,
     }
 
     # --- SAR impacts (Mi Hazánk - Jobbik) ---
@@ -603,6 +812,8 @@ def build_all_data() -> dict[str, Any]:
         "descriptives": descriptives,
         "queen": queen,
         "districts": districts,
+        "map_geom": map_geom,
+        "map_meta": map_meta,
         "topics": topics_data,
         "sim_coeffs": sim_coeffs,
         "presets": presets,
@@ -854,6 +1065,31 @@ def render_lisa_strip(lisa: dict[str, Any], label: str) -> str:
     </div>"""
 
 
+def render_interactive_map_card(
+    map_id: str,
+    mode: str,
+    topic_short_key: str,
+    year: str,
+    title: str,
+    subtitle: str = "",
+    pair_id: str = "",
+) -> str:
+    sub_html = f'<div class="imap-sub">{html.escape(subtitle)}</div>' if subtitle else ""
+    return f"""
+      <figure class="fig-card imap-card">
+        {sub_html}
+        <div class="imap-stage" id="{map_id}" data-mode="{mode}" data-topic="{topic_short_key}" data-year="{year}" data-title="{html.escape(title)}" data-subtitle="{html.escape(subtitle)}" data-pair="{pair_id}"></div>
+        <div class="imap-legend" id="{map_id}-legend"></div>
+        <figcaption>
+          <span>{html.escape(title)}</span>
+          <span class="map-act-bar">
+            <button type="button" class="map-act-btn" onclick="toggleMapBudapest('{map_id}', this)" title="Budapest kerületeinek nagyítása">📍 Budapest</button>
+            <button type="button" class="map-act-btn" onclick="openMapLightbox('{map_id}')" title="Teljes képernyős interaktív térkép">🔍 Nagyítás</button>
+          </span>
+        </figcaption>
+      </figure>"""
+
+
 def render_topic_section(
     sec_id: str,
     sec_num: str,
@@ -862,31 +1098,35 @@ def render_topic_section(
     extra_html: str = "",
 ) -> str:
     k = t["key"]
+    sk = t["short_key"]
     win = t["winner"]
     imgs = t["imgs"]
 
-    lisa_cap18 = f"{t['short']} 2018 – LISA klasztertérkép"
-    lisa_cap22 = f"{t['short']} 2022 – LISA klasztertérkép"
+    lisa_cap18 = f"{t['short']} 2018 – LISA klasztertérkép" if k != "mihazank" else "Jobbik 2018 – LISA klasztertérkép"
+    lisa_cap22 = f"{t['short']} 2022 – LISA klasztertérkép" if k != "mihazank" else "Mi Hazánk 2022 – LISA klasztertérkép"
     lisa_grid_html = f"""
       <div class="fig-grid-2">
         <div class="lisa-col">
           {render_lisa_strip(t["lisa18"], "2018")}
-          <figure class="fig-card">
-            <img id="img-lisa-{k}-18" src="{imgs['lisa18']}" alt="{html.escape(lisa_cap18)}" loading="lazy" onclick="openLightbox('img-lisa-{k}-18', '{html.escape(lisa_cap18)}')">
-            <figcaption>{html.escape(lisa_cap18)} <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-          </figure>
+          {render_interactive_map_card(f"imap-lisa-{k}-18", "lisa", sk, "18", lisa_cap18, pair_id=f"imap-lisa-{k}-22")}
         </div>
         <div class="lisa-col">
           {render_lisa_strip(t["lisa22"], "2022")}
-          <figure class="fig-card">
-            <img id="img-lisa-{k}-22" src="{imgs['lisa22']}" alt="{html.escape(lisa_cap22)}" loading="lazy" onclick="openLightbox('img-lisa-{k}-22', '{html.escape(lisa_cap22)}')">
-            <figcaption>{html.escape(lisa_cap22)} <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-          </figure>
+          {render_interactive_map_card(f"imap-lisa-{k}-22", "lisa", sk, "22", lisa_cap22, pair_id=f"imap-lisa-{k}-18")}
         </div>
       </div>"""
 
     col18_lbl = f"{t['short']} 2018" if k != "mihazank" else "Jobbik 2018"
     col22_lbl = f"{t['short']} 2022" if k != "mihazank" else "Mi Hazánk 2022"
+
+    obs18_cap = "2018 – Tényleges eredmény (%)" if k != "mihazank" else "Jobbik 2018 – Tényleges eredmény (%)"
+    obs22_cap = "2022 – Tényleges eredmény (%)" if k != "mihazank" else "Mi Hazánk 2022 – Tényleges eredmény (%)"
+
+    def moran_sub(yr: str) -> str:
+        rows = t["diag"].get(yr, [])
+        if len(rows) > 1:
+            return f"Reziduális Moran's I = {fmt_num_hu(rows[1]['stat'], 4)} (p = {fmt_num_hu(rows[1]['p'], 3)})"
+        return ""
 
     return f"""
     <section id="{sec_id}" class="glass-card section-card">
@@ -923,14 +1163,8 @@ def render_topic_section(
 
         <div id="map-{k}-obs" class="tab-panel active">
           <div class="fig-grid-2">
-            <figure class="fig-card">
-              <img id="img-{k}-obs18" src="{imgs['obs18']}" alt="{t['short']} 2018 tényleges eredmény" loading="lazy" onclick="openLightbox('img-{k}-obs18', '{t['short']} 2018 – Tényleges eredmény (%)')">
-              <figcaption>2018 – Tényleges eredmény (%) <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-            </figure>
-            <figure class="fig-card">
-              <img id="img-{k}-obs22" src="{imgs['obs22']}" alt="{t['short']} 2022 tényleges eredmény" loading="lazy" onclick="openLightbox('img-{k}-obs22', '{t['short']} 2022 – Tényleges eredmény (%)')">
-              <figcaption>2022 – Tényleges eredmény (%) <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-            </figure>
+            {render_interactive_map_card(f"imap-obs-{k}-18", "obs", sk, "18", obs18_cap, pair_id=f"imap-obs-{k}-22")}
+            {render_interactive_map_card(f"imap-obs-{k}-22", "obs", sk, "22", obs22_cap, pair_id=f"imap-obs-{k}-18")}
           </div>
         </div>
 
@@ -938,12 +1172,9 @@ def render_topic_section(
           <div class="fig-grid-2">
             <figure class="fig-card">
               <img id="img-{k}-qq22" src="{imgs['qq22']}" alt="{t['short']} 2022 Q-Q plot" loading="lazy" onclick="openLightbox('img-{k}-qq22', '{t['short']} 2022 ({win}) – Normál Q–Q plot 95% CI-vel')">
-              <figcaption>2022 Q–Q plot (95% CI) <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
+              <figcaption><span>2022 Q–Q plot (95% CI)</span> <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
             </figure>
-            <figure class="fig-card">
-              <img id="img-{k}-res22" src="{imgs['res22']}" alt="{t['short']} 2022 reziduális térkép" loading="lazy" onclick="openLightbox('img-{k}-res22', '{t['short']} 2022 ({win}) – Reziduálisok térbeli eloszlása')">
-              <figcaption>2022 Reziduálisok térképe <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-            </figure>
+            {render_interactive_map_card(f"imap-res-{k}-22", "res", sk, "22", f"2022 Reziduálisok térképe ({win})", subtitle=moran_sub("2022"))}
           </div>
         </div>
 
@@ -951,12 +1182,9 @@ def render_topic_section(
           <div class="fig-grid-2">
             <figure class="fig-card">
               <img id="img-{k}-qq18" src="{imgs['qq18']}" alt="{t['short']} 2018 Q-Q plot" loading="lazy" onclick="openLightbox('img-{k}-qq18', '{t['short']} 2018 ({win}) – Normál Q–Q plot 95% CI-vel')">
-              <figcaption>2018 Q–Q plot (95% CI) <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
+              <figcaption><span>2018 Q–Q plot (95% CI)</span> <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
             </figure>
-            <figure class="fig-card">
-              <img id="img-{k}-res18" src="{imgs['res18']}" alt="{t['short']} 2018 reziduális térkép" loading="lazy" onclick="openLightbox('img-{k}-res18', '{t['short']} 2018 ({win}) – Reziduálisok térbeli eloszlása')">
-              <figcaption>2018 Reziduálisok térképe <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-            </figure>
+            {render_interactive_map_card(f"imap-res-{k}-18", "res", sk, "18", f"2018 Reziduálisok térképe ({win})", subtitle=moran_sub("2018"))}
           </div>
         </div>
       </div>
@@ -1021,17 +1249,11 @@ def build_html(data: dict[str, Any]) -> str:
             <div class="fig-grid-2">
               <div class="lisa-col">
                 {render_lisa_strip(nj_lisa, '2018 Jobbik nélkül')}
-                <figure class="fig-card">
-                  <img id="img-ell-nj-lisa" src="{ell_nj['img_lisa_nj']}" alt="2018 Jobbik nélkül LISA" loading="lazy" onclick="openLightbox('img-ell-nj-lisa', 'Ellenzék 2018 (Jobbik nélkül) – LISA klasztertérkép')">
-                  <figcaption>2018 (Jobbik nélkül) – LISA klasztertérkép <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-                </figure>
+                {render_interactive_map_card('imap-lisa-ell-nj', 'lisa', 'ell_nj', '18', '2018 (Jobbik nélkül) – LISA klasztertérkép', pair_id='imap-lisa-ell-nj22')}
               </div>
               <div class="lisa-col">
                 {render_lisa_strip(ell['lisa22'], '2022 Összefogás')}
-                <figure class="fig-card">
-                  <img id="img-ell-nj-lisa22" src="{ell['imgs']['lisa22']}" alt="2022 Összefogás LISA" loading="lazy" onclick="openLightbox('img-ell-nj-lisa22', 'Ellenzék 2022 – LISA klasztertérkép')">
-                  <figcaption>2022 Összefogás – LISA klasztertérkép <span class="zoom-hint">🔍 Nagyítás</span></figcaption>
-                </figure>
+                {render_interactive_map_card('imap-lisa-ell-nj22', 'lisa', 'ell', '22', '2022 Összefogás – LISA klasztertérkép', pair_id='imap-lisa-ell-nj')}
               </div>
             </div>
           </div>
@@ -1105,6 +1327,8 @@ def build_html(data: dict[str, Any]) -> str:
     js_data_json = json.dumps(
         {
             "districts": data["districts"],
+            "mapGeom": data["map_geom"],
+            "mapMeta": data["map_meta"],
             "simCoeffs": data["sim_coeffs"],
             "presets": data["presets"],
         },
@@ -1159,6 +1383,12 @@ def build_html(data: dict[str, Any]) -> str:
       --text-secondary: #9fb0d9;
       --text-muted:     #67789e;
 
+      --map-ns-fill:      #263147;
+      --map-stroke:       rgba(148, 163, 184, 0.42);
+      --map-hover-stroke: #00d4ff;
+      --map-stage-bg:     rgba(7, 11, 22, 0.58);
+      --tooltip-bg:       rgba(10, 14, 26, 0.94);
+
       --shadow-card:    0 10px 36px rgba(0, 0, 0, 0.48);
       --radius-card:    18px;
       --radius-pill:    999px;
@@ -1178,6 +1408,12 @@ def build_html(data: dict[str, Any]) -> str:
       --text-primary:   #0f172a;
       --text-secondary: #334155;
       --text-muted:     #64748b;
+
+      --map-ns-fill:      #e2e8f0;
+      --map-stroke:       rgba(71, 85, 105, 0.50);
+      --map-hover-stroke: #0f172a;
+      --map-stage-bg:     #f8fafc;
+      --tooltip-bg:       rgba(255, 255, 255, 0.96);
 
       --shadow-card:    0 8px 30px rgba(15, 23, 42, 0.08);
     }}
@@ -1206,7 +1442,14 @@ def build_html(data: dict[str, Any]) -> str:
     h1, h2, h3, h4 {{ font-family: 'Outfit', sans-serif; line-height: 1.25; }}
     h2 {{ font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: 0.4rem; }}
     h3 {{ font-size: 1.12rem; margin: 1.6rem 0 0.75rem; color: var(--accent-cyan); }}
-    p {{ color: var(--text-secondary); margin-bottom: 0.85rem; }}
+    p {{
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }}
     code {{
       font-family: 'Fira Code', monospace;
       font-size: 0.86em;
@@ -1389,7 +1632,7 @@ def build_html(data: dict[str, Any]) -> str:
       padding: 0.35rem 0.75rem; border-radius: 11px;
       background: var(--accent-grad); color: #fff; flex-shrink: 0;
     }}
-    .section-sub {{ font-size: 0.85rem; color: var(--text-muted); margin: 0; }}
+    .section-sub {{ font-size: 0.85rem; color: var(--text-muted); margin: 0; text-align: left; hyphens: none; -webkit-hyphens: none; }}
     .callout-card {{
       margin-top: 1.35rem;
       padding: 1.15rem 1.25rem;
@@ -1484,7 +1727,7 @@ def build_html(data: dict[str, Any]) -> str:
       font-feature-settings: "liga" 0, "calt" 0;
       vertical-align: baseline;
     }}
-    .table-note {{ font-size: 0.77rem; color: var(--text-muted); padding: 0.55rem 0.75rem; margin: 0; }}
+    .table-note {{ font-size: 0.77rem; color: var(--text-muted); padding: 0.55rem 0.75rem; margin: 0; text-align: left; hyphens: none; -webkit-hyphens: none; }}
     th.sortable {{ cursor: pointer; user-select: none; }}
     th.sortable:hover {{ color: var(--accent-cyan); }}
 
@@ -1555,6 +1798,95 @@ def build_html(data: dict[str, Any]) -> str:
     }}
     .zoom-hint {{ font-size: 0.74rem; color: var(--accent-cyan); flex-shrink: 0; }}
 
+    /* Interactive SVG Choropleth Maps & Tooltip */
+    .imap-card {{ display: flex; flex-direction: column; gap: 0.42rem; }}
+    .imap-sub {{
+      font-size: 0.77rem; color: var(--text-secondary); text-align: center;
+      padding: 0.1rem 0.25rem 0;
+    }}
+    .imap-stage {{
+      position: relative; width: 100%; aspect-ratio: 800 / 503.2;
+      background: var(--map-stage-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: 9px; overflow: hidden;
+    }}
+    .imap-stage svg {{ width: 100%; height: 100%; display: block; }}
+    .imap-poly {{
+      stroke: var(--map-stroke);
+      stroke-width: 0.65;
+      vector-effect: non-scaling-stroke;
+      cursor: pointer;
+      transition: opacity 0.12s ease;
+    }}
+    .imap-poly:hover {{ opacity: 0.92; }}
+    .imap-hover-ring {{
+      fill: none;
+      stroke: var(--map-hover-stroke);
+      stroke-width: 2.3;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none;
+    }}
+    .imap-hover-ring.pair {{
+      stroke-dasharray: 4 3;
+      opacity: 0.85;
+    }}
+    .imap-legend {{
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 0.35rem 0.7rem; font-size: 0.73rem; color: var(--text-secondary);
+      padding: 0.15rem 0.25rem 0;
+    }}
+    .leg-item {{ display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }}
+    .leg-dot {{
+      width: 10px; height: 10px; border-radius: 3px;
+      border: 1px solid var(--map-stroke); flex-shrink: 0;
+    }}
+    .leg-grad-wrap {{
+      display: flex; align-items: center; gap: 0.5rem; width: 100%;
+      max-width: 340px; justify-content: center;
+    }}
+    .leg-grad-bar {{
+      flex: 1; height: 9px; border-radius: 999px;
+      border: 1px solid var(--border-glass);
+    }}
+    .leg-grad-lbl {{ font-family: 'Fira Code', monospace; font-size: 0.71rem; color: var(--text-muted); white-space: nowrap; }}
+    .map-act-bar {{ display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }}
+    .map-act-btn {{
+      padding: 0.2rem 0.52rem; border-radius: 7px;
+      background: var(--bg-glass); border: 1px solid var(--border-glass);
+      color: var(--accent-cyan); font-size: 0.72rem; font-weight: 500;
+      cursor: pointer; transition: var(--transition);
+    }}
+    .map-act-btn:hover, .map-act-btn.active {{
+      background: rgba(0, 212, 255, 0.16); border-color: var(--accent-cyan); color: var(--text-primary);
+    }}
+
+    #map-tooltip {{
+      position: fixed; left: 0; top: 0; z-index: 3000;
+      pointer-events: none; opacity: 0;
+      min-width: 240px; max-width: 320px;
+      padding: 0.72rem 0.88rem; border-radius: 13px;
+      background: var(--tooltip-bg);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      color: var(--text-primary); font-size: 0.79rem; line-height: 1.4;
+      transition: opacity 0.1s ease;
+    }}
+    #map-tooltip.visible {{ opacity: 1; }}
+    .tt-head {{ border-bottom: 1px solid var(--border-glass); padding-bottom: 0.38rem; margin-bottom: 0.42rem; }}
+    .tt-title {{ font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--text-primary); }}
+    .tt-meta {{ font-size: 0.73rem; color: var(--text-muted); }}
+    .tt-main {{ display: flex; flex-direction: column; gap: 0.24rem; margin-bottom: 0.45rem; }}
+    .tt-row {{ display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }}
+    .tt-row strong {{ font-family: 'Fira Code', monospace; font-size: 0.78rem; color: var(--text-primary); }}
+    .tt-grid {{
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem 0.65rem;
+      border-top: 1px solid var(--border-glass); padding-top: 0.42rem;
+      font-size: 0.73rem; color: var(--text-secondary);
+    }}
+    .tt-kv span {{ color: var(--text-muted); display: block; font-size: 0.68rem; }}
+    .tt-kv strong {{ font-family: 'Fira Code', monospace; color: var(--text-primary); font-size: 0.75rem; }}
+
     #lightbox {{
       position: fixed; inset: 0; z-index: 2000;
       background: rgba(5, 8, 16, 0.92);
@@ -1563,6 +1895,17 @@ def build_html(data: dict[str, Any]) -> str:
     }}
     #lightbox.open {{ display: flex; }}
     #lightbox-img {{ max-width: 94vw; max-height: 84vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75); }}
+    #lightbox-map-wrap {{
+      display: none; width: min(92vw, 1080px);
+      background: var(--bg-card); border: 1px solid var(--border-glow);
+      border-radius: 16px; padding: 0.9rem 1.1rem;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
+    }}
+    #lightbox-map-bar {{
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      margin-bottom: 0.55rem; font-size: 0.82rem; color: var(--text-secondary);
+    }}
+    #lightbox-map-stage {{ max-height: 70vh; }}
     #lightbox-cap {{ color: #e2e8f0; margin-top: 0.85rem; font-size: 0.92rem; text-align: center; }}
     .lightbox-close {{
       position: absolute; top: 1.25rem; right: 1.5rem;
@@ -1613,6 +1956,7 @@ def build_html(data: dict[str, Any]) -> str:
       color: var(--text-secondary);
       font-size: 0.86rem;
     }}
+    .page-footer p {{ text-align: center; hyphens: none; -webkit-hyphens: none; }}
     .page-footer a {{ color: var(--accent-cyan); text-decoration: none; }}
     .page-footer a:hover {{ text-decoration: underline; }}
 
@@ -1632,8 +1976,17 @@ def build_html(data: dict[str, Any]) -> str:
   <div id="lightbox" onclick="closeLightbox(event)">
     <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Bezárás">&times;</button>
     <img id="lightbox-img" src="" alt="Nagyított ábra" />
+    <div id="lightbox-map-wrap">
+      <div id="lightbox-map-bar">
+        <span id="lightbox-map-sub"></span>
+        <button type="button" class="map-act-btn" id="lightbox-bp-btn" onclick="toggleMapBudapest('lightbox-map-stage', this)">📍 Budapest</button>
+      </div>
+      <div class="imap-stage" id="lightbox-map-stage"></div>
+      <div class="imap-legend" id="lightbox-map-stage-legend"></div>
+    </div>
     <div id="lightbox-cap"></div>
   </div>
+  <div id="map-tooltip" role="tooltip"></div>
 
   <!-- NAVBAR -->
   <nav id="navbar">
@@ -2078,21 +2431,57 @@ def build_html(data: dict[str, Any]) -> str:
       }});
     }}
 
-    // --- Lightbox ---
+    // --- Lightbox (Kép & Interaktív térkép) ---
     function openLightbox(imgId, caption) {{
       const img = document.getElementById(imgId);
       if (!img) return;
-      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-map-wrap').style.display = 'none';
+      document.getElementById('lightbox-map-stage').innerHTML = '';
+      const lbImg = document.getElementById('lightbox-img');
+      lbImg.style.display = 'block';
+      lbImg.src = img.src;
       document.getElementById('lightbox-cap').textContent = caption || img.alt || '';
       document.getElementById('lightbox').classList.add('open');
     }}
+    function openMapLightbox(mapId) {{
+      const srcEl = document.getElementById(mapId);
+      if (!srcEl) return;
+      document.getElementById('lightbox-img').style.display = 'none';
+      const wrap = document.getElementById('lightbox-map-wrap');
+      wrap.style.display = 'block';
+      const stage = document.getElementById('lightbox-map-stage');
+      const cfg = {{
+        mode: srcEl.dataset.mode,
+        topic: srcEl.dataset.topic,
+        year: srcEl.dataset.year,
+        title: srcEl.dataset.title || '',
+        subtitle: srcEl.dataset.subtitle || '',
+        pair: ''
+      }};
+      renderInteractiveMap(stage, cfg);
+      const isBp = srcEl.dataset.bpZoom === '1';
+      stage.dataset.bpZoom = isBp ? '1' : '0';
+      const svg = stage.querySelector('svg');
+      if (svg) svg.setAttribute('viewBox', isBp ? REPORT_DATA.mapGeom.bpViewBox : REPORT_DATA.mapGeom.viewBox);
+      const bpBtn = document.getElementById('lightbox-bp-btn');
+      bpBtn.classList.toggle('active', isBp);
+      bpBtn.textContent = isBp ? '🇭🇺 Ország' : '📍 Budapest';
+      document.getElementById('lightbox-map-sub').textContent = cfg.subtitle || 'Vigye az egeret bármelyik járás fölé a részletekért!';
+      document.getElementById('lightbox-cap').textContent = cfg.title;
+      document.getElementById('lightbox').classList.add('open');
+    }}
+    function hideLightbox() {{
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lightbox-map-stage').innerHTML = '';
+      hideMapTooltip();
+    }}
     function closeLightbox(e) {{
       if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {{
-        document.getElementById('lightbox').classList.remove('open');
+        hideLightbox();
       }}
     }}
     document.addEventListener('keydown', e => {{
-      if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+      if (e.key === 'Escape') hideLightbox();
     }});
 
     // --- Tab váltás ---
@@ -2276,8 +2665,283 @@ def build_html(data: dict[str, Any]) -> str:
       secEls.forEach(el => obs.observe(el));
     }}
 
+    // --- Interaktív járási térképek & tooltip ---
+    const DIST_BY_ID = Object.fromEntries(REPORT_DATA.districts.map(d => [String(d.id), d]));
+    const LISA_ORDER = ['High-High', 'Low-Low', 'Low-High', 'High-Low', 'Not Significant'];
+    const LISA_COLORS = {{
+      'High-High': '#dc2626',
+      'Low-Low': '#2563eb',
+      'Low-High': '#7dd3fc',
+      'High-Low': '#fca5a5',
+      'Not Significant': 'var(--map-ns-fill)'
+    }};
+    const YLORRD_STOPS = [
+      [255, 255, 204], [255, 237, 160], [254, 217, 118],
+      [254, 178, 76], [253, 141, 60], [252, 78, 42],
+      [227, 26, 28], [189, 0, 38], [128, 0, 38]
+    ];
+    const RDBU_STOPS = [
+      [33, 102, 172], [103, 169, 207], [209, 229, 240],
+      [247, 247, 247], [253, 219, 199], [239, 138, 98], [178, 24, 43]
+    ];
+    function interpPalette(stops, t) {{
+      const u = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+      const i = Math.min(stops.length - 2, Math.floor(u));
+      const f = u - i;
+      const a = stops[i], b = stops[i + 1];
+      const r = Math.round(a[0] + f * (b[0] - a[0]));
+      const g = Math.round(a[1] + f * (b[1] - a[1]));
+      const bl = Math.round(a[2] + f * (b[2] - a[2]));
+      return `rgb(${{r}},${{g}},${{bl}})`;
+    }}
+    function fmtHu(v, dec) {{
+      return Number(v).toFixed(dec).replace('.', ',');
+    }}
+    function fmtSigned(v, dec) {{
+      return (v >= 0 ? '+' : '') + fmtHu(v, dec);
+    }}
+    function topicValKey(topic, year) {{
+      if (topic === 'ell_nj') return 'ell18_nj';
+      return topic + year;
+    }}
+    function topicLisaKey(topic, year) {{
+      if (topic === 'ell_nj') return 'ell18_nj';
+      return topic + year;
+    }}
+    function topicDisplayLabel(topic, year) {{
+      if (topic === 'resz') return year === '18' ? 'Részvétel (2018)' : 'Részvétel (2022)';
+      if (topic === 'fid') return year === '18' ? 'Fidesz–KDNP (2018)' : 'Fidesz–KDNP (2022)';
+      if (topic === 'ell') return year === '18' ? 'Összes ellenzék (2018)' : 'Egységben Mo.-ért (2022)';
+      if (topic === 'ell_nj') return 'Ellenzék Jobbik nélkül (2018)';
+      if (topic === 'mhz') return year === '18' ? 'Jobbik (2018)' : 'Mi Hazánk (2022)';
+      return topic;
+    }}
+
+    const tooltipEl = document.getElementById('map-tooltip');
+    function hideMapTooltip() {{
+      if (tooltipEl) tooltipEl.classList.remove('visible');
+    }}
+    function clearHoverRings() {{
+      document.querySelectorAll('.imap-hover-ring').forEach(r => r.setAttribute('d', ''));
+    }}
+    function highlightPairRing(pairId, dPath) {{
+      if (!pairId) return;
+      const peer = document.getElementById(pairId);
+      if (!peer) return;
+      const ring = peer.querySelector('.imap-hover-ring');
+      if (ring) {{
+        ring.classList.add('pair');
+        ring.setAttribute('d', dPath || '');
+      }}
+    }}
+    function buildMapTooltipHtml(d, cfg) {{
+      const is18 = cfg.year === '18';
+      const yrFull = is18 ? '2018' : '2022';
+      const valKey = topicValKey(cfg.topic, cfg.year);
+      const val = d[valKey];
+      const lbl = topicDisplayLabel(cfg.topic, cfg.year);
+      const pop = is18 ? d.pop_18 : d.pop;
+      const szja = is18 ? d.szja_18 : d.szja;
+      const uni = is18 ? d.uni_18 : d.uni;
+      const n65 = is18 ? d.n65_18 : d.n65;
+      const gzd = is18 ? d.gzd_18 : d.gzd;
+
+      let mainRows = '';
+      if (cfg.mode === 'lisa') {{
+        const lk = topicLisaKey(cfg.topic, cfg.year);
+        const [cl, lmi, pv] = d.lisa[lk];
+        const pTxt = pv < 0.001 ? '&lt; 0,001' : fmtHu(pv, 4);
+        mainRows += `<div class="tt-row"><span>${{lbl}}:</span><strong>${{fmtHu(val, 2)}}%</strong></div>`;
+        if (cfg.topic === 'ell_nj') {{
+          const delta = d.ell22 - d.ell18_nj;
+          mainRows += `<div class="tt-row"><span>2022 Összefogás:</span><strong>${{fmtHu(d.ell22, 2)}}% (${{fmtSigned(delta, 2)}} %p)</strong></div>`;
+        }} else {{
+          const otherYr = is18 ? '22' : '18';
+          const delta = d[cfg.topic + '22'] - d[cfg.topic + '18'];
+          mainRows += `<div class="tt-row"><span>${{is18 ? '2022' : '2018'}} érték (Δ):</span><strong>${{fmtHu(d[cfg.topic + otherYr], 2)}}% (${{fmtSigned(delta, 2)}} %p)</strong></div>`;
+        }}
+        mainRows += `<div class="tt-row"><span>LISA klaszter:</span>${{lisaBadge(cl)}}</div>`;
+        mainRows += `<div class="tt-row"><span>Local Moran's I:</span><strong>${{fmtSigned(lmi, 3)}} (p = ${{pTxt}})</strong></div>`;
+      }} else if (cfg.mode === 'obs') {{
+        const lk = topicLisaKey(cfg.topic, cfg.year);
+        const cl = d.lisa[lk][0];
+        const otherYr = is18 ? '22' : '18';
+        const delta = d[cfg.topic + '22'] - d[cfg.topic + '18'];
+        mainRows += `<div class="tt-row"><span>${{lbl}}:</span><strong>${{fmtHu(val, 2)}}%</strong></div>`;
+        mainRows += `<div class="tt-row"><span>${{topicDisplayLabel(cfg.topic, otherYr)}}:</span><strong>${{fmtHu(d[cfg.topic + otherYr], 2)}}% (${{fmtSigned(delta, 2)}} %p)</strong></div>`;
+        mainRows += `<div class="tt-row"><span>${{yrFull}} LISA klaszter:</span>${{lisaBadge(cl)}}</div>`;
+      }} else {{
+        const rk = cfg.topic + cfg.year;
+        const [rVal, fVal] = d.res[rk];
+        const modName = cfg.topic === 'mhz' ? 'SAR' : 'SEM';
+        mainRows += `<div class="tt-row"><span>${{lbl}} tényleges:</span><strong>${{fmtHu(val, 2)}}%</strong></div>`;
+        mainRows += `<div class="tt-row"><span>${{modName}} becsült érték:</span><strong>${{fmtHu(fVal, 2)}}%</strong></div>`;
+        mainRows += `<div class="tt-row"><span>Reziduális (tény − becsült):</span><strong>${{fmtSigned(rVal, 2)}} %p</strong></div>`;
+      }}
+
+      const showSeat = d.megye !== 'Budapest' && d.szekhely && !d.jaras.startsWith(d.szekhely);
+      const seatTxt = showSeat ? ` &bull; Székhely: ${{d.szekhely}}` : '';
+      return `
+        <div class="tt-head">
+          <div class="tt-title">${{d.jaras}}</div>
+          <div class="tt-meta">${{d.megye}}${{seatTxt}}</div>
+        </div>
+        <div class="tt-main">${{mainRows}}</div>
+        <div class="tt-grid">
+          <div class="tt-kv"><span>Lakónépesség (${{yrFull}})</span><strong>${{pop.toLocaleString('hu-HU')}} fő</strong></div>
+          <div class="tt-kv"><span>SZJA-adóalap / fő</span><strong>${{Math.round(szja).toLocaleString('hu-HU')}} eFt</strong></div>
+          <div class="tt-kv"><span>Diplomás arány</span><strong>${{fmtHu(uni, 1)}}%</strong></div>
+          <div class="tt-kv"><span>65+ év felettiek</span><strong>${{fmtHu(n65, 1)}}%</strong></div>
+          <div class="tt-kv"><span>Gazd. szervezetek</span><strong>${{fmtHu(gzd, 1)}} / 1000 fő</strong></div>
+        </div>`;
+    }}
+    function positionTooltip(clientX, clientY) {{
+      const pad = 14;
+      const w = tooltipEl.offsetWidth || 280;
+      const h = tooltipEl.offsetHeight || 220;
+      let left = clientX + 16;
+      let top = clientY + 16;
+      if (left + w + pad > window.innerWidth) left = Math.max(pad, clientX - w - 16);
+      if (top + h + pad > window.innerHeight) top = Math.max(pad, window.innerHeight - h - pad);
+      tooltipEl.style.transform = `translate3d(${{Math.round(left)}}px, ${{Math.round(top)}}px, 0)`;
+    }}
+
+    function renderInteractiveMap(containerEl, cfg) {{
+      const geom = REPORT_DATA.mapGeom;
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', geom.viewBox);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', cfg.title || 'Interaktív járási térkép');
+
+      const gPolys = document.createElementNS(ns, 'g');
+      const counts = {{ 'High-High': 0, 'Low-Low': 0, 'Low-High': 0, 'High-Low': 0, 'Not Significant': 0 }};
+
+      let obsMin = 0, obsMax = 100, resMax = 10;
+      if (cfg.mode === 'obs') {{
+        const b = REPORT_DATA.mapMeta.obsBounds[cfg.topic + cfg.year];
+        obsMin = b[0]; obsMax = b[1];
+      }} else if (cfg.mode === 'res') {{
+        resMax = REPORT_DATA.mapMeta.resBounds[cfg.topic + cfg.year] || 10;
+      }}
+
+      REPORT_DATA.districts.forEach(d => {{
+        const pid = String(d.id);
+        const pathStr = geom.paths[pid];
+        if (!pathStr) return;
+        let fill = 'var(--map-ns-fill)';
+        if (cfg.mode === 'lisa') {{
+          const cl = d.lisa[topicLisaKey(cfg.topic, cfg.year)][0];
+          fill = LISA_COLORS[cl] || 'var(--map-ns-fill)';
+          if (counts[cl] !== undefined) counts[cl] += 1;
+        }} else if (cfg.mode === 'obs') {{
+          const val = d[topicValKey(cfg.topic, cfg.year)];
+          const t = obsMax > obsMin ? (val - obsMin) / (obsMax - obsMin) : 0.5;
+          fill = interpPalette(YLORRD_STOPS, t);
+        }} else {{
+          const rVal = d.res[cfg.topic + cfg.year][0];
+          const t = (rVal + resMax) / (2 * resMax);
+          fill = interpPalette(RDBU_STOPS, t);
+        }}
+        const pEl = document.createElementNS(ns, 'path');
+        pEl.setAttribute('d', pathStr);
+        pEl.setAttribute('fill', fill);
+        pEl.setAttribute('fill-rule', 'evenodd');
+        pEl.setAttribute('data-pid', pid);
+        pEl.classList.add('imap-poly');
+        gPolys.appendChild(pEl);
+      }});
+
+      const hoverRing = document.createElementNS(ns, 'path');
+      hoverRing.classList.add('imap-hover-ring');
+      svg.appendChild(gPolys);
+      svg.appendChild(hoverRing);
+
+      const handlePointer = (ev) => {{
+        const poly = ev.target.closest('.imap-poly');
+        if (!poly) {{
+          hoverRing.setAttribute('d', '');
+          highlightPairRing(cfg.pair, '');
+          hideMapTooltip();
+          return;
+        }}
+        const pid = poly.getAttribute('data-pid');
+        const d = DIST_BY_ID[pid];
+        if (!d) return;
+        const pStr = geom.paths[pid] || '';
+        hoverRing.classList.remove('pair');
+        hoverRing.setAttribute('d', pStr);
+        highlightPairRing(cfg.pair, pStr);
+        tooltipEl.innerHTML = buildMapTooltipHtml(d, cfg);
+        tooltipEl.classList.add('visible');
+        positionTooltip(ev.clientX, ev.clientY);
+      }};
+      svg.addEventListener('mousemove', handlePointer);
+      svg.addEventListener('click', handlePointer);
+      svg.addEventListener('mouseleave', () => {{
+        hoverRing.setAttribute('d', '');
+        highlightPairRing(cfg.pair, '');
+        hideMapTooltip();
+      }});
+
+      containerEl.innerHTML = '';
+      containerEl.appendChild(svg);
+
+      const legEl = document.getElementById(containerEl.id + '-legend');
+      if (legEl) {{
+        if (cfg.mode === 'lisa') {{
+          legEl.innerHTML = LISA_ORDER.map(cl => {{
+            const shortLbl = cl === 'Not Significant' ? 'Nem szign.' : cl;
+            return `<span class="leg-item"><span class="leg-dot" style="background:${{LISA_COLORS[cl]}}"></span>${{shortLbl}} (${{counts[cl]}})</span>`;
+          }}).join('');
+        }} else if (cfg.mode === 'obs') {{
+          legEl.innerHTML = `
+            <div class="leg-grad-wrap">
+              <span class="leg-grad-lbl">${{fmtHu(obsMin, 1)}}%</span>
+              <div class="leg-grad-bar" style="background:linear-gradient(90deg,#ffffcc,#fed976,#fd8d3c,#e31a1c,#800026);"></div>
+              <span class="leg-grad-lbl">${{fmtHu(obsMax, 1)}}%</span>
+            </div>`;
+        }} else {{
+          legEl.innerHTML = `
+            <div class="leg-grad-wrap">
+              <span class="leg-grad-lbl">-${{fmtHu(resMax, 1)}} %p</span>
+              <div class="leg-grad-bar" style="background:linear-gradient(90deg,#2166ac,#67a9cf,#f7f7f7,#ef8a62,#b2182b);"></div>
+              <span class="leg-grad-lbl">+${{fmtHu(resMax, 1)}} %p</span>
+            </div>`;
+        }}
+      }}
+    }}
+
+    function toggleMapBudapest(mapId, btn) {{
+      const stage = document.getElementById(mapId);
+      if (!stage) return;
+      const svg = stage.querySelector('svg');
+      if (!svg) return;
+      const nextBp = stage.dataset.bpZoom !== '1';
+      stage.dataset.bpZoom = nextBp ? '1' : '0';
+      svg.setAttribute('viewBox', nextBp ? REPORT_DATA.mapGeom.bpViewBox : REPORT_DATA.mapGeom.viewBox);
+      if (btn) {{
+        btn.classList.toggle('active', nextBp);
+        btn.textContent = nextBp ? '🇭🇺 Ország' : '📍 Budapest';
+      }}
+    }}
+
+    function initAllInteractiveMaps() {{
+      document.querySelectorAll('.imap-stage[data-mode]').forEach(el => {{
+        renderInteractiveMap(el, {{
+          mode: el.dataset.mode,
+          topic: el.dataset.topic,
+          year: el.dataset.year,
+          title: el.dataset.title || '',
+          subtitle: el.dataset.subtitle || '',
+          pair: el.dataset.pair || ''
+        }});
+      }});
+    }}
+
     updateSimulator();
     renderDistrictTable();
+    initAllInteractiveMaps();
   </script>
 </body>
 </html>"""
@@ -2296,20 +2960,9 @@ def main() -> None:
                 fld = td["folder"]
                 pref = td["pref"]
                 td["imgs"] = {
-                    "lisa18": encode_image_b64(PROJECT_ROOT / td["img_lisa18"], max_width=1050, quality=72),
-                    "lisa22": encode_image_b64(PROJECT_ROOT / td["img_lisa22"], max_width=1050, quality=72),
-                    "obs18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_megfigyelt_terkep.png", max_width=1050, quality=72),
-                    "obs22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_megfigyelt_terkep.png", max_width=1050, quality=72),
                     "qq18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_qq_plot.png", max_width=1050, quality=72),
-                    "res18": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2018/plots/{pref}18_reziduum_terkep.png", max_width=1050, quality=72),
                     "qq22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_qq_plot.png", max_width=1050, quality=72),
-                    "res22": encode_image_b64(PROJECT_ROOT / f"outputs/{fld}/Jaras/2022/plots/{pref}22_reziduum_terkep.png", max_width=1050, quality=72),
                 }
-        data["topics"]["ellenzek_nj"]["img_lisa_nj"] = encode_image_b64(
-            PROJECT_ROOT / "outputs/Ellenzek/Jaras/LISA/plots/Ellenzek_2018_NoJobbik_LISA_cluster_map.png",
-            max_width=1050,
-            quality=72,
-        )
         html_str = build_html(data)
         size_mb = len(html_str.encode("utf-8")) / (1024 * 1024)
 
