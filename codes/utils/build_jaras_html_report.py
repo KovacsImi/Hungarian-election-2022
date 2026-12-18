@@ -1095,6 +1095,8 @@ def render_topic_section(
     sec_num: str,
     t: dict[str, Any],
     narrative_html: str,
+    lisa_interp_html: str = "",
+    reg_interp_html: str = "",
     extra_html: str = "",
 ) -> str:
     k = t["key"]
@@ -1115,6 +1117,9 @@ def render_topic_section(
           {render_interactive_map_card(f"imap-lisa-{k}-22", "lisa", sk, "22", lisa_cap22, pair_id=f"imap-lisa-{k}-18")}
         </div>
       </div>"""
+
+    lisa_interp_block = f'<div class="interp-box">{lisa_interp_html}</div>' if lisa_interp_html else ""
+    reg_interp_block = f'<div class="interp-box">{reg_interp_html}</div>' if reg_interp_html else ""
 
     col18_lbl = f"{t['short']} 2018" if k != "mihazank" else "Jobbik 2018"
     col22_lbl = f"{t['short']} 2022" if k != "mihazank" else "Mi Hazánk 2022"
@@ -1144,12 +1149,19 @@ def render_topic_section(
 
       <h3>LISA (Local Moran's I) térbeli klaszterek (2018 vs. 2022)</h3>
       {lisa_grid_html}
+      {lisa_interp_block}
 
       <h3>AIC–BIC táblázat</h3>
-      {render_ic_table(t['ic_rows'], win)}
+      <details class="table-fold">
+        <summary>📊 6-modelles AIC–BIC összehasonlítás (Nyertes: {win})</summary>
+        <div class="table-fold-body">
+          {render_ic_table(t['ic_rows'], win)}
+        </div>
+      </details>
 
       <h3>Regressziós modell együtthatói</h3>
       {render_reg_table(t['reg'], win, t['param_label'], col18_lbl, col22_lbl)}
+      {reg_interp_block}
 
       {extra_html}
 
@@ -1296,10 +1308,42 @@ def build_html(data: dict[str, Any]) -> str:
     <p>A többi témától eltérően a 2018-as Jobbik és a 2022-es Mi Hazánk esetén mind a robusztus Rao's Score teszt (<code>adjRSlag</code>: p &lt; 0,000001), mind a BIC kritérium a <strong>Spatial Autoregressive (<code>SAR</code>)</strong> modellt hozta ki nyertesnek (2018 BIC: <strong>1 037</strong>, <code>ρ = {sg_val(mhz, 'Rho', 0)}</code>, <code>NK R² = {sg_val(mhz, 'Nagelkerke R2', 0)}</code>; 2022 BIC: <strong>624</strong>, <code>ρ = {sg_val(mhz, 'Rho', 2)}</code>, <code>NK R² = {sg_val(mhz, 'Nagelkerke R2', 2)}</code>). Ez arra utal, hogy a radikális jobboldali támogatottságban erős regionális-szomszédsági átterjedési (spillover) dinamika működik.</p>
     <p>Területileg a két párt bázisa részben átrendeződött (Budapesten mindkettő átlag alatti, míg az Alföld déli–középső része, különösen a Mórahalmi és Csongrád-Csanád / Jász-Nagykun-Szolnok megyei járások közös bázispontok). A 2018-as Jobbik modellben a <strong>gazdasági szervezetek száma</strong> (direkt \\(\\beta = -0{{,}}24^{{***}}\\), totál \\(-0{{,}}64^{{***}}\\)) és a <strong>nyers OLS-ben az SZJA-adóalap</strong> is erős negatív hatású volt (\\(\\beta_{{OLS}} = -0{{,}}40^{{***}}\\), ami a <code>SAR</code>-ban térbeli kontroll mellett elhalványul). 2022-ben a Mi Hazánk <code>SAR</code> modelljében az 5 exogén mutató közül <strong>egyedül a gazdasági szervezetek alacsonyabb sűrűsége maradt statisztikailag szignifikáns</strong> (direkt \\(\\beta = -0{{,}}19^{{**}}\\), indirekt \\(-0{{,}}39^{{*}}\\), totál \\(-0{{,}}58^{{**}}\\)).</p>"""
 
-    sec_51 = render_topic_section("sec-reszvetel", "6.1", resz, narr_resz)
-    sec_52 = render_topic_section("sec-fidesz", "6.2", fid, narr_fid)
-    sec_53 = render_topic_section("sec-ellenzek", "6.3", ell, narr_ell, extra_html=ell_extra)
-    sec_54 = render_topic_section("sec-mihazank", "6.4", mhz, narr_mhz, extra_html=mhz_extra)
+    lisa_interp_resz = """
+    <p><strong>A LISA-térképek értelmezése:</strong> A választási részvétel térbeli szerkezete 2018 és 2022 között rendkívül stabil, erősen kétpólusú képet mutat. A <strong>magas részvételű (<em>High-High</em>) klaszterek</strong> (38 &rarr; 40 járás) egyértelműen két nagy térségben összpontosulnak: <strong>Budapest szinte teljes területén és a Pest megyei agglomerációban</strong> (Budapest 19 &rarr; 18 kerület, élén a XII. kerület 82,54% &rarr; 83,11%, a II. kerület 81,59% &rarr; 81,66% és a XVI. kerület 80,35% &rarr; 81,01% értékével; Pest megye 8 járása), valamint <strong>Nyugat-Dunántúlon</strong> (Vas megye 5 járása és Győr-Moson-Sopron 3 &rarr; 5 járása, továbbá Komárom-Esztergom 2 járása).</p>
+    <p>Ezzel szemben az <strong>alacsony részvételű (<em>Low-Low</em>) összefüggő zóna</strong> (19 &rarr; 29 járás) <strong>Északkelet-Magyarországon és a Tiszántúlon</strong> húzódik (2022-re már Borsod-Abaúj-Zemplén 9, Szabolcs-Szatmár-Bereg 7, Hajdú-Bihar 5 és Jász-Nagykun-Szolnok 4 járásával; a legalacsonyabb részvétellel a Cigándi [50,14% &rarr; 51,35%] és az Ózdi járásban [56,38% &rarr; 55,13%]). Figyelemre méltóak a <strong><em>High-Low</em> városi kiugrók</strong> (Debrecen, Nyíregyháza, Szolnok, Tiszaújváros, 2018-ban Pécs): ezek a nagyobb egyetemi és ipari központok környezetüknél lényegesen aktívabb szavazói szigetet alkotnak a keleti régióban.</p>"""
+
+    reg_interp_resz = f"""
+    <p><strong>A térbeli regressziós együtthatók magyarázata (SEM):</strong> A részvételi modellben a <code>SEM</code> illeszkedése kiemelkedő (<code>Nagelkerke R² = {sg_val(resz, 'Nagelkerke R2', 0)} &rarr; {sg_val(resz, 'Nagelkerke R2', 2)}</code>), a szignifikáns \\(\\lambda = {sg_val(resz, 'Lambda', 0)} \\to {sg_val(resz, 'Lambda', 2)}\\) hibatag-paraméter pedig arra utal, hogy a járások részvételi szintjében megmaradó, a modell által nem mért lokális kulturális és intézményi hatások is pozitívan korrelálnak a szomszédos járásokéval. A <strong>nyers együtthatók (<em>b</em>)</strong> a magyarázó változó 1 egységnyi növekedéséhez tartozó várható részvétel-változást mutatják százalékpontban (más tényezők változatlansága mellett), míg a <strong>standardizált együtthatók (<em>&beta;</em>)</strong> az 1 szórásnyi elmozdulás hatását adva összemérhetővé teszik az öt változó relatív erejét:</p>
+    <p>Mindkét évben az <strong>1 főre jutó SZJA-adóalap</strong> a legerősebb hajtóerő (\\(\\beta = +0{{,}}54^{{***}}\\) &rarr; \\(+0{{,}}53^{{***}}\\); nyers becslés szerint minden +100 eFt/fő jövedelemnövekedés 2018-ban +1,22, 2022-ben +0,85 százalékponttal magasabb részvétellel jár). Közel azonos súllyal növeli a részvételt a <strong>felsőfokú végzettségűek aránya</strong> (\\(\\beta = +0{{,}}27^{{***}}\\); +1 százalékpont diplomás &rarr; +0,30 &rarr; +0,32 %p részvétel) és a <strong>65 év felettiek aránya</strong> (\\(\\beta = +0{{,}}25^{{***}}\\) &rarr; \\(+0{{,}}26^{{***}}\\); +1 %p időskorú &rarr; +0,54 %p részvétel). Az <strong>1000 főre jutó gazdasági szervezetek száma</strong> mérsékelt pozitív hatású (\\(\\beta = +0{{,}}16^{{**}}\\) &rarr; \\(+0{{,}}14^{{**}}\\)), míg a <strong>lakónépesség</strong> csak 2022-ben válik enyhén negatívvá (\\(\\beta = -0{{,}}11^{{**}}\\)).</p>"""
+
+    lisa_interp_fid = """
+    <p><strong>A LISA-térképek értelmezése:</strong> A Fidesz–KDNP területi bázisának kétpólusú eloszlása látványos keleti súlypont-eltolódást mutat 2018 és 2022 között. A <strong>magas támogatottságú (<em>High-High</em>) klaszterek</strong> száma 28-ról 19 járásra tömörült: 2018-ban a kormánypárt két erős magterülettel rendelkezett — egyrészt <strong>Szabolcs-Szatmár-Bereg</strong> járásaiban (9 járás), másrészt <strong>Nyugat-Dunántúlon</strong> (Vas megye 6 járása, élén a Vasvári járással [67,34%], valamint Győr-Moson-Sopron 5 járása, köztük a Téti járás [66,54%]). 2022-re a magas arányok tovább nőttek (csúcsok: Kunhegyesi járás 73,97%, Fehérgyarmati 73,58%, Baktalórántházai 71,98%), azonban a lokális csúcspont markánsan <strong>Északkelet-Magyarországra koncentrálódott</strong> (Szabolcs-Szatmár-Bereg 9, Borsod-Abaúj-Zemplén 3 és Hajdú-Bihar 2 járása).</p>
+    <p>Az <strong>alacsony támogatottságú (<em>Low-Low</em>) pólus</strong> mindkét választáson rendkívül stabilan 32 járásból áll: ide tartozik <strong>Budapest mind a 23 kerülete</strong> (legalacsonyabb a XIII. [31,08% &rarr; 33,35%] és a XIV. kerület [35,50% &rarr; 37,24%]) valamint a környező <strong>Pest megyei agglomeráció</strong> (8 &rarr; 7 járás). A keleti és alföldi <em>High-High</em> tengerből ugyanakkor 2022-re 7 járás szignifikáns <strong><em>Low-High</em> városi szigetként</strong> vált ki (Debrecen, Nyíregyháza, Szolnok, Sátoraljaújhely).</p>"""
+
+    reg_interp_fid = f"""
+    <p><strong>A térbeli regressziós együtthatók magyarázata (SEM):</strong> A Fidesz–KDNP esetében a <code>SEM</code> modell magyarázóereje jelentősen erősödött két ciklus között (<code>Nagelkerke R² = {sg_val(fid, 'Nagelkerke R2', 0)} &rarr; {sg_val(fid, 'Nagelkerke R2', 2)}</code>), a rendkívül magas \\(\\lambda = {sg_val(fid, 'Lambda', 0)} \\to {sg_val(fid, 'Lambda', 2)}\\) érték pedig azt jelzi, hogy az öt társadalmi-gazdasági változón túlmutató regionális történelmi-kulturális mintázatok is szorosan együtt mozognak a szomszédos járásokban. A <strong>nyers együtthatók (<em>b</em>)</strong> a konkrét százalékpontos elmozdulást, míg a <strong>standardizált együtthatók (<em>&beta;</em>)</strong> az egyes törésvonalak egymáshoz viszonyított súlyát számszerűsítik:</p>
+    <p>A legerősebb negatív meghatározó mindkét évben az <strong>1 főre jutó SZJA-adóalap</strong>, amelynek hatása 2022-re tovább élesedett (\\(\\beta = -0{{,}}36^{{***}}\\) &rarr; \\(-0{{,}}51^{{***}}\\); +100 eFt/fő jövedelem mellett átlagosan 1,20 &rarr; 1,31 százalékponttal alacsonyabb Fidesz-arány). Szintén erős negatív hatású a <strong>65 év felettiek aránya</strong> (\\(\\beta = -0{{,}}22^{{***}}\\) &rarr; \\(-0{{,}}29^{{***}}\\); +1 %p időskorú &rarr; &minus;0,68 &rarr; &minus;0,93 %p), a <strong>felsőfokú végzettségűek aránya</strong> (\\(\\beta = -0{{,}}13^{{*}}\\) &rarr; \\(-0{{,}}16^{{***}}\\); +1 %p diplomás &rarr; &minus;0,21 &rarr; &minus;0,30 %p) és a <strong>lakónépesség</strong> (\\(\\beta = -0{{,}}18^{{***}}\\) &rarr; \\(-0{{,}}12^{{***}}\\)). Érdekesség, hogy a jövedelem és az iskolázottság kiszűrése után az <strong>1000 főre jutó gazdasági szervezetek száma</strong> mindkét évben szignifikáns <em>pozitív</em> parciális előjellel jelenik meg (\\(\\beta = +0{{,}}19^{{**}}\\) &rarr; \\(+0{{,}}17^{{***}}\\); +100 vállalkozás/1000 fő &rarr; kb. +2,0 %p).</p>"""
+
+    lisa_interp_ell = """
+    <p><strong>A LISA-térképek értelmezése:</strong> Az egyesült ellenzék szavazati megoszlása szinte pontos tükörképe a kormánypárti térképnek, ám jóval koncentráltabb városi-agglomerációs fókusszal. A <strong>magas támogatottságú (<em>High-High</em>) magot</strong> (31 &rarr; 29 járás) kizárólag a <strong>főváros összes (23) kerülete</strong> és közvetlen <strong>Pest megyei agglomerációja</strong> (8 &rarr; 6 járás) alkotja, legkiemelkedőbb eredményekkel a XIII. (64,86% &rarr; 55,80%), a XIV. (60,49% &rarr; 51,56%) és 2022-ben a II. kerületben (49,80%).</p>
+    <p>Az <strong>alacsony támogatottságú (<em>Low-Low</em>) klaszterek</strong> (26 &rarr; 17 járás) 2018-ban még kettős bázisra épültek (Szabolcs-Szatmár-Bereg 7 járása mellett Vas 5 és Győr-Moson-Sopron 4 járása), majd 2022-re elsősorban <strong>Északkelet-Magyarország periferikus vidéki járásaiban</strong> maradtak fenn (Szabolcs-Szatmár-Bereg 8 járása, köztük a Baktalórántházai [19,83%], Fehérgyarmati és Csengeri járás; míg a legmélyebb pont a Kunhegyesi [19,36%] és a Vasvári [19,63%] járás volt). A vidéki <strong><em>High-Low</em> szigetek</strong> (4 &rarr; 7 járás: Pécs, Debrecen, Nyíregyháza, Kalocsa) jól jelzik, hogy a nagyobb vidéki városokban az ellenzék lényegesen erősebb maradt, mint az őket körülvevő vidékiesebb járásokban.</p>"""
+
+    reg_interp_ell = f"""
+    <p><strong>A térbeli regressziós együtthatók magyarázata (SEM):</strong> A két választás között az ellenzéki <code>SEM</code> modell magyarázóereje jelentősen nőtt (<code>Nagelkerke R² = {sg_val(ell, 'Nagelkerke R2', 0)} &rarr; {sg_val(ell, 'Nagelkerke R2', 2)}</code>), a rendkívül magas \\(\\lambda = {sg_val(ell, 'Lambda', 0)} \\to {sg_val(ell, 'Lambda', 2)}\\) érték pedig azt mutatja, hogy a szomszédos járások hibatagjai között erős térbeli közös mozgás érvényesül a 5 exogén mutatón felül is. A <strong>nyers (<em>b</em>)</strong> és <strong>standardizált (<em>&beta;</em>)</strong> együtthatók a Fidesz–KDNP ellentétes tükörképét rajzolják ki:</p>
+    <p>A legmeghatározóbb pozitív tényező mindkét évben az <strong>1 főre jutó SZJA-adóalap</strong> (\\(\\beta = +0{{,}}38^{{***}}\\) &rarr; \\(+0{{,}}45^{{***}}\\); +100 eFt/fő jövedelem &rarr; +1,21 &rarr; +1,05 %p), ezt követi a <strong>65 év felettiek aránya</strong> (\\(\\beta = +0{{,}}24^{{***}}\\) &rarr; \\(+0{{,}}29^{{***}}\\); +1 %p &rarr; +0,73 &rarr; +0,85 %p) és a nagyobb városokat jelző <strong>lakónépesség</strong> (\\(\\beta = +0{{,}}22^{{***}}\\) &rarr; \\(+0{{,}}18^{{***}}\\)). A <strong>felsőfokú végzettségűek aránya</strong> 2018-ban önállóan még nem volt szignifikáns (\\(+0{{,}}09\\)), 2022-re viszont a magasabb diplomás arány már szignifikánsan emelte az ellenzéki összefogás szavazatarányát (\\(\\beta = +0{{,}}11^{{*}}\\), nyers +0,18 %p / 1 %p diplomás). A <strong>gazdasági szervezetek száma</strong> kontrollváltozóként mindvégig enyhén negatív hatású (\\(\\beta = -0{{,}}17^{{**}}\\) &rarr; \\(-0{{,}}16^{{**}}\\)).</p>"""
+
+    lisa_interp_mhz = """
+    <p><strong>A LISA-térképek értelmezése:</strong> A négy vizsgált dimenzió közül itt figyelhető meg a legnagyobb földrajzi áthelyeződés 2018 (Jobbik) és 2022 (Mi Hazánk) között. 2018-ban a Jobbik <strong>magas támogatottságú (<em>High-High</em>) fellegvárai</strong> (36 járás) egybefüggő észak-magyarországi és közép-tiszavidéki tömböt alkottak (Borsod-Abaúj-Zemplén 12, Heves 7 és Jász-Nagykun-Szolnok 6 járása; csúcsok a Gyöngyösi [33,91%], a Törökszentmiklósi [33,37%] és a Putnoki járásban [31,14%]). Ezzel szemben 2022-re a Mi Hazánk <strong><em>High-High</em> magterülete</strong> (24 járás) markánsan délre, a <strong>Dél-Alföldre</strong> helyeződött át (Bács-Kiskun 8, Csongrád-Csanád 4, Békés 4 járása; élén a Mórahalmi [12,59%] és a Jánoshalmai járással [11,03%], valamint Nógrádban Balassagyarmattal [10,44%]).</p>
+    <p>Mindkét párt <strong>alacsony támogatottságú (<em>Low-Low</em>) centruma</strong> (33 &rarr; 31 járás) változatlanul <strong>Budapest belső és külső kerületeiben</strong> (21 kerület, legalacsonyabb az I., II. és XII. kerület: 7,65–7,73% &rarr; 2,47–2,58%) és a nyugati/fővárosi agglomerációban található; 2022-ben ehhez társult még Szabolcs-Szatmár-Bereg 4 keleti járása. Dél-Magyarországon 2022-ben 4 szignifikáns <strong><em>Low-High</em> városi sziget</strong> is megjelenik (köztük Szeged és Hódmezővásárhely járása), amelyek jóval mérsékeltebb radikális jobboldali eredményt produkáltak környezetüknél.</p>"""
+
+    reg_interp_mhz = f"""
+    <p><strong>A térbeli regressziós együtthatók magyarázata (SAR):</strong> A többi dimenziótól eltérően itt a <code>SAR</code> (Spatial Autoregressive) modell győzött (<code>Nagelkerke R² = {sg_val(mhz, 'Nagelkerke R2', 0)} &rarr; {sg_val(mhz, 'Nagelkerke R2', 2)}</code>), erős pozitív térbeli autoregresszív paraméterrel (\\(\\rho = {sg_val(mhz, 'Rho', 0)} \\to {sg_val(mhz, 'Rho', 2)}\\)). Módszertanilag döntő fontosságú, hogy a <code>SAR</code> modell táblázatában szereplő <strong>nyers (<em>b</em>) és standardizált (<em>&beta;</em>) együtthatók csak a közvetlen „kiinduló” hatást</strong> ragadják meg, nem a teljes ceteris paribus változást — mivel egy járás elmozdulása a szomszédos járások \\(\\rho W y\\) tagján keresztül többlépcsős visszacsatolást indít el (a teljes direkt, indirekt és totál hatásokat közvetlenül az alábbi spillover táblázat mutatja be).</p>
+    <p>Ennek figyelembevételével a térbeli késleltetés bevonása után a 2018-as és 2022-es modellekben az öt társadalmi-gazdasági változó közül <strong>kizárólag az 1000 főre jutó gazdasági szervezetek száma maradt statisztikailag szignifikáns</strong> (2018: \\(\\beta = -0{{,}}21^{{***}}\\), nyers \\(b = -0{{,}}015\\); 2022: \\(\\beta = -0{{,}}16^{{**}}\\), nyers \\(b = -0{{,}}0035\\)): vagyis mindkét párt gyengébb az élénk vállalkozói aktivitású térségekben. Az életkor, a diplomás arány, a népesség és az SZJA-adóalap önálló parciális hatása a szomszédsági átterjedés kiszűrése mellett statisztikailag elhalványul (nem szignifikáns).</p>"""
+
+    sec_51 = render_topic_section("sec-reszvetel", "6.1", resz, narr_resz, lisa_interp_html=lisa_interp_resz, reg_interp_html=reg_interp_resz)
+    sec_52 = render_topic_section("sec-fidesz", "6.2", fid, narr_fid, lisa_interp_html=lisa_interp_fid, reg_interp_html=reg_interp_fid)
+    sec_53 = render_topic_section("sec-ellenzek", "6.3", ell, narr_ell, lisa_interp_html=lisa_interp_ell, reg_interp_html=reg_interp_ell, extra_html=ell_extra)
+    sec_54 = render_topic_section("sec-mihazank", "6.4", mhz, narr_mhz, lisa_interp_html=lisa_interp_mhz, reg_interp_html=reg_interp_mhz, extra_html=mhz_extra)
 
     # Szintézis mátrix (4 téma standardizált béta + modellilleszkedés)
     def get_beta_cell(t_obj: dict[str, Any], yr: str, term: str) -> str:
@@ -1506,35 +1550,75 @@ def build_html(data: dict[str, Any]) -> str:
       transform: translateY(-1px);
     }}
 
-    /* Layout with Sticky Collapsible TOC Sidebar */
+    /* Single-column Layout + Hamburger Slide-Over Drawer TOC (zero scroll reflow) */
     .page-shell {{
-      max-width: 1460px;
+      max-width: 1180px;
       margin: 1.8rem auto 3.5rem;
       padding: 0 clamp(0.9rem, 2.5vw, 2rem);
-      display: grid;
-      grid-template-columns: 265px minmax(0, 1fr);
-      gap: 1.75rem;
-      align-items: start;
-      transition: max-width var(--transition);
     }}
-    .page-shell.toc-collapsed {{
-      grid-template-columns: minmax(0, 1fr);
-      max-width: 1180px;
+    .hamburger-btn {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
     }}
-    .page-shell.toc-collapsed .toc-sidebar {{
-      display: none;
+    .hamburger-icon {{
+      width: 16px;
+      height: 12px;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
     }}
-    .toc-sidebar {{
-      position: sticky;
-      top: calc(var(--nav-height) + 1.25rem);
+    .hamburger-icon span {{
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }}
+    .hamburger-btn.open .hamburger-icon span:nth-child(1) {{
+      transform: translateY(5px) rotate(45deg);
+    }}
+    .hamburger-btn.open .hamburger-icon span:nth-child(2) {{
+      opacity: 0;
+    }}
+    .hamburger-btn.open .hamburger-icon span:nth-child(3) {{
+      transform: translateY(-5px) rotate(-45deg);
+    }}
+    .toc-backdrop {{
+      position: fixed;
+      inset: var(--nav-height) 0 0 0;
+      z-index: 1150;
+      background: rgba(5, 8, 16, 0.55);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }}
+    .toc-backdrop.open {{
+      opacity: 1;
+      pointer-events: auto;
+    }}
+    .toc-drawer {{
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      width: min(315px, 86vw);
+      height: calc(100vh - var(--nav-height));
+      z-index: 1200;
       background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-card);
-      padding: 1.15rem 1rem;
-      backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-card);
-      max-height: calc(100vh - var(--nav-height) - 2.5rem);
+      border-right: 1px solid var(--border-glass);
+      padding: 1.15rem 1rem 2rem;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45);
       overflow-y: auto;
+      transform: translateX(-105%);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }}
+    .toc-drawer.open {{
+      transform: translateX(0);
     }}
     .toc-head {{
       display: flex;
@@ -1570,6 +1654,9 @@ def build_html(data: dict[str, Any]) -> str:
       font-weight: 600;
     }}
     .main-col {{ display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; }}
+    .glass-card[id], #sim-box, #explorer-box, #lit-social, #lit-spatial {{
+      scroll-margin-top: calc(var(--nav-height) + 1rem);
+    }}
 
     /* Cards & Hero */
     .glass-card {{
@@ -1927,6 +2014,47 @@ def build_html(data: dict[str, Any]) -> str:
       font-size: 0.92rem;
     }}
 
+    /* Collapsible tables & Analytical interpretations */
+    details.table-fold {{
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }}
+    details.table-fold summary {{
+      padding: 0.72rem 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--accent-cyan);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }}
+    details.table-fold summary::-webkit-details-marker {{ display: none; }}
+    details.table-fold summary::after {{
+      content: "▸ Megnyitás";
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }}
+    details.table-fold[open] summary::after {{ content: "▾ Bezárás"; }}
+    details.table-fold .table-fold-body {{ padding: 0.25rem 0.75rem 0.5rem; }}
+    details.table-fold .table-wrap {{ margin-bottom: 0.25rem; }}
+
+    .interp-box {{
+      margin: 0.85rem 0 1.25rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-left: 3px solid var(--accent-cyan);
+    }}
+    .interp-box p:last-child {{ margin-bottom: 0; }}
+
     /* Code blocks */
     details.code-fold {{
       background: var(--bg-surface); border: 1px solid var(--border-glass);
@@ -1961,8 +2089,6 @@ def build_html(data: dict[str, Any]) -> str:
     .page-footer a:hover {{ text-decoration: underline; }}
 
     @media (max-width: 1080px) {{
-      .page-shell {{ grid-template-columns: 1fr; }}
-      .toc-sidebar {{ position: static; max-height: none; }}
       .sim-layout {{ grid-template-columns: 1fr; }}
     }}
     @media (max-width: 720px) {{
@@ -1998,7 +2124,10 @@ def build_html(data: dict[str, Any]) -> str:
       </div>
     </a>
     <div class="nav-actions">
-      <button class="nav-btn" onclick="toggleToc()" id="tocToggleBtn" title="Tartalomjegyzék megnyitása vagy bezárása">☰ Tartalomjegyzék</button>
+      <button class="nav-btn hamburger-btn" onclick="toggleToc()" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer" title="Tartalomjegyzék megnyitása vagy bezárása">
+        <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Tartalomjegyzék</span>
+      </button>
       <a href="https://kovacsimi.github.io/" class="nav-btn">🏠 Főoldal</a>
       <a href="https://github.com/KovacsImi/Hungarian-election-2022" target="_blank" rel="noopener noreferrer" class="nav-btn">GitHub Repo</a>
       <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn"><span id="themeIcon">☀️</span> <span id="themeLabel">Világos</span></button>
@@ -2006,32 +2135,33 @@ def build_html(data: dict[str, Any]) -> str:
     </div>
   </nav>
 
-  <div class="page-shell toc-collapsed" id="pageShell">
-    <!-- SIDEBAR TOC -->
-    <aside class="toc-sidebar" aria-label="Tartalomjegyzék">
-      <div class="toc-head">
-        <div class="toc-title">Tartalomjegyzék</div>
-        <button class="nav-btn" style="padding: 0.2rem 0.55rem; font-size: 0.76rem;" onclick="toggleToc()" title="Tartalomjegyzék bezárása">✕</button>
-      </div>
-      <ul class="toc-list">
-        <li><a class="toc-link active" href="#sec-hero">Áttekintés &amp; KPI-k</a></li>
-        <li><a class="toc-link" href="#sec-interactive">2. Interaktív eszközök</a></li>
-        <li><a class="toc-link sub" href="#sim-box">2.1 Választási szimulátor</a></li>
-        <li><a class="toc-link sub" href="#explorer-box">2.2 197 járás adatfelfedező</a></li>
-        <li><a class="toc-link" href="#sec-hypotheses">3. Kutatási kérdések &amp; hipotézisek</a></li>
-        <li><a class="toc-link" href="#sec-literature">4. Szakirodalmi áttekintés</a></li>
-        <li><a class="toc-link sub" href="#lit-social">4.1 Társadalmi és demográfiai háttér</a></li>
-        <li><a class="toc-link sub" href="#lit-spatial">4.2 Térbeli ökonometriai háttér</a></li>
-        <li><a class="toc-link" href="#sec-methodology">5. Adatok &amp; specifikáció</a></li>
-        <li><a class="toc-link" href="#sec-reszvetel">6.1 Választási részvétel (SEM)</a></li>
-        <li><a class="toc-link" href="#sec-fidesz">6.2 Fidesz–KDNP (SEM)</a></li>
-        <li><a class="toc-link" href="#sec-ellenzek">6.3 Ellenzéki összefogás (SEM)</a></li>
-        <li><a class="toc-link" href="#sec-mihazank">6.4 Mi Hazánk – Jobbik (SAR)</a></li>
-        <li><a class="toc-link" href="#sec-synthesis">7. Szintézis &amp; korlátok</a></li>
-        <li><a class="toc-link" href="#sec-appendix">8. Reprodukálható R-kód</a></li>
-      </ul>
-    </aside>
+  <!-- HAMBURGER DRAWER TOC -->
+  <div id="tocBackdrop" class="toc-backdrop" onclick="closeToc()"></div>
+  <aside id="tocDrawer" class="toc-drawer" aria-label="Tartalomjegyzék" aria-hidden="true">
+    <div class="toc-head">
+      <div class="toc-title">Tartalomjegyzék</div>
+      <button class="nav-btn" style="padding: 0.2rem 0.55rem; font-size: 0.76rem;" onclick="closeToc()" title="Tartalomjegyzék bezárása">✕</button>
+    </div>
+    <ul class="toc-list">
+      <li><a class="toc-link active" href="#sec-hero" onclick="closeToc()">Áttekintés &amp; KPI-k</a></li>
+      <li><a class="toc-link" href="#sec-interactive" onclick="closeToc()">2. Interaktív eszközök</a></li>
+      <li><a class="toc-link sub" href="#sim-box" onclick="closeToc()">2.1 Választási szimulátor</a></li>
+      <li><a class="toc-link sub" href="#explorer-box" onclick="closeToc()">2.2 197 járás adatfelfedező</a></li>
+      <li><a class="toc-link" href="#sec-hypotheses" onclick="closeToc()">3. Kutatási kérdések &amp; hipotézisek</a></li>
+      <li><a class="toc-link" href="#sec-literature" onclick="closeToc()">4. Szakirodalmi áttekintés</a></li>
+      <li><a class="toc-link sub" href="#lit-social" onclick="closeToc()">4.1 Társadalmi és demográfiai háttér</a></li>
+      <li><a class="toc-link sub" href="#lit-spatial" onclick="closeToc()">4.2 Térbeli ökonometriai háttér</a></li>
+      <li><a class="toc-link" href="#sec-methodology" onclick="closeToc()">5. Adatok &amp; specifikáció</a></li>
+      <li><a class="toc-link" href="#sec-reszvetel" onclick="closeToc()">6.1 Választási részvétel (SEM)</a></li>
+      <li><a class="toc-link" href="#sec-fidesz" onclick="closeToc()">6.2 Fidesz–KDNP (SEM)</a></li>
+      <li><a class="toc-link" href="#sec-ellenzek" onclick="closeToc()">6.3 Ellenzéki összefogás (SEM)</a></li>
+      <li><a class="toc-link" href="#sec-mihazank" onclick="closeToc()">6.4 Mi Hazánk – Jobbik (SAR)</a></li>
+      <li><a class="toc-link" href="#sec-synthesis" onclick="closeToc()">7. Szintézis &amp; korlátok</a></li>
+      <li><a class="toc-link" href="#sec-appendix" onclick="closeToc()">8. Reprodukálható R-kód</a></li>
+    </ul>
+  </aside>
 
+  <div class="page-shell" id="pageShell">
     <!-- MAIN COLUMN -->
     <main class="main-col">
 
@@ -2231,7 +2361,7 @@ def build_html(data: dict[str, Any]) -> str:
         </div>
 
         <div id="lit-social">
-          <h3>4.1 Társadalmi törésvonalak, társas befolyásolás és demográfiai folyamatok (2.1–2.5)</h3>
+          <h3>4.1 Társadalmi törésvonalak, társas befolyásolás és demográfiai folyamatok</h3>
           <p>A választói magatartás társadalmi beágyazottságának értelmezése a klasszikus szociológia két alappilléréhez, Karl Marx és Max Weber osztály- és rendelméletéhez nyúlik vissza. Marx 19. századi, az ipari forradalom viszonyaira épülő osztálymodelljében a társadalmi helyzetet kizárólag a termelőeszközökhöz fűződő tulajdoni viszony határozza meg: a földtulajdonosok, a tőkések és a munkásosztály közötti gazdasági érdekellentét – az értéktöbblet lefölözése és az osztályharc – képezi minden egyéb megosztottság alapzatát (Farkas 2013), míg a politikai pártok szerepével Marx csak mellékesen foglalkozott (von Beyme 1985). Ezzel szemben Max Weber (1967) többdimenziós társadalomképéből indult ki. Noha az osztályhelyzetet nála is a piaci pozíció és a gazdasági javakhoz való hozzáférés jelöli ki, mellette megjelenik a rendi helyzet: a közös társadalmi megbecsültség, sajátos életvitel és privilégiumok által formált közösség (Farkas 2013). Míg az osztályoktól szervezett társulások nélkül legfeljebb egynemű tömegcselekvés várható, addig a rendek valódi közösségi cselekvésre képesek. Weber a pártokat már önálló szereplőként, a hatalom szférájában helyezte el, amelyek anyagi vagy eszmei programok mentén – illetve magáért a hatalomért és megbecsülésért – szervezve alakítják a közösségi cselekvést (Weber 1967).</p>
           <p>A modern politológia töréselméletének kiindulópontja Lipset és Rokkan (1967) történeti-szociológiai modellje, amely négy nagy történelmi konfliktust különít el: a nemzeti forradalmakhoz kötődő többségi–kisebbségi (etnikai–kulturális) és állam–egyház szembenállást, valamint az ipari forradalomból fakadó mezőgazdasági–ipari (ma város–vidék) és munkás–tőkés ellentétet. Ezek a törésvonalak önmagukban látens társadalmi különbségek, amelyeket a pártok megfogalmazva, tematizálva és felerősítve fordítanak le választói tömbökre (Róna 2008). A kortárs attitűdkutatások megerősítik, hogy amikor a szavazópolgároknak sokrétű véleményüket egyetlen voksban kell szintetizálniuk, a pártokat élesen elválasztó, polarizáló ügyek – így a vallás, a nacionalizmus vagy a bevándorlás – válnak meghatározóvá (Orriols–Balcells 2012). Több választási cikluson átívelő vizsgálatok ugyanakkor rámutatnak arra is, hogy a választói bázisok területi eloszlása dinamikusan átrendeződhet: egy hanyatló baloldali párt korábbi fellegváraiban is képesek jelentős sikereket elérni új, jobboldali populista szereplők (Lysek–Pánek 2021).</p>
           <p>A térbeli közelség hatásmechanizmusait Cho és Rudolph (2008) négy fő csatornára bontotta: (1) az önkiválasztási folyamat szerint a hasonló társadalmi státuszú és világnézetű egyének spontán vagy szándékos gazdasági szegregáció révén homogén lakókörnyezetekbe tömörülnek; (2) a célzott elitmobilizáció meghatározott rétegeket ösztönöz kampányokkal vagy kedvezményekkel; (3) a társas interakciók elmélete a mikroszintű személyes kapcsolatok véleményformáló erejét és a lakóhely gazdasági-etnikai makrokörnyezetét emeli ki; végül (4) az alkalmi megfigyelés (<em>casual observation</em>) a szomszédságban történő, sokszor nem tudatos, verbális vagy nonverbális érintkezéseken keresztül érvényesül. A pártpreferencia lokális szűrőit tovább árnyalja Burbank (1997) személyes kontextus- és percepció-hipotézise: a választók a közvetlen környezetükből érkező információk fényében és saját lokális gazdasági élményeiket általánosítva ítélik meg az országos helyzetet. E klasszikus elméletek jelentőségét az is növeli, hogy még a 2010 utáni online közösségi platformok térnyerése előtt születtek.</p>
@@ -2241,7 +2371,7 @@ def build_html(data: dict[str, Any]) -> str:
         <hr style="border: 0; border-top: 1px solid var(--border-glass); margin: 1.5rem 0;">
 
         <div id="lit-spatial">
-          <h3>4.2 A térbeli ökonometriai becslés és a térbeli modellek elméleti háttere (2.6–2.7)</h3>
+          <h3>4.2 A térbeli ökonometriai becslés és a térbeli modellek elméleti háttere</h3>
           <p>A társadalom- és közgazdaságtudományban a változók puszta együttjárását mérő Pearson-féle korrelációval szemben a lineáris regresszió (\\(Y = \\beta_0 + \\beta_1 X + \\varepsilon\\)) már aszimmetrikus oksági irányt tételez fel egy magyarázott és egy vagy több magyarázó változó között. A modellparamétereket leggyakrabban a legkisebb négyzetes hiba (OLS) módszerével becsüljük, amely az \\(\\varepsilon\\) hibatagok négyzetösszegét minimalizálja; az illeszkedés jóságát az \\(R^2\\), illetve a felesleges magyarázó változók bevonását büntető korrigált \\(R^2\\) mutatja (Bálint 2010). A klasszikus OLS-becslés érvényességéhez azonban szigorú feltételeknek kell teljesülniük: a hibatagok feltételes várható értéke nulla, varianciájuk állandó (homoszkedaszticitás), a hibatagok egymással korrelálatlanok, és többváltozós esetben kizárt a magyarázó változók közötti teljes vagy közel teljes multikollinearitás (Bálint 2010). Térbeli adatoknál azonban a megfigyelések függetlensége rendszerint sérül, mivel a magas és alacsony értékek homogén térbeli rezsimekbe csoportosulnak. Emiatt a térbeli ökonometriában a független és függő változók helyett <strong>exogén</strong> és <strong>endogén</strong> változókról beszélünk, jelezve, hogy egy adott területi egység kimenetelére a szomszédos térelemek exogén jellemzői és endogén értékei egyaránt visszahatnak (Golgher–Voss 2016).</p>
           <p>A térbeli modellezés első lépése a kapcsolati struktúra rögzítése egy területi súlymátrix (\\(W\\)) segítségével, amely távolsági rádiuszon (Bozsonyi–Tóth 2014) vagy poligonok érintkezésén alapulhat. A szimmetrikus bináris megközelítésben az egymással közös határszakasszal rendelkező térelemeket a <em>rook</em> (bástya), az egyetlen ponton érintkezőket a <em>bishop</em> (futó), míg a kettőt egyesítő, leggyakrabban alkalmazott szabályt a <em>queen</em> (királynő) szomszédsági mátrix képezi le (Anselin 1992). A teljes hálózat globális térbeli autokorrelációját a Moran's I statisztika méri, amely elvben \\(-1\\) (sakktáblaszerű tökéletes keveredés) és \\(+1\\) (zárt klasztereződés) között mozog, míg a \\(0\\) közeli érték térbeli mintázat hiányára és az OLS elegendőségére utal (Anselin 1992; Bálint 2010). Mivel a globális mutató nem tárja fel az egyes térségek egyedi helyzetét, a lokális szerkezet azonosítására a lokális Moran's I (LISA) mutatót alkalmazzuk (Anselin 1995; Waller–Gotway 2004). A LISA szignifikanciatesztje öt elkülönülő kategóriát azonosít: nem szignifikáns térelemek (fehér), magas értékű szomszédos tömbök (High-High, sötétpiros), alacsony értékű tömbök (Low-Low, sötétkék), valamint a környezetüktől elütő alacsony–magas (Low-High, világoskék) és magas–alacsony (High-Low, rózsaszín) kiugrók (Bálint 2010).</p>
           <p>Amennyiben a diagnosztikai próbák térbeli dependenciát jeleznek, a térbeli hatás csatornájától függően öt fő regressziós modell közül választhatunk. A <strong>Spatially Lagged X (SLX)</strong> modell (\\(y = X\\beta + WX\\theta + \\varepsilon\\)) a szomszédos egységek exogén változóit építi be a \\(\\theta\\) paraméterrel; ez <strong>lokális spillovert</strong> ragad meg, hiszen a hatás a távolabbi, nem szomszédos egységek felé gyorsan lecseng (Golgher–Voss 2016). A <strong>Spatial Autoregressive (SAR)</strong> modell (\\(y = \\rho Wy + X\\beta + \\varepsilon\\)) ezzel szemben a szomszédok endogén értékeit késlelteti a \\(\\rho\\) autoregresszív együtthatóval, ami <strong>globális spillovert</strong> eredményez: egyetlen járás változása a szomszédsági láncon át, csökkenő erővel az egész térbeli struktúrán végighullámzik (Bálint 2010). A <strong>Spatial Error Model (SEM)</strong> (\\(y = X\\beta + u\\), ahol \\(u = \\lambda Wu + \\varepsilon\\)) a hibatagokban megbúvó térbeli autokorrelációt kezeli a \\(\\lambda\\) paraméter révén, megtisztítva az exogén \\(\\beta\\) együtthatókat a nem mért térbeli hatásoktól (Bálint 2010). Végül a két kombinált Durbin-specifikáció egyszerre több csatornán ragadja meg a térbeli kölcsönhatást: a <strong>Spatial Durbin Error Model (SDEM)</strong> az SLX és a SEM kombinációjaként párhuzamosan kezeli a lokális spillovert és a reziduumok korreláltságát, míg a <strong>Spatial Durbin Model (SDM)</strong> (\\(y = \\rho Wy + X\\beta + WX\\theta + \\varepsilon\\)) az SLX és a SAR ötvözésével a lokális és a globális átgyűrűzést is egyidejűleg modellezi (Golgher–Voss 2016).</p>
@@ -2397,12 +2527,27 @@ def build_html(data: dict[str, Any]) -> str:
   <script>
     const REPORT_DATA = {js_data_json};
 
-    // --- Tartalomjegyzék (TOC) nyitása/zárása ---
-    function toggleToc() {{
-      const shell = document.getElementById('pageShell');
+    // --- Tartalomjegyzék (Hamburger fiók-menü, görgetés eltolódás nélkül) ---
+    function openToc() {{
+      const drawer = document.getElementById('tocDrawer');
+      const bd = document.getElementById('tocBackdrop');
       const btn = document.getElementById('tocToggleBtn');
-      const collapsed = shell.classList.toggle('toc-collapsed');
-      if (btn) btn.textContent = collapsed ? '☰ Tartalomjegyzék' : '✕ Tartalomjegyzék';
+      if (drawer) {{ drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); }}
+      if (bd) bd.classList.add('open');
+      if (btn) {{ btn.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }}
+    }}
+    function closeToc() {{
+      const drawer = document.getElementById('tocDrawer');
+      const bd = document.getElementById('tocBackdrop');
+      const btn = document.getElementById('tocToggleBtn');
+      if (drawer) {{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }}
+      if (bd) bd.classList.remove('open');
+      if (btn) {{ btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }}
+    }}
+    function toggleToc() {{
+      const drawer = document.getElementById('tocDrawer');
+      if (drawer && drawer.classList.contains('open')) closeToc();
+      else openToc();
     }}
 
     // --- Témaváltás ---
@@ -2481,7 +2626,10 @@ def build_html(data: dict[str, Any]) -> str:
       }}
     }}
     document.addEventListener('keydown', e => {{
-      if (e.key === 'Escape') hideLightbox();
+      if (e.key === 'Escape') {{
+        hideLightbox();
+        closeToc();
+      }}
     }});
 
     // --- Tab váltás ---
