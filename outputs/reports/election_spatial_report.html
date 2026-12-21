@@ -3583,11 +3583,11 @@ extract_impacts_df &lt;- function(imp_obj, var_labels = NULL) {
       if (!container) return;
       const data = rawData;
       const W = 480, H = 290;
-      const pad = { l: 48, r: 12, t: 24, b: 48 };
+      const pad = { l: 52, r: 12, t: 24, b: 48 };
       const pw = W - pad.l - pad.r;
       const ph = H - pad.t - pad.b;
-      const maxVal = ovUnit === 'pct' ? 60 : 3500;
-      const ticks = ovUnit === 'pct' ? [0, 15, 30, 45, 60] : [0, 1000, 2000, 3000];
+      const maxVal = ovUnit === 'pct' ? 60 : 3600;
+      const ticks = ovUnit === 'pct' ? [0, 15, 30, 45, 60] : [0, 900, 1800, 2700, 3600];
       const valOf = d => ovUnit === 'pct' ? d.pct : (d.votes / 1000);
       const yOf = v => pad.t + ph - (v / maxVal) * ph;
 
@@ -3623,7 +3623,7 @@ extract_impacts_df &lt;- function(imp_obj, var_labels = NULL) {
           'text-anchor': 'end', 'font-size': 11.5,
           fill: 'var(--text-muted)', 'font-family': 'Fira Code, monospace'
         });
-        t.textContent = ovUnit === 'pct' ? tk + '%' : (tk === 0 ? '0' : (tk / 1000) + 'M');
+        t.textContent = ovUnit === 'pct' ? tk + '%' : tk.toLocaleString('hu-HU');
       });
 
       const totalVotes = year === 2018 ? 5732283 : 5654860;
