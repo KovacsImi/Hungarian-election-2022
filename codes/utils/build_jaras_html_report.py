@@ -3526,8 +3526,8 @@ def build_html(data: dict[str, Any]) -> str:
       const pad = {{ l: 52, r: 12, t: 24, b: 48 }};
       const pw = W - pad.l - pad.r;
       const ph = H - pad.t - pad.b;
-      const maxVal = ovUnit === 'pct' ? 60 : 3600;
-      const ticks = ovUnit === 'pct' ? [0, 15, 30, 45, 60] : [0, 900, 1800, 2700, 3600];
+      const maxVal = ovUnit === 'pct' ? 60 : 3400;
+      const ticks = ovUnit === 'pct' ? [0, 15, 30, 45, 60] : [0, 850, 1700, 2550, 3400];
       const valOf = d => ovUnit === 'pct' ? d.pct : (d.votes / 1000);
       const yOf = v => pad.t + ph - (v / maxVal) * ph;
 
